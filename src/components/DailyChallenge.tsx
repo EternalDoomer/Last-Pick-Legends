@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { hasPlayedDailyToday, getLeaderboard } from '../utils/storage';
 import {
   getTodayTheme,
@@ -23,7 +23,7 @@ export default function DailyChallenge({
 }) {
   const [playedToday, setPlayedToday] = useState(false);
   const [practiceDate, setPracticeDate] = useState<string | null>(null);
-  const [pastOpen, setPastOpen] = useState(false);
+  const [pastModalOpen, setPastModalOpen] = useState(false);
   const [activeDate, setActiveDate] = useState<'today' | 'yesterday'>('today');
   const [activeTab, setActiveTab] = useState<'score' | 'power' | 'economy'>('score');
 
@@ -31,8 +31,6 @@ export default function DailyChallenge({
     { name: string; score: string; task: boolean; power: number; saved: number }[]
   >([]);
   const [loading, setLoading] = useState(true);
-
-  const pastDropdownRef = useRef<HTMLDivElement | null>(null);
 
   const today = getTodayDateStr();
   const yesterday = getYesterdayDateStr();
@@ -47,17 +45,6 @@ export default function DailyChallenge({
   useEffect(() => {
     setPlayedToday(hasPlayedDailyToday());
   }, []);
-
-  useEffect(() => {
-    if (!pastOpen) return;
-    const handleOutside = (e: MouseEvent) => {
-      if (pastDropdownRef.current && !pastDropdownRef.current.contains(e.target as Node)) {
-        setPastOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleOutside);
-    return () => document.removeEventListener('mousedown', handleOutside);
-  }, [pastOpen]);
 
   useEffect(() => {
     let isMounted = true;
@@ -84,6 +71,11 @@ export default function DailyChallenge({
 
   const formattedDate = (practiceDate ?? today).split('-').reverse().join('.');
   const isStartDisabled = !isPractice && playedToday;
+
+  const formatShortDate = (dateStr: string) => {
+    const [, m, d] = dateStr.split('-');
+    return `${d}.${m}`;
+  };
 
   return (
     <div className="min-h-screen bg-ti9-dark text-ti9-light p-4 flex flex-col">
@@ -115,22 +107,22 @@ export default function DailyChallenge({
 
         <div className="relative my-4 rounded-xl bg-gradient-to-r from-ti9-accent/15 via-ti9-dark/85 to-ti9-dark/90 border border-ti9-accent/40 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
           <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-ti9-accent mb-2">
-           <svg
-             className="w-3.5 h-3.5 text-ti9-accent shrink-0"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             strokeWidth="2"
-             strokeLinecap="round"
-             strokeLinejoin="round"
-          >
-             <circle cx="12" cy="12" r="8" />
-             <circle cx="12" cy="12" r="3" />
-             <path d="M12 2v3" />
-             <path d="M12 19v3" />
-             <path d="M2 12h3" />
-             <path d="M19 12h3" />
-          </svg>
+            <svg
+              className="w-3.5 h-3.5 text-ti9-accent shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="12" cy="12" r="8" />
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 2v3" />
+              <path d="M12 19v3" />
+              <path d="M2 12h3" />
+              <path d="M19 12h3" />
+            </svg>
             <span>Extra Task</span>
           </div>
 
@@ -143,14 +135,14 @@ export default function DailyChallenge({
             <span className="font-semibold text-amber-300 flex items-center gap-1">
               <svg
                 className="w-3.5 h-3.5 text-amber-300 shrink-0"
-               viewBox="0 0 24 24"
-               fill="none"
-               stroke="currentColor"
-               strokeWidth="2"
-               strokeLinecap="round"
-               strokeLinejoin="round"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
-               <polygon points="12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6 12 2.5" />
+                <polygon points="12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6 12 2.5" />
               </svg>
               <span>{isPractice ? 'Practice only (no star)' : 'Star on leaderboard'}</span>
             </span>
@@ -269,86 +261,36 @@ export default function DailyChallenge({
         </div>
       </div>
 
-      {/* PAST DAILY CHALLENGES (PRACTICE ONLY, NO STATS) */}
+      {/* PAST DAILY CHALLENGES TRIGGER BAR */}
       <div className="mt-4 bg-ti9-panel rounded-xl border border-ti9-accent/20 px-3.5 py-2.5 flex items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Past Challenges
           </div>
-          <div className="text-[10px] text-ti9-teal">Practice only · No stats</div>
+          <div className="text-[11px] font-semibold text-ti9-teal truncate">
+            {practiceDate
+              ? `${formatShortDate(practiceDate)} · ${getThemeForDate(practiceDate).title}`
+              : 'Practice archive · No stats'}
+          </div>
         </div>
 
-        <div ref={pastDropdownRef} className="relative w-52 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
+          {practiceDate && (
+            <button
+              type="button"
+              onClick={() => setPracticeDate(null)}
+              className="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-ti9-dark border border-white/10 text-slate-300 hover:text-white transition"
+            >
+              Today
+            </button>
+          )}
           <button
             type="button"
-            onClick={() => setPastOpen((o) => !o)}
-            className={`w-full bg-ti9-dark hover:bg-[#171226] border border-ti9-accent/40 hover:border-ti9-accent px-3 py-1.5 text-xs font-extrabold text-ti9-teal flex items-center justify-between gap-2 transition cursor-pointer ${
-              pastOpen
-                ? 'rounded-t-xl rounded-b-none border-b-white/10'
-                : 'rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
-            }`}
+            onClick={() => setPastModalOpen(true)}
+            className="bg-ti9-dark hover:bg-[#171226] border border-ti9-accent/45 hover:border-ti9-accent px-3 py-1.5 rounded-lg text-xs font-extrabold text-ti9-accent transition flex items-center gap-1.5 cursor-pointer"
           >
-            <span className="flex-1 text-center truncate">
-              {practiceDate
-                ? `${practiceDate} · ${getThemeForDate(practiceDate).title}`
-                : 'Select past day'}
-            </span>
-            <svg
-              className={`w-3 h-3 text-ti9-accent shrink-0 transition-transform duration-200 ${
-                pastOpen ? 'rotate-180' : 'rotate-0'
-              }`}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
+            <span>Browse ({recentDates.length})</span>
           </button>
-
-          {pastOpen && (
-            <div className="absolute right-0 left-0 top-full z-30 max-h-52 overflow-y-auto bg-[#151024] border border-t-0 border-ti9-accent/45 rounded-b-xl shadow-[0_12px_28px_rgba(0,0,0,0.65)]">
-              {practiceDate && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPracticeDate(null);
-                    setPastOpen(false);
-                  }}
-                  className="w-full px-3 py-2 text-xs font-bold text-center text-slate-400 hover:bg-ti9-panel hover:text-white border-b border-white/5 transition"
-                >
-                  Back to Today
-                </button>
-              )}
-
-              {recentDates.map((d) => {
-                const pastTheme = getThemeForDate(d);
-                const active = practiceDate === d;
-                return (
-                <button
-
-                key={d}
-                  type="button"
-                  onClick={() => {
-                   setPracticeDate(d);
-                   setPastOpen(false);
-                  }}
-                  className={`w-full px-3 py-2 text-xs font-bold text-left whitespace-nowrap truncate transition flex items-center justify-start ${
-                   active
-                    ? 'bg-ti9-accent/20 text-ti9-accent font-extrabold'
-                    : 'text-slate-200 hover:bg-ti9-panel hover:text-white'
-                  }`}
-                  >
-                  <span className="truncate">
-                    {d} · {pastTheme.title}
-                  </span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
         </div>
       </div>
 
@@ -359,12 +301,111 @@ export default function DailyChallenge({
           className="w-full bg-ti9-accent text-ti9-dark hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg py-4 font-bold text-lg transition shadow-[0_0_15px_rgba(212,175,55,0.4)]"
         >
           {isPractice
-            ? `Start Practice (${practiceDate})`
+            ? `Start Practice (${formattedDate})`
             : playedToday
             ? "You already completed today's challenge"
             : 'Start Draft'}
         </button>
       </div>
+
+      {/* PAST CHALLENGES MODAL */}
+      {pastModalOpen && (
+        <div
+          onClick={() => setPastModalOpen(false)}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 sm:p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md bg-ti9-dark border border-ti9-accent/50 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]"
+          >
+            <div className="px-4 py-3.5 bg-ti9-panel border-b border-white/10 flex items-center justify-between">
+              <div>
+                <h3 className="text-sm font-black uppercase tracking-wider text-white">
+                  Past Daily Challenges
+                </h3>
+                <p className="text-[11px] text-ti9-teal">
+                  Practice only · Does not affect stats or leaderboard
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPastModalOpen(false)}
+                className="w-8 h-8 rounded-lg bg-ti9-dark/70 text-slate-400 hover:text-white flex items-center justify-center text-lg font-bold"
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="p-3 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {recentDates.map((d) => {
+                const pastTheme = getThemeForDate(d);
+                const isSelected = practiceDate === d;
+                return (
+                  <button
+                    key={d}
+                    type="button"
+                    onClick={() => {
+                      setPracticeDate(d);
+                      setPastModalOpen(false);
+                    }}
+                    className={`p-3 rounded-xl border text-left transition flex flex-col justify-between gap-1.5 ${
+                      isSelected
+                        ? 'bg-ti9-accent/15 border-ti9-accent shadow-[0_0_12px_rgba(212,175,55,0.2)]'
+                        : 'bg-ti9-panel/80 border-white/10 hover:border-ti9-accent/50 hover:bg-ti9-panel'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-mono font-bold text-slate-400">
+                        {d.split('-').reverse().join('.')}
+                      </span>
+                      <span className="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                        ${pastTheme.budget}
+                      </span>
+                    </div>
+
+                    <div
+                      className={`font-extrabold text-sm leading-tight truncate ${
+                        isSelected ? 'text-ti9-accent' : 'text-white'
+                      }`}
+                    >
+                      {pastTheme.title}
+                    </div>
+
+                    <div className="text-[11px] text-slate-400 line-clamp-1">
+                      {pastTheme.desc}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="px-4 py-3 bg-ti9-panel border-t border-white/10 flex items-center justify-between gap-2">
+              {practiceDate ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPracticeDate(null);
+                    setPastModalOpen(false);
+                  }}
+                  className="text-xs font-bold text-rose-400 hover:underline"
+                >
+                  Reset to Today
+                </button>
+              ) : (
+                <span className="text-[11px] text-slate-500">Last {recentDates.length} days</span>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setPastModalOpen(false)}
+                className="px-4 py-1.5 rounded-lg bg-ti9-dark border border-ti9-accent/30 text-xs font-extrabold text-white hover:border-ti9-accent transition"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

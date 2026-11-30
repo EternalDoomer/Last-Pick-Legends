@@ -3,7 +3,7 @@ import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } f
 import { doc, getDoc, setDoc, collection, query, where, getDocs } from 'firebase/firestore';
 import { ALL_ACHIEVEMENTS, checkAchievements } from './achievements';
 import { getTodayDateStr, normalizePlacement } from './draft';
-import type { GameMode, Tactic, TournamentResult } from '../types';
+import type { GameMode, MatchSpeed, Tactic, TournamentResult } from '../types';
 
 const VALID_ACHIEVEMENT_IDS = new Set(ALL_ACHIEVEMENTS.map((a) => a.id));
 
@@ -32,6 +32,8 @@ export interface UserProfile {
   favoritePlayers: Record<string, number>;
   pinnedAchievements: string[];
   unlockedAchievements: string[];
+  unlockedTeamTags: string[];
+  equippedTeamTag: string | null;
   dailyHistory: DailyRecord[];
   friends: Friend[];
   bestAvgRating: number;
@@ -54,6 +56,8 @@ function createEmptyProfile(email = '', nickname = ''): UserProfile {
     favoritePlayers: {},
     pinnedAchievements: [],
     unlockedAchievements: [],
+    unlockedTeamTags: [],
+    equippedTeamTag: null,
     dailyHistory: [],
     friends: [],
     bestAvgRating: 0,
@@ -68,6 +72,22 @@ function createEmptyProfile(email = '', nickname = ''): UserProfile {
 function sanitizeAchievementIds(ids: string[] | undefined): string[] {
   if (!Array.isArray(ids)) return [];
   return Array.from(new Set(ids.filter((id) => VALID_ACHIEVEMENT_IDS.has(id))));
+}
+
+function sanitizeTeamTags(tags: string[] | undefined): string[] {
+  if (!Array.isArray(tags)) return [];
+  const seen = new Set<string>();
+  const result: string[] = [];
+  for (const raw of tags) {
+    const clean = raw.trim();
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      result.push(clean);
+    }
+  }
+  return result;
 }
 
 function hydrateProfile(raw: Partial<UserProfile>): UserProfile {
@@ -86,10 +106,19 @@ function hydrateProfile(raw: Partial<UserProfile>): UserProfile {
     .filter((id) => unlockedSet.has(id))
     .slice(0, 3);
 
+  const cleanTags = sanitizeTeamTags(raw.unlockedTeamTags);
+  const rawEquipped = typeof raw.equippedTeamTag === 'string' ? raw.equippedTeamTag.trim() : '';
+  const matchedEquipped =
+    rawEquipped && cleanTags.some((t) => t.toLowerCase() === rawEquipped.toLowerCase())
+      ? cleanTags.find((t) => t.toLowerCase() === rawEquipped.toLowerCase()) ?? null
+      : null;
+
   return {
     ...base,
     unlockedAchievements: cleanUnlocked,
     pinnedAchievements: cleanPinned,
+    unlockedTeamTags: cleanTags,
+    equippedTeamTag: matchedEquipped,
   };
 }
 
@@ -100,6 +129,7 @@ function hasMeaningfulProgress(p: UserProfile): boolean {
       p.wins > 0 ||
       p.dailyCompleted > 0 ||
       p.unlockedAchievements.length > 0 ||
+      p.unlockedTeamTags.length > 0 ||
       p.dailyHistory.length > 0 ||
       Object.keys(p.favoritePlayers || {}).length > 0
   );
@@ -142,6 +172,12 @@ function mergeProfiles(cloud: UserProfile, local: UserProfile, fallbackEmail: st
     .filter((id) => unlocked.includes(id))
     .slice(0, 3);
 
+  const mergedTags = sanitizeTeamTags([
+    ...(cloud.unlockedTeamTags || []),
+    ...(local.unlockedTeamTags || []),
+  ]);
+  const equippedTag = cloud.equippedTeamTag || local.equippedTeamTag || null;
+
   const wonTactics = Array.from(
     new Set<Tactic>([...(cloud.wonTactics || []), ...(local.wonTactics || [])])
   );
@@ -161,6 +197,8 @@ function mergeProfiles(cloud: UserProfile, local: UserProfile, fallbackEmail: st
     favoritePlayers: mergedFavs,
     pinnedAchievements: pinned,
     unlockedAchievements: unlocked,
+    unlockedTeamTags: mergedTags,
+    equippedTeamTag: equippedTag,
     dailyHistory: Array.from(historyByDate.values()).sort((a, b) => a.date.localeCompare(b.date)),
     friends: Array.from(friendsByUid.values()),
     bestAvgRating: Math.max(cloud.bestAvgRating || 0, local.bestAvgRating || 0),
@@ -270,6 +308,8 @@ export const registerUser = async (email: string, password: string, nickname: st
     favoritePlayers: localData.favoritePlayers,
     pinnedAchievements: localData.pinnedAchievements,
     unlockedAchievements: localData.unlockedAchievements,
+    unlockedTeamTags: localData.unlockedTeamTags,
+    equippedTeamTag: localData.equippedTeamTag,
     dailyHistory: localData.dailyHistory,
     friends: localData.friends,
     bestAvgRating: localData.bestAvgRating,
@@ -509,4 +549,106 @@ export const getFriendProfileById = async (uid: string): Promise<UserProfile | n
     return hydrateProfile(docSnap.data() as Partial<UserProfile>);
   }
   return null;
+};
+
+export const grantTeamTagReward = async (
+  teamTag: string,
+  equipImmediately = false
+): Promise<UserProfile> => {
+  const profile = getProfile();
+  const cleanTag = teamTag.trim();
+  if (!cleanTag) return profile;
+
+  const currentTags = sanitizeTeamTags(profile.unlockedTeamTags || []);
+  if (!currentTags.some((t) => t.toLowerCase() === cleanTag.toLowerCase())) {
+    currentTags.push(cleanTag);
+  }
+
+  const updated: UserProfile = {
+    ...profile,
+    unlockedTeamTags: currentTags,
+    equippedTeamTag: equipImmediately
+      ? cleanTag
+      : profile.equippedTeamTag ?? cleanTag,
+  };
+
+  await saveProfile(updated);
+  return getProfile();
+};
+
+export const equipTeamTag = async (teamTag: string | null): Promise<UserProfile> => {
+  const profile = getProfile();
+  if (teamTag !== null) {
+    const matched = (profile.unlockedTeamTags || []).find(
+      (t) => t.toLowerCase() === teamTag.trim().toLowerCase()
+    );
+    if (!matched) return profile;
+    const updated: UserProfile = {
+      ...profile,
+      equippedTeamTag: matched,
+    };
+    await saveProfile(updated);
+    return getProfile();
+  }
+
+  const updated: UserProfile = {
+    ...profile,
+    equippedTeamTag: null,
+  };
+  await saveProfile(updated);
+  return getProfile();
+};
+
+const MATCH_SPEED_STORAGE_KEY = 'lpl_match_speed';
+const VALID_MATCH_SPEEDS = new Set<MatchSpeed>(['normal', 'fast', 'super']);
+
+export const getSavedMatchSpeed = (): MatchSpeed => {
+  try {
+    const raw = localStorage.getItem(MATCH_SPEED_STORAGE_KEY);
+    if (raw && VALID_MATCH_SPEEDS.has(raw as MatchSpeed)) {
+      return raw as MatchSpeed;
+    }
+  } catch {
+    // ignore storage access issues
+  }
+  return 'normal';
+};
+
+export const saveMatchSpeed = (nextSpeed: MatchSpeed): void => {
+  try {
+    if (VALID_MATCH_SPEEDS.has(nextSpeed)) {
+      localStorage.setItem(MATCH_SPEED_STORAGE_KEY, nextSpeed);
+    }
+  } catch {
+    // ignore storage access issues
+  }
+};
+
+export const SECRET_MAP_SEQUENCE = [
+  'radiant-1',
+  'radiant-2',
+  'radiant-3',
+  'radiant-4',
+  'radiant-5',
+  'dire-1',
+  'dire-2',
+  'dire-3',
+  'dire-4',
+  'dire-5',
+] as const;
+
+export const LAST_PICK_LEGEND_ACHIEVEMENT_ID = 'last_pick_legend';
+
+export const unlockSecretAchievement = async (achievementId: string): Promise<boolean> => {
+  const profile = getProfile();
+  const prevSet = new Set(profile.unlockedAchievements);
+
+  if (!profile.unlockedAchievements.includes(achievementId)) {
+    profile.unlockedAchievements.push(achievementId);
+  }
+
+  await saveProfile(profile);
+
+  const updated = getProfile().unlockedAchievements;
+  return updated.includes(achievementId) && !prevSet.has(achievementId);
 };

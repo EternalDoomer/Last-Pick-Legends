@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect } from 'react';
 import {
   getProfile,
   saveProfile,
+  equipTeamTag,
   registerUser,
   loginUser,
   logoutUser,
@@ -15,6 +16,7 @@ import type { UserProfile, Friend } from '../utils/storage';
 import { ALL_ACHIEVEMENTS } from '../utils/achievements';
 import type { AchievementCategory } from '../utils/achievements';
 import { ALL_PLAYERS, normalizePlacement } from '../utils/draft';
+import { getTeamTagTier, getAllUniqueTeams, type TeamTagTier } from '../utils/teamRewards';
 import type { Player, Position } from '../types';
 import { auth } from '../utils/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
@@ -40,7 +42,64 @@ const TIER_STYLES = {
     badge: 'border-ti9-accent/60 bg-ti9-accent/15 text-ti9-accent',
     tag: 'GOLD',
   },
+  diamond: {
+    badge: 'border-cyan-300/60 bg-cyan-950/35 text-cyan-200',
+    tag: 'DIAMOND',
+  },
 };
+
+const TEAM_TAG_RARITY_STYLES: Record<
+  TeamTagTier,
+  {
+    inlineBracket: string;
+    activeBtn: string;
+    idleBtn: string;
+    label: string;
+  }
+> = {
+  diamond: {
+    inlineBracket: 'text-cyan-200 drop-shadow-[0_0_8px_rgba(103,232,249,0.35)]',
+    activeBtn: 'bg-cyan-300 text-slate-950 border-cyan-200 shadow-[0_0_12px_rgba(103,232,249,0.3)]',
+    idleBtn: 'bg-cyan-950/35 text-cyan-200 border-cyan-300/45 hover:border-cyan-200',
+    label: 'DIAMOND',
+  },
+  gold: {
+    inlineBracket: 'text-ti9-accent',
+    activeBtn: 'bg-ti9-accent text-ti9-dark border-ti9-accent',
+    idleBtn: 'bg-ti9-accent/10 text-ti9-accent border-ti9-accent/45 hover:border-ti9-accent',
+    label: 'GOLD',
+  },
+  silver: {
+    inlineBracket: 'text-slate-200',
+    activeBtn: 'bg-slate-200 text-slate-950 border-white',
+    idleBtn: 'bg-ti9-dark text-slate-300 border-slate-400/30 hover:border-slate-200',
+    label: 'SILVER',
+  },
+};
+
+function NicknameWithTeamTag({
+  nickname,
+  teamTag,
+  className = 'text-xl font-black text-white',
+}: {
+  nickname: string;
+  teamTag: string | null;
+  className?: string;
+}) {
+  const tier = teamTag ? getTeamTagTier(teamTag) : null;
+  const tagStyle = tier ? TEAM_TAG_RARITY_STYLES[tier] : null;
+
+  return (
+    <span className={`inline-flex items-baseline gap-1.5 flex-wrap min-w-0 font-sans font-black ${className}`}>
+      <span className="truncate">{nickname}</span>
+      {teamTag && tagStyle && (
+        <span className={`shrink-0 ${tagStyle.inlineBracket}`}>
+          [{teamTag}]
+        </span>
+      )}
+    </span>
+  );
+}
 
 type FavoriteSlot = { player: Player; count: number } | null;
 
@@ -106,7 +165,7 @@ function AchievementShowcase({
     <div className={`grid grid-cols-3 ${compact ? 'gap-2 mb-4' : 'gap-2.5'}`}>
       {[0, 1, 2].map((i) => {
         const ach = ALL_ACHIEVEMENTS.find((a) => a.id === validPinned[i]);
-        const tier = ach ? TIER_STYLES[ach.tier] : null;
+        const tier = ach ? TIER_STYLES[ach.tier] ?? TIER_STYLES.gold : null;
 
         return (
           <div
@@ -300,7 +359,6 @@ export default function Profile({ onBack }: { onBack: () => void }) {
       newPinned = newPinned.filter((p) => p !== id);
     } else {
       if (newPinned.length >= 3) {
-        alert('You can pin up to 3 achievements!');
         return;
       }
       newPinned.push(id);
@@ -318,6 +376,9 @@ export default function Profile({ onBack }: { onBack: () => void }) {
   const unlockedCount = profile.unlockedAchievements.length;
   const totalCount = ALL_ACHIEVEMENTS.length;
   const progressPct = Math.round((unlockedCount / totalCount) * 100);
+
+  const totalUniqueTags = useMemo(() => getAllUniqueTeams().length, []);
+  const unlockedTagsCount = (profile.unlockedTeamTags || []).length;
 
   return (
     <div className="min-h-screen bg-ti9-dark text-ti9-light p-4 pb-20">
@@ -393,7 +454,11 @@ export default function Profile({ onBack }: { onBack: () => void }) {
                 <AchievementIcon icon="aegis" className="w-7 h-7" />
               </div>
               <div className="min-w-0">
-                <h2 className="text-xl font-black text-white truncate">{profile.nickname}</h2>
+                <NicknameWithTeamTag
+                  nickname={profile.nickname}
+                  teamTag={profile.equippedTeamTag}
+                  className="text-xl font-black text-white"
+                />
                 <div className="text-xs text-slate-400 truncate">{profile.email}</div>
               </div>
             </div>
@@ -411,7 +476,7 @@ export default function Profile({ onBack }: { onBack: () => void }) {
           <div className="bg-ti9-panel p-4 rounded-2xl mb-4 border border-ti9-accent/20">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-ti9-accent">
-                Pinned Showcase
+                Showcase of Achievements
               </h3>
               <span className="text-[11px] font-mono text-slate-400">
                 {validPinnedIds.length}/3
@@ -420,11 +485,70 @@ export default function Profile({ onBack }: { onBack: () => void }) {
             <AchievementShowcase pinnedIds={validPinnedIds} />
           </div>
 
-          <div className="bg-ti9-panel p-4 rounded-2xl mb-5 border border-white/5">
+          <div className="bg-ti9-panel p-4 rounded-2xl mb-4 border border-white/5">
             <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 mb-3">
               Most Drafted Lineup
             </h3>
             <FavoriteLineupGrid slots={topPlayers} />
+          </div>
+
+          <div className="bg-ti9-panel p-4 rounded-2xl mb-5 border border-white/5">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">
+                Team Tags
+              </h3>
+              <span className="text-[11px] font-mono font-bold text-ti9-accent">
+                {unlockedTagsCount} / {totalUniqueTags}
+              </span>
+            </div>
+
+            {unlockedTagsCount === 0 ? (
+              <p className="text-xs text-slate-500">
+                Win tournaments or Daily Challenges to unlock team tags.
+              </p>
+            ) : (
+              <div className="flex flex-wrap gap-1.5 font-sans">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const updated = await equipTeamTag(null);
+                    setProfile(updated);
+                  }}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
+                    !profile.equippedTeamTag
+                      ? 'bg-ti9-accent text-ti9-dark border-ti9-accent'
+                      : 'bg-ti9-dark text-slate-400 border-white/10 hover:text-white'
+                  }`}
+                >
+                  None
+                </button>
+                {(profile.unlockedTeamTags || []).map((tag) => {
+                  const active = profile.equippedTeamTag === tag;
+                  const tier = getTeamTagTier(tag);
+                  const style = TEAM_TAG_RARITY_STYLES[tier];
+
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      title={`${style.label} tag`}
+                      onClick={async () => {
+                        const updated = await equipTeamTag(tag);
+                        setProfile(updated);
+                      }}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition inline-flex items-center gap-1.5 ${
+                        active ? style.activeBtn : style.idleBtn
+                      }`}
+                    >
+                      <span className="font-extrabold">[{tag}]</span>
+                      <span className="text-[9px] font-extrabold uppercase tracking-wider opacity-80">
+                        {style.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           <div className="flex bg-ti9-panel p-1 rounded-xl border border-white/5 mb-4">
@@ -497,7 +621,7 @@ export default function Profile({ onBack }: { onBack: () => void }) {
                 {filteredAchievements.map((ach) => {
                   const isUnlocked = profile.unlockedAchievements.includes(ach.id);
                   const isPinned = validPinnedIds.includes(ach.id);
-                  const tier = TIER_STYLES[ach.tier];
+                  const tier = TIER_STYLES[ach.tier] ?? TIER_STYLES.gold;
 
                   return (
                     <div
@@ -705,8 +829,12 @@ export default function Profile({ onBack }: { onBack: () => void }) {
               <div className="w-12 h-12 rounded-xl bg-ti9-panel border border-ti9-accent/50 flex items-center justify-center text-ti9-accent">
                 <AchievementIcon icon="aegis" className="w-6 h-6" />
               </div>
-              <div>
-                <h3 className="text-lg font-black text-white">{viewingFriend.nickname}</h3>
+              <div className="min-w-0">
+                <NicknameWithTeamTag
+                  nickname={viewingFriend.nickname}
+                  teamTag={viewingFriend.equippedTeamTag}
+                  className="text-lg font-black text-white"
+                />
                 <div className="text-[11px] font-mono text-slate-400">
                   Achievements: {viewingFriend.unlockedAchievements.length}/{totalCount}
                 </div>
@@ -717,7 +845,7 @@ export default function Profile({ onBack }: { onBack: () => void }) {
 
             <div className="mb-2">
               <h4 className="text-[10px] font-extrabold uppercase tracking-widest text-ti9-accent">
-                Pinned Showcase
+                Showcase of Achievements
               </h4>
             </div>
             <AchievementShowcase pinnedIds={viewingFriend.pinnedAchievements} compact />

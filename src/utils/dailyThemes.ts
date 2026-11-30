@@ -1,5 +1,5 @@
 import type { Roster, TournamentResult } from '../types';
-import { getTodayDateStr } from './draft';
+import { ALL_TEAMS, getTodayDateStr, playersOfTeam } from './draft';
 import { getSeededRandom } from './rng';
 
 export interface DailyTheme {
@@ -105,15 +105,30 @@ const TI_WINNERS: Record<number, string[]> = {
 const hasKeyword = (team: string, list: string[]) =>
   list.some((item) => team.toLowerCase().includes(item.toLowerCase()));
 
+const matchesPlayerKey = (playerId: string, nickname: string, key: string): boolean => {
+  const cleanKey = key.toLowerCase();
+  const cleanId = playerId.toLowerCase();
+  const cleanNick = nickname.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const cleanKeyAlpha = cleanKey.replace(/[^a-z0-9]/g, '');
+
+  return (
+    cleanId === cleanKey ||
+    cleanId.startsWith(`${cleanKey}_`) ||
+    cleanNick === cleanKeyAlpha
+  );
+};
+
 const hasPlayerInRoster = (roster: Roster | undefined, playerId: string): boolean => {
   if (!roster) return false;
-  const key = playerId.toLowerCase();
   return Object.values(roster).some(
-    (p) =>
-      p !== null &&
-      (p.id.toLowerCase() === key ||
-        p.id.toLowerCase().startsWith(`${key}_`) ||
-        p.nickname.toLowerCase().replace(/[^a-z0-9]/g, '') === key.replace(/[^a-z0-9]/g, ''))
+    (p) => p !== null && matchesPlayerKey(p.id, p.nickname, playerId)
+  );
+};
+
+const isPlayerAvailableInTheme = (theme: DailyTheme, playerId: string): boolean => {
+  const matchingTeams = ALL_TEAMS.filter((t) => theme.filter(t.team, t.year));
+  return matchingTeams.some((t) =>
+    playersOfTeam(t.team, t.year).some((p) => matchesPlayerKey(p.id, p.nickname, playerId))
   );
 };
 
@@ -249,8 +264,14 @@ export function getThemeForDate(dateStr: string): DailyTheme {
 
 export function getTaskForDate(dateStr: string, theme?: DailyTheme): DailyTask {
   const activeTheme = theme ?? getThemeForDate(dateStr);
+  const compatibleTasks = DAILY_TASKS.filter(
+    (task) => !task.requiredPlayerId || isPlayerAvailableInTheme(activeTheme, task.requiredPlayerId)
+  );
+  const pool = compatibleTasks.length > 0 ? compatibleTasks : DAILY_TASKS.filter((t) => !t.requiredPlayerId);
+  const finalPool = pool.length > 0 ? pool : DAILY_TASKS;
+
   const rng = getSeededRandom(`task_${dateStr}_${activeTheme.id}`);
-  return DAILY_TASKS[Math.floor(rng() * DAILY_TASKS.length)];
+  return finalPool[Math.floor(rng() * finalPool.length)];
 }
 
 export function getTodayTheme(): DailyTheme {

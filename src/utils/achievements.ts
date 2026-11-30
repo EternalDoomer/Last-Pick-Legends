@@ -2,6 +2,7 @@ import type { UserProfile } from './storage';
 import type { AchievementIconKey } from '../components/AchievementIcon';
 
 export type AchievementCategory = 'matches' | 'wins' | 'daily' | 'special';
+export type AchievementTier = 'bronze' | 'silver' | 'gold' | 'diamond';
 
 export interface Achievement {
   id: string;
@@ -9,7 +10,7 @@ export interface Achievement {
   desc: string;
   category: AchievementCategory;
   icon: AchievementIconKey;
-  tier: 'bronze' | 'silver' | 'gold';
+  tier: AchievementTier;
 }
 
 export const ALL_ACHIEVEMENTS: Achievement[] = [
@@ -44,6 +45,7 @@ export const ALL_ACHIEVEMENTS: Achievement[] = [
   { id: 'spec_upper', title: 'Flawless Run', desc: 'Win without dropping to Lower Bracket', category: 'special', icon: 'upper_arrow', tier: 'silver' },
   { id: 'spec_lower', title: 'Lower Bracket King', desc: 'Win after dropping in Upper Quarterfinal', category: 'special', icon: 'lower_phoenix', tier: 'gold' },
   { id: 'spec_scouter', title: 'Talent Scout', desc: 'Draft 50 unique players across runs', category: 'special', icon: 'scout', tier: 'silver' },
+  { id: 'last_pick_legend', title: 'Last Pick Legend', desc: 'For dedication to the game', category: 'special', icon: 'aegis', tier: 'diamond' },
 ];
 
 export function checkAchievements(profile: UserProfile): string[] {

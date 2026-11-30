@@ -533,7 +533,7 @@ export default function DraftScreen({
                 className="w-full bg-ti9-dark text-ti9-light hover:bg-ti9-panel disabled:opacity-30 disabled:cursor-not-allowed rounded-lg py-3 text-lg font-bold border border-ti9-accent/30 transition transform active:scale-95 shadow-[0_0_15px_rgba(212,175,55,0.1)]"
               >
                 <DiceIcon className="w-[1.15em] h-[1.15em] inline-block align-[-0.2em] mr-1.5 text-ti9-accent" />
-                <span>Reroll ({rerollsLeft})</span>
+                <span>Reroll</span>
               </button>
             )}
 

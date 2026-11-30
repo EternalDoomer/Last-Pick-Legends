@@ -1,11 +1,55 @@
+import { useState, useRef } from 'react';
 import { ALL_PLAYERS, ALL_TEAMS } from '../utils/draft';
+import { ALL_ACHIEVEMENTS } from '../utils/achievements';
+import {
+  LAST_PICK_LEGEND_ACHIEVEMENT_ID,
+  SECRET_MAP_SEQUENCE,
+  unlockSecretAchievement,
+} from '../utils/storage';
 import AchievementIcon from './AchievementIcon';
+import AchievementToast from './AchievementToast';
+import type { Achievement } from '../types';
+
+const FALLBACK_LEGEND_ACHIEVEMENT: Achievement = {
+  id: LAST_PICK_LEGEND_ACHIEVEMENT_ID,
+  title: 'Last Pick Legend',
+  desc: 'For dedication to the game',
+  icon: 'aegis',
+  category: 'special',
+  tier: 'diamond',
+};
 
 export default function HomeScreen({
   onNavigate,
 }: {
   onNavigate: (screen: string) => void;
 }) {
+  const stepRef = useRef<number>(0);
+  const [unlockedToast, setUnlockedToast] = useState<Achievement | null>(null);
+
+  const handleMapMarkerClick = async (markerKey: (typeof SECRET_MAP_SEQUENCE)[number]) => {
+    const expectedKey = SECRET_MAP_SEQUENCE[stepRef.current];
+
+    if (markerKey === expectedKey) {
+      const nextStep = stepRef.current + 1;
+
+      if (nextStep >= SECRET_MAP_SEQUENCE.length) {
+        stepRef.current = 0;
+        const isNewlyUnlocked = await unlockSecretAchievement(LAST_PICK_LEGEND_ACHIEVEMENT_ID);
+        if (isNewlyUnlocked) {
+          const found = ALL_ACHIEVEMENTS.find((a) => a.id === LAST_PICK_LEGEND_ACHIEVEMENT_ID);
+          setUnlockedToast(found ?? FALLBACK_LEGEND_ACHIEVEMENT);
+        }
+      } else {
+        stepRef.current = nextStep;
+      }
+      return;
+    }
+
+    // Если нажали на самый первый маркер (Radiant 1) — начинаем цепочку заново с шага 1
+    stepRef.current = markerKey === SECRET_MAP_SEQUENCE[0] ? 1 : 0;
+  };
+
   return (
     <div className="relative flex flex-col min-h-screen bg-ti9-dark text-ti9-light pb-8 overflow-hidden">
       {/* SUBTLE AMBIENT TOP GLOW */}
@@ -144,36 +188,44 @@ export default function HomeScreen({
             <span className="text-[6.5px] tracking-wider font-extrabold text-rose-300/90">DIRE</span>
           </div>
 
-          {[
-            { pos: 1, style: 'bottom-[11%] left-[45%]' },
-            { pos: 2, style: 'bottom-[36%] left-[36%]' },
-            { pos: 3, style: 'top-[14%] left-[14%]' },
-            { pos: 4, style: 'bottom-[54%] left-[11%]' },
-            { pos: 5, style: 'bottom-[11%] left-[23%]' },
-          ].map((p) => (
-            <div
-              key={`rad-${p.pos}`}
+          {(
+            [
+              { pos: 1, key: 'radiant-1', style: 'bottom-[11%] left-[45%]' },
+              { pos: 2, key: 'radiant-2', style: 'bottom-[36%] left-[36%]' },
+              { pos: 3, key: 'radiant-3', style: 'top-[14%] left-[14%]' },
+              { pos: 4, key: 'radiant-4', style: 'bottom-[54%] left-[11%]' },
+              { pos: 5, key: 'radiant-5', style: 'bottom-[11%] left-[23%]' },
+            ] as const
+          ).map((p) => (
+            <button
+              key={p.key}
+              type="button"
+              onClick={() => handleMapMarkerClick(p.key)}
               title={`Radiant Pos ${p.pos}`}
-              className={`absolute ${p.style} -translate-x-1/2 translate-y-1/2 w-5 h-5 rounded-full bg-gradient-to-br from-emerald-400 to-green-600 text-slate-950 ring-2 ring-[#181326] shadow-md flex items-center justify-center text-[10px] font-extrabold cursor-pointer transition-transform duration-200 hover:scale-125 hover:z-10`}
+              className={`absolute ${p.style} -translate-x-1/2 translate-y-1/2 w-5 h-5 rounded-full bg-gradient-to-br from-emerald-400 to-green-600 text-slate-950 ring-2 ring-[#181326] shadow-md flex items-center justify-center text-[10px] font-extrabold cursor-pointer active:scale-90 transition-transform duration-200 hover:scale-125 hover:z-10`}
             >
               {p.pos}
-            </div>
+            </button>
           ))}
 
-          {[
-            { pos: 1, style: 'top-[11%] right-[45%]' },
-            { pos: 2, style: 'top-[36%] right-[36%]' },
-            { pos: 3, style: 'bottom-[14%] right-[14%]' },
-            { pos: 4, style: 'top-[54%] right-[11%]' },
-            { pos: 5, style: 'top-[11%] right-[23%]' },
-          ].map((p) => (
-            <div
-              key={`dire-${p.pos}`}
+          {(
+            [
+              { pos: 1, key: 'dire-1', style: 'top-[11%] right-[45%]' },
+              { pos: 2, key: 'dire-2', style: 'top-[36%] right-[36%]' },
+              { pos: 3, key: 'dire-3', style: 'bottom-[14%] right-[14%]' },
+              { pos: 4, key: 'dire-4', style: 'top-[54%] right-[11%]' },
+              { pos: 5, key: 'dire-5', style: 'top-[11%] right-[23%]' },
+            ] as const
+          ).map((p) => (
+            <button
+              key={p.key}
+              type="button"
+              onClick={() => handleMapMarkerClick(p.key)}
               title={`Dire Pos ${p.pos}`}
-              className={`absolute ${p.style} translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-gradient-to-br from-rose-500 to-red-700 text-white ring-2 ring-[#181326] shadow-md flex items-center justify-center text-[10px] font-extrabold cursor-pointer transition-transform duration-200 hover:scale-125 hover:z-10`}
+              className={`absolute ${p.style} translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-gradient-to-br from-rose-500 to-red-700 text-white ring-2 ring-[#181326] shadow-md flex items-center justify-center text-[10px] font-extrabold cursor-pointer active:scale-90 transition-transform duration-200 hover:scale-125 hover:z-10`}
             >
               {p.pos}
-            </div>
+            </button>
           ))}
         </div>
       </div>
@@ -216,6 +268,13 @@ export default function HomeScreen({
       <div className="text-center text-[11px] text-slate-500 mt-5 px-4">
         Non-commercial fan project dedicated to The International history.
       </div>
+
+      {unlockedToast && (
+        <AchievementToast
+          achievement={unlockedToast}
+          onDone={() => setUnlockedToast(null)}
+        />
+      )}
     </div>
   );
 }

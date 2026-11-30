@@ -210,8 +210,9 @@ export default function FreeMode({
                     </button>
 
                     <button
+                      type="button"
                       onClick={() => toggleBatch(teams)}
-                      className={`mr-2.5 px-2 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-wider border transition shrink-0 ${
+                      className={`mr-2.5 w-14 h-6 inline-flex items-center justify-center rounded-lg text-[10px] font-extrabold uppercase tracking-wider border transition shrink-0 ${
                         allInGroupSelected
                           ? 'bg-rose-950/40 text-rose-300 border-rose-500/30 hover:bg-rose-900/50'
                           : 'bg-ti9-dark/70 text-ti9-teal border-ti9-teal/30 hover:bg-ti9-teal/15'
@@ -291,18 +292,17 @@ export default function FreeMode({
                       </div>
                     </button>
 
-                    {teams.length > 1 && (
-                      <button
-                        onClick={() => toggleBatch(teams)}
-                        className={`mr-2.5 px-2 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-wider border transition shrink-0 ${
-                          allInGroupSelected
-                            ? 'bg-rose-950/40 text-rose-300 border-rose-500/30 hover:bg-rose-900/50'
-                            : 'bg-ti9-dark/70 text-ti9-teal border-ti9-teal/30 hover:bg-ti9-teal/15'
-                        }`}
-                      >
-                        {allInGroupSelected ? 'Clear' : 'All'}
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() => toggleBatch(teams)}
+                      className={`mr-2.5 w-14 h-6 inline-flex items-center justify-center rounded-lg text-[10px] font-extrabold uppercase tracking-wider border transition shrink-0 ${
+                        allInGroupSelected
+                          ? 'bg-rose-950/40 text-rose-300 border-rose-500/30 hover:bg-rose-900/50'
+                          : 'bg-ti9-dark/70 text-ti9-teal border-ti9-teal/30 hover:bg-ti9-teal/15'
+                      }`}
+                    >
+                      {allInGroupSelected ? 'Clear' : 'All'}
+                    </button>
                   </div>
 
                   {isExpanded && (

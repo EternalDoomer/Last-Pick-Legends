@@ -1,10 +1,12 @@
-import { useEffect, useState, useCallback } from 'react';
-import type { TournamentResult, GameMode, MatchSpeed } from '../types';
-import { trackMatch } from '../utils/storage';
+import { useEffect, useState, useCallback, useRef } from 'react';
+import type { TournamentResult, GameMode, MatchSpeed, Roster } from '../types';
+import { trackMatch, getProfile, grantTeamTagReward } from '../utils/storage';
 import { ALL_ACHIEVEMENTS } from '../utils/achievements';
-import { normalizePlacement } from '../utils/draft';
+import { normalizePlacement, formatTeamLabel } from '../utils/draft';
+import { pickTeamReward, type RewardCaseSource, type TeamTagTier } from '../utils/teamRewards';
 import TacticLabel from './TacticBadge';
 import AchievementToast, { type UnlockedAchievementToastItem } from './AchievementToast';
+import TeamRewardCase from './TeamRewardCase';
 
 const LEGACY_ROUND_MAP: Record<string, string> = {
   'Верхняя сетка: Четвертьфинал': 'Upper Bracket: Quarterfinal',
@@ -16,50 +18,147 @@ const LEGACY_ROUND_MAP: Record<string, string> = {
   'Гранд-финал': 'Grand Final',
 };
 
+function DraftedRosterCard({ roster, avgRating }: { roster?: Roster; avgRating: number }) {
+  if (!roster) return null;
+
+  const slots = [1, 2, 3, 4, 5].map((pos) => {
+    const rawSlot = Array.isArray(roster)
+      ? roster[pos - 1]
+      : (roster as Record<number, unknown>)[pos];
+
+    if (!rawSlot) {
+      return { pos, nickname: '—', subLabel: '' };
+    }
+
+    const player =
+      typeof rawSlot === 'object' && rawSlot !== null && 'player' in rawSlot
+        ? (rawSlot as { player?: Record<string, unknown> }).player
+        : (rawSlot as Record<string, unknown>);
+
+    const nickname =
+      (typeof player?.nickname === 'string' && player.nickname) ||
+      (typeof player?.name === 'string' && player.name) ||
+      (typeof rawSlot === 'string' && rawSlot) ||
+      '—';
+
+    const team = typeof player?.team === 'string' ? player.team : '';
+    const year = typeof player?.year === 'number' ? player.year : undefined;
+    const subLabel =
+      team && year !== undefined
+        ? formatTeamLabel(team, year)
+        : team || (year !== undefined ? String(year) : '');
+
+    return { pos, nickname, subLabel };
+  });
+
+  return (
+    <div className="bg-ti9-panel/95 p-3.5 rounded-2xl border border-ti9-accent/25 shadow-md">
+      <div className="flex items-center justify-between mb-2.5">
+        <span className="text-[11px] font-extrabold uppercase tracking-widest text-ti9-accent">
+          Your Drafted Roster
+        </span>
+        {avgRating > 0 && (
+          <span className="text-[11px] font-mono font-bold text-ti9-teal">
+            Avg OVR: {Math.round(avgRating)}
+          </span>
+        )}
+      </div>
+
+      <div className="grid grid-cols-5 gap-1.5">
+        {slots.map((slot) => (
+          <div
+            key={slot.pos}
+            title={slot.subLabel ? `${slot.nickname} (${slot.subLabel})` : slot.nickname}
+            className="bg-ti9-dark/80 p-2 rounded-xl border border-white/5 text-center min-w-0"
+          >
+            <div className="text-[9px] font-mono font-bold text-ti9-teal mb-1">
+              POS {slot.pos}
+            </div>
+            <div className="font-bold text-xs text-white truncate">{slot.nickname}</div>
+            {slot.subLabel && (
+              <div className="text-[9px] text-slate-400 truncate mt-0.5">{slot.subLabel}</div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function ResultScreen({
   result,
+  roster,
   onRestart,
   speed,
   mode,
   avgRating = 0,
   savedBudget = 0,
+  dailyTaskCompleted = false,
 }: {
   result: TournamentResult;
+  roster?: Roster;
   onRestart: () => void;
   speed: MatchSpeed;
   mode: GameMode;
   avgRating?: number;
   savedBudget?: number;
+  dailyTaskCompleted?: boolean;
 }) {
   const [matchIdx, setMatchIdx] = useState(0);
   const [mapCount, setMapCount] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
   const [expandedMatches, setExpandedMatches] = useState<Set<number>>(new Set());
   const [toastQueue, setToastQueue] = useState<UnlockedAchievementToastItem[]>([]);
+  const [rewardCase, setRewardCase] = useState<{
+    source: RewardCaseSource;
+    reward: string | null;
+    reelPool: string[];
+    isChampionDrop: boolean;
+    tier: TeamTagTier;
+  } | null>(null);
+
+  const processedResultRef = useRef(false);
 
   const handleDismissToast = useCallback(() => {
     setToastQueue((prev) => prev.slice(1));
   }, []);
 
   useEffect(() => {
-    if (isFinished && mode !== 'free') {
-      const newlyUnlockedIds = trackMatch(result, mode, avgRating, savedBudget);
-      if (newlyUnlockedIds.length > 0) {
-        const items: UnlockedAchievementToastItem[] = newlyUnlockedIds
-          .map((id) => ALL_ACHIEVEMENTS.find((a) => a.id === id))
-          .filter((a): a is NonNullable<typeof a> => Boolean(a))
-          .map((a) => ({
-            id: a.id,
-            title: a.title,
-            icon: a.icon,
-          }));
+    if (!isFinished || mode === 'free' || processedResultRef.current) return;
+    processedResultRef.current = true;
 
-        if (items.length > 0) {
-          setToastQueue((prev) => [...prev, ...items]);
-        }
+    const newlyUnlockedIds = trackMatch(result, mode, avgRating, savedBudget);
+    if (newlyUnlockedIds.length > 0) {
+      const items: UnlockedAchievementToastItem[] = newlyUnlockedIds
+        .map((id) => ALL_ACHIEVEMENTS.find((a) => a.id === id))
+        .filter((a): a is NonNullable<typeof a> => Boolean(a))
+        .map((a) => ({
+          id: a.id,
+          title: a.title,
+          icon: a.icon,
+        }));
+
+      if (items.length > 0) {
+        setToastQueue((prev) => [...prev, ...items]);
       }
     }
-  }, [isFinished, result, mode, avgRating, savedBudget]);
+
+    if (result.champion) {
+      const profile = getProfile();
+      const source: RewardCaseSource =
+        mode === 'daily'
+          ? dailyTaskCompleted
+            ? 'daily_task'
+            : 'daily_no_task'
+          : 'other_mode';
+
+      const picked = pickTeamReward(source, profile.unlockedTeamTags || []);
+      if (picked.reward) {
+        void grantTeamTagReward(picked.reward, false);
+      }
+      setRewardCase({ source, ...picked });
+    }
+  }, [isFinished, result, mode, avgRating, savedBudget, dailyTaskCompleted]);
 
   useEffect(() => {
     if (isFinished) return;
@@ -160,7 +259,44 @@ export default function ResultScreen({
           >
             {isFinished ? (
               <>
-                {result.champion && <span className="mr-2">🏆</span>}
+                {result.champion && (
+                  <svg
+                    className="w-[1.12em] h-[1.12em] inline-block align-[-0.18em] mr-2 text-ti9-dark"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4.2 11.4C4.2 6.3 7.7 2.8 12 2.8C16.3 2.8 19.8 6.3 19.8 11.4C21.3 11.7 21.8 13.3 20.6 14.5C19.4 15.7 17.6 16.5 16.1 19.8C15.5 21 13.9 21.4 12 21.4C10.1 21.4 8.5 21 7.9 19.8C6.4 16.5 4.6 15.7 3.4 14.5C2.2 13.3 2.7 11.7 4.2 11.4Z"
+                      fill="currentColor"
+                      fillOpacity="0.14"
+                      strokeWidth="1.8"
+                    />
+                    <path
+                      d="M12 5.2C9.6 5.2 8.2 7.1 8.8 9.2C9.5 11.5 14.5 12.5 15.2 14.8C15.8 16.9 14.4 18.8 12 18.8"
+                      strokeWidth="1.45"
+                    />
+                    <circle cx="5.2" cy="13.2" r="0.95" fill="currentColor" stroke="none" />
+                    <circle cx="18.8" cy="13.2" r="0.95" fill="currentColor" stroke="none" />
+                    <circle cx="9.6" cy="19.1" r="0.9" fill="currentColor" stroke="none" />
+                    <circle cx="14.4" cy="19.1" r="0.9" fill="currentColor" stroke="none" />
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="2.6"
+                      fill="currentColor"
+                      fillOpacity="0.25"
+                      strokeWidth="1.5"
+                    />
+                    <path
+                      d="M12 8.2V9.1M12 14.9V15.8M8.2 12H9.1M14.9 12H15.8M9.3 9.3L9.95 9.95M14.05 14.05L14.7 14.7M14.7 9.3L14.05 9.95M9.95 14.05L9.3 14.7"
+                      strokeWidth="1.35"
+                    />
+                  </svg>
+                )}
                 {placementLabel}
               </>
             ) : (
@@ -175,6 +311,21 @@ export default function ResultScreen({
           )}
         </div>
       </div>
+
+      {isFinished && <DraftedRosterCard roster={roster} avgRating={avgRating} />}
+
+      {isFinished && rewardCase && (
+        <TeamRewardCase
+          source={rewardCase.source}
+          reward={rewardCase.reward}
+          reelPool={rewardCase.reelPool}
+          isChampionDrop={rewardCase.isChampionDrop}
+          tier={rewardCase.tier}
+          onClaimed={async (tag) => {
+            await grantTeamTagReward(tag, true);
+          }}
+        />
+      )}
 
       <div className="space-y-2.5">
         {result.matches.map((m, index) => {
@@ -294,7 +445,7 @@ export default function ResultScreen({
                               }`}
                               title={map.event}
                             >
-                              ⚡ {map.event}
+                              {map.event}
                               {isComebackDespiteEvent && (
                                 <span className="ml-1.5 text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300">
                                   Comeback!
@@ -327,10 +478,20 @@ export default function ResultScreen({
       <div className="flex flex-col sm:flex-row gap-3 pt-2">
         {!isFinished && (
           <button
+            type="button"
             onClick={handleSkip}
             className="flex-1 bg-ti9-panel hover:bg-slate-700 rounded-xl py-3.5 font-bold border border-ti9-accent/30 transition"
           >
-            Skip ⏩
+            <span>Skip</span>
+            <svg
+              className="w-[1.15em] h-[1.15em] inline-block align-[-0.2em] ml-1.5 text-ti9-accent"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <polygon points="3.5 6.5 11.5 12 3.5 17.5" />
+              <polygon points="12.5 6.5 20.5 12 12.5 17.5" />
+            </svg>
           </button>
         )}
 

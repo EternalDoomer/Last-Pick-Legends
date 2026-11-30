@@ -1,0 +1,173 @@
+import { useEffect, useState } from 'react';
+import { getTeamTagTier, type RewardCaseSource, type TeamTagTier } from '../utils/teamRewards';
+
+interface TeamRewardCaseProps {
+  source: RewardCaseSource;
+  reward: string | null;
+  reelPool: string[];
+  isChampionDrop: boolean;
+  tier: TeamTagTier;
+  onClaimed: (teamTag: string) => void;
+}
+
+const TAG_TIER_STYLES: Record<
+  TeamTagTier,
+  {
+    badge: string;
+    label: string;
+    tagText: string;
+  }
+> = {
+  diamond: {
+    badge: 'border-cyan-300/60 bg-cyan-950/45 text-cyan-200',
+    label: 'DIAMOND · TI CHAMPION',
+    tagText: 'text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-sky-300 to-indigo-200',
+  },
+  gold: {
+    badge: 'border-ti9-accent/60 bg-ti9-accent/15 text-ti9-accent',
+    label: 'GOLD · LEGENDARY',
+    tagText: 'text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-ti9-accent to-amber-400',
+  },
+  silver: {
+    badge: 'border-slate-300/40 bg-slate-800/60 text-slate-200',
+    label: 'SILVER · TEAM',
+    tagText: 'text-slate-100',
+  },
+};
+
+export default function TeamRewardCase({
+  source,
+  reward,
+  reelPool,
+  isChampionDrop,
+  tier,
+  onClaimed,
+}: TeamRewardCaseProps) {
+  const [phase, setPhase] = useState<'idle' | 'spinning' | 'finished'>(reward ? 'idle' : 'finished');
+  const [displayTeam, setDisplayTeam] = useState<string>(reelPool[0] || reward || '???');
+  const [claimed, setClaimed] = useState(false);
+
+  useEffect(() => {
+    setDisplayTeam(reelPool[0] || reward || '???');
+    setClaimed(false);
+    setPhase(reward ? 'idle' : 'finished');
+  }, [reward, reelPool]);
+
+  useEffect(() => {
+    if (phase !== 'spinning' || !reward) return;
+
+    const pool = reelPool.length > 0 ? reelPool : [reward];
+    let idx = 0;
+    let tick = 0;
+    const totalTicks = 24;
+
+    const interval = setInterval(() => {
+      tick++;
+      if (tick >= totalTicks) {
+        clearInterval(interval);
+        setDisplayTeam(reward);
+        setPhase('finished');
+      } else {
+        idx = (idx + 1) % pool.length;
+        setDisplayTeam(pool[idx]);
+      }
+    }, 75);
+
+    return () => clearInterval(interval);
+  }, [phase, reward, reelPool]);
+
+  const handleStartSpin = () => {
+    if (!reward || phase !== 'idle') return;
+    setPhase('spinning');
+  };
+
+  const sourceLabel =
+    source === 'daily_task'
+      ? 'TI Champions Case · Daily + Task'
+      : source === 'daily_no_task'
+      ? 'Mixed Victory Case · Daily Challenge'
+      : 'Team Tag Drop · Victory Reward';
+
+  if (!reward) {
+    return (
+      <div className="bg-ti9-panel/95 border border-ti9-accent/35 rounded-2xl p-4 text-center">
+        <div className="text-[11px] font-extrabold uppercase tracking-widest text-ti9-accent mb-1">
+          {sourceLabel}
+        </div>
+        <div className="text-sm font-semibold text-slate-300">
+          All available team tags from this pool have already been unlocked!
+        </div>
+      </div>
+    );
+  }
+
+  const activeTier = phase === 'finished' ? tier : getTeamTagTier(displayTeam);
+  const tierStyle = TAG_TIER_STYLES[activeTier];
+  const centerLabel =
+    phase === 'idle'
+      ? 'Victory Case Ready'
+      : phase === 'spinning'
+      ? 'Spinning teams...'
+      : 'Unlocked Team Tag';
+
+  return (
+    <div className="relative overflow-hidden bg-gradient-to-b from-ti9-panel via-ti9-panel to-ti9-dark/95 border border-ti9-accent/60 rounded-2xl p-4 shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-ti9-accent/15 text-ti9-accent border border-ti9-accent/30">
+          {sourceLabel}
+        </span>
+        <span
+          className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border ${tierStyle.badge}`}
+        >
+          {tierStyle.label}
+        </span>
+      </div>
+
+      <div className="bg-ti9-dark/90 border border-white/10 rounded-xl py-4 px-3 text-center mb-3">
+        <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">
+          {centerLabel}
+        </div>
+        <div
+          className={`text-2xl font-black tracking-tight transition-all ${
+            phase === 'spinning'
+              ? 'text-ti9-teal animate-pulse'
+              : phase === 'idle'
+              ? 'text-white/80'
+              : tierStyle.tagText
+          }`}
+        >
+          {phase === 'idle' ? '[?]' : `[${displayTeam}]`}
+        </div>
+        {phase === 'finished' && isChampionDrop && (
+          <div className="text-[10px] font-bold text-cyan-300/90 mt-1">
+            Aegis winner tag unlocked
+          </div>
+        )}
+      </div>
+
+      {phase === 'idle' && (
+        <button
+          type="button"
+          onClick={handleStartSpin}
+          className="w-full py-2.5 rounded-xl font-extrabold text-xs uppercase tracking-wider transition bg-ti9-accent text-ti9-dark hover:bg-amber-400 shadow-[0_0_18px_rgba(212,175,55,0.25)]"
+        >
+          Spin Case
+        </button>
+      )}
+
+      {phase === 'finished' && (
+        <button
+          type="button"
+          disabled={claimed}
+          onClick={() => {
+            setClaimed(true);
+            onClaimed(reward);
+          }}
+          className="w-full py-2.5 rounded-xl font-extrabold text-xs uppercase tracking-wider transition bg-ti9-accent text-ti9-dark hover:bg-amber-400 disabled:bg-emerald-500/20 disabled:text-emerald-300 disabled:border disabled:border-emerald-400/40"
+        >
+          {claimed ? `Equipped [${reward}]` : `Equip [${reward}] to Profile`}
+        </button>
+      )}
+    </div>
+  );
+}

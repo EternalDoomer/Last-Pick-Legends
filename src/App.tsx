@@ -7,7 +7,7 @@ import Database from './components/Database';
 import FreeMode from './components/FreeMode';
 import DailyChallenge from './components/DailyChallenge';
 import type { TournamentResult, GameMode, MatchSpeed, TeamOption, Roster } from './types';
-import { saveDailyResult, recordRosterDrafted } from './utils/storage';
+import { saveDailyResult, recordRosterDrafted, getSavedMatchSpeed, saveMatchSpeed } from './utils/storage';
 import { auth } from './utils/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
 import { getTodayTheme, getTodayTask, getThemeForDate } from './utils/dailyThemes';
@@ -26,13 +26,19 @@ type Screen =
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>('home');
-  const [matchSpeed, setMatchSpeed] = useState<MatchSpeed>('normal');
+  const [matchSpeed, setMatchSpeed] = useState<MatchSpeed>(() => getSavedMatchSpeed());
   const [result, setResult] = useState<TournamentResult | null>(null);
   const [lastMeta, setLastMeta] = useState<{ avg: number; saved: number }>({ avg: 0, saved: 0 });
+  const [lastRoster, setLastRoster] = useState<Roster | undefined>(undefined);
+  const [lastDailyTaskCompleted, setLastDailyTaskCompleted] = useState<boolean>(false);
   const [freePool, setFreePool] = useState<TeamOption[] | undefined>();
   const [dailyPracticeDate, setDailyPracticeDate] = useState<string | undefined>();
   const [resultMode, setResultMode] = useState<GameMode>('normal');
   const [authReady, setAuthReady] = useState(false);
+
+  useEffect(() => {
+    saveMatchSpeed(matchSpeed);
+  }, [matchSpeed]);
 
   useEffect(() => {
     document.documentElement.lang = 'en';
@@ -44,6 +50,8 @@ export default function App() {
 
   const handleRestart = () => {
     setResult(null);
+    setLastRoster(undefined);
+    setLastDailyTaskCompleted(false);
     setFreePool(undefined);
     setDailyPracticeDate(undefined);
     setScreen('home');
@@ -57,6 +65,7 @@ export default function App() {
   ) => {
     setResult(r);
     setLastMeta({ avg, saved });
+    setLastRoster(draftedRoster);
 
     const currentMode = screen.replace('draft_', '') as GameMode;
     const isPracticeRun = screen === 'draft_daily' && Boolean(dailyPracticeDate);
@@ -69,7 +78,10 @@ export default function App() {
       const theme = getTodayTheme();
       const task = getTodayTask(theme);
       const taskCompleted = task.check(r, avg, saved, theme.budget, draftedRoster);
+      setLastDailyTaskCompleted(taskCompleted);
       saveDailyResult(r.placement, taskCompleted, avg, saved, theme.title);
+    } else {
+      setLastDailyTaskCompleted(false);
     }
 
     setResultMode(isPracticeRun ? 'free' : currentMode);
@@ -124,11 +136,13 @@ export default function App() {
         <div className="p-4">
           <ResultScreen
             result={result}
+            roster={lastRoster}
             onRestart={handleRestart}
             speed={matchSpeed}
             mode={resultMode}
             avgRating={lastMeta.avg}
             savedBudget={lastMeta.saved}
+            dailyTaskCompleted={lastDailyTaskCompleted}
           />
         </div>
       )}

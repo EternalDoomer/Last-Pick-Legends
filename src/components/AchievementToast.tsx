@@ -20,7 +20,7 @@ export default function AchievementToast({
 
     const timer = window.setTimeout(() => {
       onDismiss();
-    }, 3000);
+    }, 5000);
 
     return () => window.clearTimeout(timer);
   }, [achievement, onDismiss]);
