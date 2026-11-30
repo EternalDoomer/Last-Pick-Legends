@@ -8,7 +8,7 @@ import {
 } from '../utils/storage';
 import AchievementIcon from './AchievementIcon';
 import AchievementToast from './AchievementToast';
-import type { Achievement } from '../types';
+import type { Achievement } from '../utils/achievements';
 
 const FALLBACK_LEGEND_ACHIEVEMENT: Achievement = {
   id: LAST_PICK_LEGEND_ACHIEVEMENT_ID,
@@ -272,7 +272,7 @@ export default function HomeScreen({
       {unlockedToast && (
         <AchievementToast
           achievement={unlockedToast}
-          onDone={() => setUnlockedToast(null)}
+          onDismiss={() => setUnlockedToast(null)}
         />
       )}
     </div>
