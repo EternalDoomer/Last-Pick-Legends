@@ -29,6 +29,9 @@ export interface UserProfile {
   dailyCompleted: number;
   memoryWins: number;
   dailyWins: number;
+  duelWins: number;
+  bestDuelStreak: number;
+  wonDuelGoldTag: boolean;
   favoritePlayers: Record<string, number>;
   pinnedAchievements: string[];
   unlockedAchievements: string[];
@@ -53,6 +56,9 @@ function createEmptyProfile(email = '', nickname = ''): UserProfile {
     dailyCompleted: 0,
     memoryWins: 0,
     dailyWins: 0,
+    duelWins: 0,
+    bestDuelStreak: 0,
+    wonDuelGoldTag: false,
     favoritePlayers: {},
     pinnedAchievements: [],
     unlockedAchievements: [],
@@ -128,6 +134,9 @@ function hasMeaningfulProgress(p: UserProfile): boolean {
       p.matchesPlayed > 0 ||
       p.wins > 0 ||
       p.dailyCompleted > 0 ||
+      (p.duelWins || 0) > 0 ||
+      (p.bestDuelStreak || 0) > 0 ||
+      p.wonDuelGoldTag ||
       p.unlockedAchievements.length > 0 ||
       p.unlockedTeamTags.length > 0 ||
       p.dailyHistory.length > 0 ||
@@ -200,6 +209,9 @@ function mergeProfiles(cloud: UserProfile, local: UserProfile, fallbackEmail: st
     dailyCompleted: Math.max(cloud.dailyCompleted || 0, local.dailyCompleted || 0),
     memoryWins: Math.max(cloud.memoryWins || 0, local.memoryWins || 0),
     dailyWins: Math.max(cloud.dailyWins || 0, local.dailyWins || 0),
+    duelWins: Math.max(cloud.duelWins || 0, local.duelWins || 0),
+    bestDuelStreak: Math.max(cloud.bestDuelStreak || 0, local.bestDuelStreak || 0),
+    wonDuelGoldTag: Boolean(cloud.wonDuelGoldTag || local.wonDuelGoldTag),
     favoritePlayers: mergedFavs,
     pinnedAchievements: pinned,
     unlockedAchievements: unlocked,
@@ -311,6 +323,9 @@ export const registerUser = async (email: string, password: string, nickname: st
     dailyCompleted: localData.dailyCompleted,
     memoryWins: localData.memoryWins,
     dailyWins: localData.dailyWins,
+    duelWins: localData.duelWins,
+    bestDuelStreak: localData.bestDuelStreak,
+    wonDuelGoldTag: localData.wonDuelGoldTag,
     favoritePlayers: localData.favoritePlayers,
     pinnedAchievements: localData.pinnedAchievements,
     unlockedAchievements: localData.unlockedAchievements,
@@ -388,6 +403,30 @@ export const recordRosterDrafted = (avgRating: number) => {
     profile.bestAvgRating = avgRating;
     saveProfile(profile);
   }
+};
+
+export const recordDuelProgress = async (
+  currentStreak: number,
+  wonSeries: boolean,
+  pulledGoldTag = false
+): Promise<{ profile: UserProfile; newlyUnlockedIds: string[] }> => {
+  const prevProfile = getProfile();
+  const prevUnlocked = new Set(prevProfile.unlockedAchievements);
+
+  const effectiveStreak = wonSeries ? Math.max(currentStreak, 7) : currentStreak;
+
+  const updated = hydrateProfile({
+    ...prevProfile,
+    bestDuelStreak: Math.max(prevProfile.bestDuelStreak || 0, effectiveStreak),
+    duelWins: (prevProfile.duelWins || 0) + (wonSeries ? 1 : 0),
+    wonDuelGoldTag: Boolean(prevProfile.wonDuelGoldTag || (wonSeries && pulledGoldTag)),
+  });
+
+  await saveProfile(updated);
+  const finalProfile = getProfile();
+  const newlyUnlockedIds = finalProfile.unlockedAchievements.filter((id) => !prevUnlocked.has(id));
+
+  return { profile: finalProfile, newlyUnlockedIds };
 };
 
 export const trackMatch = (

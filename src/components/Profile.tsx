@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import {
   getProfile,
   saveProfile,
@@ -14,7 +14,7 @@ import {
 } from '../utils/storage';
 import type { UserProfile, Friend } from '../utils/storage';
 import { ALL_ACHIEVEMENTS } from '../utils/achievements';
-import type { AchievementCategory } from '../utils/achievements';
+import type { AchievementCategory, AchievementTier } from '../utils/achievements';
 import { ALL_PLAYERS, normalizePlacement } from '../utils/draft';
 import { getTeamTagTier, getAllUniqueTeams, type TeamTagTier } from '../utils/teamRewards';
 import type { Player, Position } from '../types';
@@ -29,23 +29,30 @@ const CATEGORY_TABS: { id: AchievementCategory; label: string }[] = [
   { id: 'special', label: 'Mastery' },
 ];
 
-const TIER_STYLES = {
+const TIER_STYLES: Record<AchievementTier, { badge: string; tag: string }> = {
   bronze: {
-    badge: 'border-amber-600/40 bg-amber-950/30 text-amber-300',
+    badge: 'border-orange-500/45 bg-orange-950/35 text-orange-300',
     tag: 'BRONZE',
   },
   silver: {
-    badge: 'border-ti9-teal/40 bg-ti9-teal/10 text-ti9-teal',
+    badge: 'border-slate-300/45 bg-slate-500/15 text-slate-200',
     tag: 'SILVER',
   },
   gold: {
-    badge: 'border-ti9-accent/60 bg-ti9-accent/15 text-ti9-accent',
+    badge: 'border-amber-400/65 bg-amber-500/15 text-amber-300',
     tag: 'GOLD',
   },
   diamond: {
     badge: 'border-cyan-300/60 bg-cyan-950/35 text-cyan-200',
     tag: 'DIAMOND',
   },
+};
+
+const ACHIEVEMENT_TIER_WEIGHT: Record<AchievementTier, number> = {
+  bronze: 0,
+  silver: 1,
+  gold: 2,
+  diamond: 3,
 };
 
 const TEAM_TAG_RARITY_STYLES: Record<
@@ -285,6 +292,8 @@ export default function Profile({ onBack }: { onBack: () => void }) {
   const [profile, setProfile] = useState<UserProfile>(getProfile());
   const [isLoggedIn, setIsLoggedIn] = useState(!!auth.currentUser);
   const [isLoginMode, setIsLoginMode] = useState(true);
+  const [equippingTag, setEquippingTag] = useState(false);
+  const tagActionSeqRef = useRef(0);
 
   const [formData, setFormData] = useState({ nickname: '', email: '', password: '' });
   const [errorMsg, setErrorMsg] = useState('');
@@ -304,20 +313,54 @@ export default function Profile({ onBack }: { onBack: () => void }) {
   useEffect(() => {
     const initial = getProfile();
     setProfile(initial);
+    const seqAtMount = tagActionSeqRef.current;
+
     if (auth.currentUser) {
-      syncCloudProfileNow().then((synced) => setProfile(synced));
+      syncCloudProfileNow().then((synced) => {
+        if (tagActionSeqRef.current === seqAtMount) {
+          setProfile(synced);
+        }
+      });
     }
 
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setIsLoggedIn(!!user);
+      const seqAtAuth = tagActionSeqRef.current;
       if (user) {
-        syncCloudProfileNow().then((synced) => setProfile(synced));
+        syncCloudProfileNow().then((synced) => {
+          if (tagActionSeqRef.current === seqAtAuth) {
+            setProfile(synced);
+          }
+        });
       } else {
         setProfile(getProfile());
       }
     });
     return () => unsubscribe();
   }, []);
+
+  const handleSelectTag = async (nextTag: string | null) => {
+    if (equippingTag) return;
+    const actionId = ++tagActionSeqRef.current;
+    setEquippingTag(true);
+
+    setProfile((prev) => ({
+      ...prev,
+      equippedTeamTag: nextTag,
+    }));
+
+    try {
+      await equipTeamTag(nextTag);
+      const freshProfile = getProfile();
+      if (tagActionSeqRef.current === actionId) {
+        setProfile(freshProfile);
+      }
+    } finally {
+      if (tagActionSeqRef.current === actionId) {
+        setEquippingTag(false);
+      }
+    }
+  };
 
   const handleAuthAction = async () => {
     setErrorMsg('');
@@ -412,10 +455,15 @@ export default function Profile({ onBack }: { onBack: () => void }) {
     saveProfile(newProfile);
   };
 
-  const filteredAchievements = useMemo(
-    () => ALL_ACHIEVEMENTS.filter((a) => a.category === achCategory),
-    [achCategory]
-  );
+  const filteredAchievements = useMemo(() => {
+    const unlockedSet = new Set(profile.unlockedAchievements);
+    return ALL_ACHIEVEMENTS.filter((a) => a.category === achCategory).sort((a, b) => {
+      const aUnlocked = unlockedSet.has(a.id) ? 0 : 1;
+      const bUnlocked = unlockedSet.has(b.id) ? 0 : 1;
+      if (aUnlocked !== bUnlocked) return aUnlocked - bUnlocked;
+      return ACHIEVEMENT_TIER_WEIGHT[a.tier] - ACHIEVEMENT_TIER_WEIGHT[b.tier];
+    });
+  }, [achCategory, profile.unlockedAchievements]);
 
   const unlockedCount = profile.unlockedAchievements.length;
   const totalCount = ALL_ACHIEVEMENTS.length;
@@ -637,10 +685,8 @@ export default function Profile({ onBack }: { onBack: () => void }) {
                       <span className="text-[11px] text-slate-400">Equipped tag</span>
                       <button
                         type="button"
-                        onClick={async () => {
-                          const updated = await equipTeamTag(null);
-                          setProfile(updated);
-                        }}
+                        disabled={equippingTag}
+                        onClick={() => void handleSelectTag(null)}
                         className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
                           !profile.equippedTeamTag
                             ? 'bg-ti9-accent text-ti9-dark border-ti9-accent'
@@ -666,15 +712,14 @@ export default function Profile({ onBack }: { onBack: () => void }) {
                           </div>
                           <div className="flex flex-wrap gap-1.5">
                             {tagsInTier.map((tag) => {
-                              const active = profile.equippedTeamTag === tag;
+                              const active =
+                                (profile.equippedTeamTag || '').toLowerCase() === tag.toLowerCase();
                               return (
                                 <button
                                   key={tag}
                                   type="button"
-                                  onClick={async () => {
-                                    const updated = await equipTeamTag(tag);
-                                    setProfile(updated);
-                                  }}
+                                  disabled={equippingTag}
+                                  onClick={() => void handleSelectTag(tag)}
                                   className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
                                     active ? style.activeBtn : style.idleBtn
                                   }`}

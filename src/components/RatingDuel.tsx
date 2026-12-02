@@ -2,8 +2,10 @@ import { useState, useCallback, useRef } from 'react';
 import type { Player } from '../types';
 import { ALL_PLAYERS, formatTiEdition } from '../utils/draft';
 import { getTeamTagTier, type TeamTagTier } from '../utils/teamRewards';
-import { getProfile, grantTeamTagReward } from '../utils/storage';
+import { getProfile, grantTeamTagReward, recordDuelProgress } from '../utils/storage';
+import { ALL_ACHIEVEMENTS, type Achievement } from '../utils/achievements';
 import TeamRewardCase from './TeamRewardCase';
+import AchievementToast from './AchievementToast';
 
 const TARGET_STREAK = 7;
 
@@ -84,11 +86,18 @@ export default function RatingDuel({ onBack }: { onBack: () => void }) {
   const [streak, setStreak] = useState(0);
   const [pickedIndex, setPickedIndex] = useState<0 | 1 | null>(null);
   const [roundOutcome, setRoundOutcome] = useState<'win' | 'lose' | null>(null);
+  const [unlockedToast, setUnlockedToast] = useState<Achievement | null>(null);
   const [caseDrop, setCaseDrop] = useState<{
     reward: string | null;
     reelPool: string[];
     tier: TeamTagTier;
   } | null>(null);
+
+  const showFirstUnlockedToast = useCallback((ids: string[]) => {
+    if (ids.length === 0) return;
+    const found = ALL_ACHIEVEMENTS.find((a) => a.id === ids[0]);
+    if (found) setUnlockedToast(found);
+  }, []);
 
   const startNewRun = useCallback(() => {
     usedIdsRef.current.clear();
@@ -116,6 +125,9 @@ export default function RatingDuel({ onBack }: { onBack: () => void }) {
 
     if (!isCorrect) {
       setRoundOutcome('lose');
+      void recordDuelProgress(streak, false, false).then(({ newlyUnlockedIds }) => {
+        showFirstUnlockedToast(newlyUnlockedIds);
+      });
       return;
     }
 
@@ -125,12 +137,29 @@ export default function RatingDuel({ onBack }: { onBack: () => void }) {
     if (nextStreak >= TARGET_STREAK) {
       const profile = getProfile();
       const drop = pickSilverOrGoldTag(profile.unlockedTeamTags || []);
+      const isGoldDrop = drop.tier === 'gold';
+
       if (drop.reward) {
-        void grantTeamTagReward(drop.reward, false);
+        void grantTeamTagReward(drop.reward, false).then(() =>
+          recordDuelProgress(nextStreak, true, isGoldDrop)
+        ).then(({ newlyUnlockedIds }) => {
+          showFirstUnlockedToast(newlyUnlockedIds);
+        });
+      } else {
+        void recordDuelProgress(nextStreak, true, false).then(({ newlyUnlockedIds }) => {
+          showFirstUnlockedToast(newlyUnlockedIds);
+        });
       }
+
       setCaseDrop(drop);
       setRoundOutcome('win');
       return;
+    }
+
+    if (nextStreak >= 5) {
+      void recordDuelProgress(nextStreak, false, false).then(({ newlyUnlockedIds }) => {
+        showFirstUnlockedToast(newlyUnlockedIds);
+      });
     }
 
     setTimeout(() => {
@@ -305,6 +334,13 @@ export default function RatingDuel({ onBack }: { onBack: () => void }) {
           )
         )}
       </div>
+
+      {unlockedToast && (
+        <AchievementToast
+          achievement={unlockedToast}
+          onDismiss={() => setUnlockedToast(null)}
+        />
+      )}
     </div>
   );
 }
