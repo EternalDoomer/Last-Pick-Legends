@@ -1,6 +1,6 @@
 export type Position = 1 | 2 | 3 | 4 | 5;
 export type Tactic = 'early' | 'mid' | 'late';
-export type GameMode = 'normal' | 'memory' | 'daily' | 'free';
+export type GameMode = 'normal' | 'memory' | 'daily' | 'free' | 'duel';
 export type MatchSpeed = 'normal' | 'fast' | 'super';
 
 export interface Player {

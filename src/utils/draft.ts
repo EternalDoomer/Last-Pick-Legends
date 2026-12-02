@@ -3,6 +3,41 @@ import raw from '../data/players.json';
 
 export const ALL_PLAYERS = raw as Player[];
 
+const SECONDARY_POSITION_PENALTIES = [0, -4, -7] as const;
+const MIN_EFFECTIVE_RATING = 60;
+
+export function getPrimaryPosition(p: Player): Position | undefined {
+  return p.positions[0];
+}
+
+export function getOrderedPositions(p: Player): Position[] {
+  const seen = new Set<Position>();
+  const ordered: Position[] = [];
+  for (const pos of p.positions) {
+    if (!seen.has(pos)) {
+      seen.add(pos);
+      ordered.push(pos);
+    }
+  }
+  return ordered;
+}
+
+export function getPositionIndex(p: Player, pos: Position): number {
+  return getOrderedPositions(p).indexOf(pos);
+}
+
+export function isPrimaryPosition(p: Player, pos: Position): boolean {
+  return getPositionIndex(p, pos) === 0;
+}
+
+export function getRatingForPosition(p: Player, pos?: Position): number {
+  if (pos === undefined) return p.rating;
+  const idx = getPositionIndex(p, pos);
+  if (idx <= 0) return p.rating;
+  const penalty = SECONDARY_POSITION_PENALTIES[idx] ?? -7;
+  return Math.max(MIN_EFFECTIVE_RATING, p.rating + penalty);
+}
+
 export function formatTiEdition(year: number): string {
   return `TI${year === 2011 ? '1' : year - 2010}`;
 }
@@ -41,9 +76,17 @@ export function countFilled(roster: Roster): number {
 }
 
 export function getAverageRating(roster: Roster): number {
-  const drafted = Object.values(roster).filter(Boolean) as Player[];
-  if (drafted.length === 0) return 0;
-  return Math.round(drafted.reduce((sum, p) => sum + p.rating, 0) / drafted.length);
+  const entries = (Object.entries(roster) as [string, Player | null][]).filter(
+    (entry): entry is [string, Player] => entry[1] !== null
+  );
+  if (entries.length === 0) return 0;
+
+  const total = entries.reduce((sum, [posKey, player]) => {
+    const pos = Number(posKey) as Position;
+    return sum + getRatingForPosition(player, pos);
+  }, 0);
+
+  return Math.round(total / entries.length);
 }
 
 export function getPlayerCost(p: Player): number {
@@ -57,7 +100,7 @@ export function isAlreadyDrafted(p: Player, roster: Roster): boolean {
 }
 
 export function getAvailableSlots(p: Player, roster: Roster): Position[] {
-  return p.positions.filter((pos) => roster[pos] === null);
+  return getOrderedPositions(p).filter((pos) => roster[pos] === null);
 }
 
 export function canPickPlayer(

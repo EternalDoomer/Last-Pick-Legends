@@ -55,6 +55,7 @@ const TEAM_TAG_RARITY_STYLES: Record<
     activeBtn: string;
     idleBtn: string;
     label: string;
+    sectionHeader: string;
   }
 > = {
   diamond: {
@@ -62,20 +63,55 @@ const TEAM_TAG_RARITY_STYLES: Record<
     activeBtn: 'bg-cyan-300 text-slate-950 border-cyan-200 shadow-[0_0_12px_rgba(103,232,249,0.3)]',
     idleBtn: 'bg-cyan-950/35 text-cyan-200 border-cyan-300/45 hover:border-cyan-200',
     label: 'DIAMOND',
+    sectionHeader: 'text-cyan-200 border-cyan-300/25',
   },
   gold: {
     inlineBracket: 'text-ti9-accent',
     activeBtn: 'bg-ti9-accent text-ti9-dark border-ti9-accent',
     idleBtn: 'bg-ti9-accent/10 text-ti9-accent border-ti9-accent/45 hover:border-ti9-accent',
     label: 'GOLD',
+    sectionHeader: 'text-ti9-accent border-ti9-accent/25',
   },
   silver: {
     inlineBracket: 'text-slate-200',
     activeBtn: 'bg-slate-200 text-slate-950 border-white',
     idleBtn: 'bg-ti9-dark text-slate-300 border-slate-400/30 hover:border-slate-200',
     label: 'SILVER',
+    sectionHeader: 'text-slate-300 border-white/10',
   },
 };
+
+const TAG_TIER_ORDER: TeamTagTier[] = ['diamond', 'gold', 'silver'];
+
+function parseDailyRecordDate(rawDate: string): { year: number; month: number; sortKey: number } {
+  const isoMatch = rawDate.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+  if (isoMatch) {
+    const year = Number(isoMatch[1]);
+    const month = Number(isoMatch[2]);
+    const day = Number(isoMatch[3]);
+    const safeMonth = month >= 1 && month <= 12 ? month : 1;
+    const safeDay = day >= 1 && day <= 31 ? day : 1;
+    return {
+      year,
+      month: safeMonth,
+      sortKey: year * 10000 + safeMonth * 100 + safeDay,
+    };
+  }
+
+  const parsed = new Date(rawDate);
+  if (!Number.isNaN(parsed.getTime())) {
+    const year = parsed.getFullYear();
+    const month = parsed.getMonth() + 1;
+    const day = parsed.getDate();
+    return {
+      year,
+      month,
+      sortKey: year * 10000 + month * 100 + day,
+    };
+  }
+
+  return { year: 0, month: 0, sortKey: 0 };
+}
 
 function NicknameWithTeamTag({
   nickname,
@@ -90,10 +126,12 @@ function NicknameWithTeamTag({
   const tagStyle = tier ? TEAM_TAG_RARITY_STYLES[tier] : null;
 
   return (
-    <span className={`inline-flex items-baseline gap-1.5 flex-wrap min-w-0 font-sans font-black ${className}`}>
-      <span className="truncate">{nickname}</span>
+    <span
+      className={`inline-flex items-baseline gap-1.5 flex-wrap min-w-0 font-sans font-black break-words ${className}`}
+    >
+      <span className="break-words">{nickname}</span>
       {teamTag && tagStyle && (
-        <span className={`shrink-0 ${tagStyle.inlineBracket}`}>
+        <span className={`break-words ${tagStyle.inlineBracket}`}>
           [{teamTag}]
         </span>
       )}
@@ -162,7 +200,7 @@ function AchievementShowcase({
   const validPinned = pinnedIds.filter((id) => ALL_ACHIEVEMENTS.some((a) => a.id === id));
 
   return (
-    <div className={`grid grid-cols-3 ${compact ? 'gap-2 mb-4' : 'gap-2.5'}`}>
+    <div className={`grid grid-cols-3 ${compact ? 'gap-1.5 mb-4' : 'gap-2 sm:gap-2.5'}`}>
       {[0, 1, 2].map((i) => {
         const ach = ALL_ACHIEVEMENTS.find((a) => a.id === validPinned[i]);
         const tier = ach ? TIER_STYLES[ach.tier] ?? TIER_STYLES.gold : null;
@@ -171,8 +209,8 @@ function AchievementShowcase({
           <div
             key={i}
             title={ach ? `${ach.title} — ${ach.desc}` : 'Empty showcase slot'}
-            className={`rounded-xl border flex flex-col items-center justify-center text-center transition ${
-              compact ? 'p-2.5 min-h-[72px]' : 'p-3 min-h-[92px]'
+            className={`rounded-xl border flex flex-col items-center justify-center text-center transition min-w-0 ${
+              compact ? 'p-2 min-h-[78px]' : 'p-2 sm:p-3 min-h-[84px] sm:min-h-[92px]'
             } ${
               ach && tier
                 ? `${tier.badge} shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]`
@@ -181,12 +219,15 @@ function AchievementShowcase({
           >
             {ach ? (
               <>
-                <div className="mb-1.5">
-                  <AchievementIcon icon={ach.icon} className={compact ? 'w-5 h-5' : 'w-6 h-6'} />
+                <div className="mb-1 shrink-0">
+                  <AchievementIcon
+                    icon={ach.icon}
+                    className={compact ? 'w-4 h-4' : 'w-4 h-4 sm:w-6 sm:h-6'}
+                  />
                 </div>
                 <div
-                  className={`font-bold leading-tight text-white line-clamp-1 ${
-                    compact ? 'text-[10px]' : 'text-[11px]'
+                  className={`font-bold leading-[1.15] text-white break-words hyphens-auto w-full ${
+                    compact ? 'text-[9.5px]' : 'text-[9.5px] sm:text-[11px]'
                   }`}
                 >
                   {ach.title}
@@ -249,6 +290,9 @@ export default function Profile({ onBack }: { onBack: () => void }) {
   const [errorMsg, setErrorMsg] = useState('');
   const [loading, setLoading] = useState(false);
 
+  const [tagsExpanded, setTagsExpanded] = useState(false);
+  const [expandedYears, setExpandedYears] = useState<Record<number, boolean>>({});
+  const [expandedMonths, setExpandedMonths] = useState<Record<string, boolean>>({});
   const [activeTab, setActiveTab] = useState<'achievements' | 'daily' | 'friends'>('achievements');
   const [achCategory, setAchCategory] = useState<AchievementCategory>('matches');
 
@@ -380,8 +424,80 @@ export default function Profile({ onBack }: { onBack: () => void }) {
   const totalUniqueTags = useMemo(() => getAllUniqueTeams().length, []);
   const unlockedTagsCount = (profile.unlockedTeamTags || []).length;
 
+  const groupedUnlockedTags = useMemo(() => {
+    const groups: Record<TeamTagTier, string[]> = {
+      diamond: [],
+      gold: [],
+      silver: [],
+    };
+    for (const tag of profile.unlockedTeamTags || []) {
+      groups[getTeamTagTier(tag)].push(tag);
+    }
+    return groups;
+  }, [profile.unlockedTeamTags]);
+
+  const dailyHierarchy = useMemo(() => {
+    type EnrichedRecord = {
+      record: UserProfile['dailyHistory'][number];
+      year: number;
+      month: number;
+      sortKey: number;
+      index: number;
+    };
+
+    const enriched: EnrichedRecord[] = (profile.dailyHistory || []).map((record, index) => {
+      const info = parseDailyRecordDate(record.date);
+      return { record, index, ...info };
+    });
+
+    const yearMap = new Map<number, Map<number, EnrichedRecord[]>>();
+
+    for (const item of enriched) {
+      if (!yearMap.has(item.year)) {
+        yearMap.set(item.year, new Map<number, EnrichedRecord[]>());
+      }
+      const monthMap = yearMap.get(item.year)!;
+      if (!monthMap.has(item.month)) {
+        monthMap.set(item.month, []);
+      }
+      monthMap.get(item.month)!.push(item);
+    }
+
+    return Array.from(yearMap.entries())
+      .sort(([yearA], [yearB]) => yearB - yearA)
+      .map(([year, monthMap]) => {
+        const months = Array.from(monthMap.entries())
+          .sort(([monthA], [monthB]) => monthB - monthA)
+          .map(([month, items]) => {
+            const sortedItems = [...items].sort((a, b) => {
+              if (b.sortKey !== a.sortKey) return b.sortKey - a.sortKey;
+              return b.index - a.index;
+            });
+            const monthLabel =
+              year > 0 && month >= 1 && month <= 12
+                ? new Date(year, month - 1, 1).toLocaleString('en-US', { month: 'long' })
+                : 'Other';
+            const key = `${year}-${String(month).padStart(2, '0')}`;
+            return {
+              key,
+              month,
+              label: monthLabel,
+              records: sortedItems.map((x) => x.record),
+            };
+          });
+
+        const totalInYear = months.reduce((sum, m) => sum + m.records.length, 0);
+        return {
+          year,
+          label: year > 0 ? String(year) : 'Other',
+          totalCount: totalInYear,
+          months,
+        };
+      });
+  }, [profile.dailyHistory]);
+
   return (
-    <div className="min-h-screen bg-ti9-dark text-ti9-light p-4 pb-20">
+    <div className="min-h-screen bg-ti9-dark text-ti9-light p-4 pb-24">
       <div className="flex justify-between items-center mb-5">
         <button onClick={onBack} className="text-ti9-accent hover:underline font-bold">
           ← Back
@@ -448,27 +564,18 @@ export default function Profile({ onBack }: { onBack: () => void }) {
         </div>
       ) : (
         <>
-          <div className="relative overflow-hidden bg-gradient-to-b from-ti9-panel to-ti9-dark/95 p-5 rounded-2xl border border-ti9-accent/40 mb-4 flex items-center justify-between gap-4 shadow-lg">
-            <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-14 h-14 rounded-xl bg-ti9-dark border border-ti9-accent/50 flex items-center justify-center text-ti9-accent shrink-0">
-                <AchievementIcon icon="aegis" className="w-7 h-7" />
-              </div>
-              <div className="min-w-0">
-                <NicknameWithTeamTag
-                  nickname={profile.nickname}
-                  teamTag={profile.equippedTeamTag}
-                  className="text-xl font-black text-white"
-                />
-                <div className="text-xs text-slate-400 truncate">{profile.email}</div>
-              </div>
+          <div className="relative overflow-hidden bg-gradient-to-b from-ti9-panel to-ti9-dark/95 p-4 sm:p-5 rounded-2xl border border-ti9-accent/40 mb-4 flex items-center gap-3.5 shadow-lg">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-ti9-dark border border-ti9-accent/50 flex items-center justify-center text-ti9-accent shrink-0">
+              <AchievementIcon icon="aegis" className="w-6 h-6 sm:w-7 sm:h-7" />
             </div>
-
-            <button
-              onClick={handleLogout}
-              className="text-xs font-bold text-rose-400 hover:text-rose-300 px-2.5 py-1.5 rounded-lg bg-rose-950/30 border border-rose-500/20 shrink-0 transition"
-            >
-              Logout
-            </button>
+            <div className="min-w-0 flex-1">
+              <NicknameWithTeamTag
+                nickname={profile.nickname}
+                teamTag={profile.equippedTeamTag}
+                className="text-lg sm:text-xl font-black text-white"
+              />
+              <div className="text-xs text-slate-400 truncate mt-0.5">{profile.email}</div>
+            </div>
           </div>
 
           <ProfileStatsGrid profile={profile} />
@@ -492,61 +599,96 @@ export default function Profile({ onBack }: { onBack: () => void }) {
             <FavoriteLineupGrid slots={topPlayers} />
           </div>
 
-          <div className="bg-ti9-panel p-4 rounded-2xl mb-5 border border-white/5">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">
-                Team Tags
-              </h3>
-              <span className="text-[11px] font-mono font-bold text-ti9-accent">
-                {unlockedTagsCount} / {totalUniqueTags}
-              </span>
-            </div>
+          <div className="bg-ti9-panel rounded-2xl mb-5 border border-white/5 overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setTagsExpanded((prev) => !prev)}
+              className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-white/[0.02] transition"
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">
+                  Team Tags
+                </h3>
+                {profile.equippedTeamTag && (
+                  <span className="text-xs font-bold text-ti9-accent truncate">
+                    [{profile.equippedTeamTag}]
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center gap-2.5 shrink-0">
+                <span className="text-[11px] font-mono font-bold text-ti9-accent">
+                  {unlockedTagsCount} / {totalUniqueTags}
+                </span>
+                <span className="text-xs font-bold text-slate-400">
+                  {tagsExpanded ? '▲' : '▼'}
+                </span>
+              </div>
+            </button>
 
-            {unlockedTagsCount === 0 ? (
-              <p className="text-xs text-slate-500">
-                Win tournaments or Daily Challenges to unlock team tags.
-              </p>
-            ) : (
-              <div className="flex flex-wrap gap-1.5 font-sans">
-                <button
-                  type="button"
-                  onClick={async () => {
-                    const updated = await equipTeamTag(null);
-                    setProfile(updated);
-                  }}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
-                    !profile.equippedTeamTag
-                      ? 'bg-ti9-accent text-ti9-dark border-ti9-accent'
-                      : 'bg-ti9-dark text-slate-400 border-white/10 hover:text-white'
-                  }`}
-                >
-                  None
-                </button>
-                {(profile.unlockedTeamTags || []).map((tag) => {
-                  const active = profile.equippedTeamTag === tag;
-                  const tier = getTeamTagTier(tag);
-                  const style = TEAM_TAG_RARITY_STYLES[tier];
+            {tagsExpanded && (
+              <div className="px-4 pb-4 pt-1 border-t border-white/5 space-y-3.5 font-sans">
+                {unlockedTagsCount === 0 ? (
+                  <p className="text-xs text-slate-500 pt-1">
+                    Win tournaments or Daily Challenges to unlock team tags.
+                  </p>
+                ) : (
+                  <>
+                    <div className="flex items-center justify-between gap-2 pt-1">
+                      <span className="text-[11px] text-slate-400">Equipped tag</span>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const updated = await equipTeamTag(null);
+                          setProfile(updated);
+                        }}
+                        className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
+                          !profile.equippedTeamTag
+                            ? 'bg-ti9-accent text-ti9-dark border-ti9-accent'
+                            : 'bg-ti9-dark text-slate-400 border-white/10 hover:text-white'
+                        }`}
+                      >
+                        None
+                      </button>
+                    </div>
 
-                  return (
-                    <button
-                      key={tag}
-                      type="button"
-                      title={`${style.label} tag`}
-                      onClick={async () => {
-                        const updated = await equipTeamTag(tag);
-                        setProfile(updated);
-                      }}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition inline-flex items-center gap-1.5 ${
-                        active ? style.activeBtn : style.idleBtn
-                      }`}
-                    >
-                      <span className="font-extrabold">[{tag}]</span>
-                      <span className="text-[9px] font-extrabold uppercase tracking-wider opacity-80">
-                        {style.label}
-                      </span>
-                    </button>
-                  );
-                })}
+                    {TAG_TIER_ORDER.map((tier) => {
+                      const tagsInTier = groupedUnlockedTags[tier];
+                      if (tagsInTier.length === 0) return null;
+                      const style = TEAM_TAG_RARITY_STYLES[tier];
+
+                      return (
+                        <div key={tier} className="space-y-1.5">
+                          <div
+                            className={`flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider pb-1 border-b ${style.sectionHeader}`}
+                          >
+                            <span>{style.label}</span>
+                            <span className="font-mono opacity-80">{tagsInTier.length}</span>
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {tagsInTier.map((tag) => {
+                              const active = profile.equippedTeamTag === tag;
+                              return (
+                                <button
+                                  key={tag}
+                                  type="button"
+                                  onClick={async () => {
+                                    const updated = await equipTeamTag(tag);
+                                    setProfile(updated);
+                                  }}
+                                  className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
+                                    active ? style.activeBtn : style.idleBtn
+                                  }`}
+                                >
+                                  [{tag}]
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </>
+                )}
               </div>
             )}
           </div>
@@ -750,62 +892,127 @@ export default function Profile({ onBack }: { onBack: () => void }) {
           )}
 
           {activeTab === 'daily' && (
-            <div className="space-y-3">
-              {profile.dailyHistory.length === 0 ? (
+            <div className="space-y-2.5">
+              {dailyHierarchy.length === 0 ? (
                 <div className="bg-ti9-panel p-6 text-center text-xs text-slate-400 rounded-xl border border-white/5">
                   No Daily Challenges played yet.
                 </div>
               ) : (
-                Object.entries(
-                  profile.dailyHistory.reduce((acc, record) => {
-                    const date = new Date(record.date);
-                    const monthYear = date.toLocaleString('en-US', {
-                      month: 'long',
-                      year: 'numeric',
-                    });
-                    const key = monthYear.charAt(0).toUpperCase() + monthYear.slice(1);
-                    if (!acc[key]) acc[key] = [];
-                    acc[key].push(record);
-                    return acc;
-                  }, {} as Record<string, typeof profile.dailyHistory>)
-                ).map(([month, records]) => (
-                  <div
-                    key={month}
-                    className="bg-ti9-panel rounded-xl overflow-hidden border border-white/5"
-                  >
-                    <div className="bg-ti9-dark/60 px-3.5 py-2.5 font-extrabold text-xs uppercase tracking-wider text-ti9-accent">
-                      {month}
-                    </div>
-                    <div className="divide-y divide-white/5">
-                      {[...records].reverse().map((record, i) => (
-                        <div key={i} className="px-3.5 py-2.5 flex justify-between items-center text-sm">
-                          <div>
-                            <div className="font-mono font-bold text-xs text-slate-300">
-                              {record.date}
-                            </div>
-                            <div className="text-xs font-semibold text-white mt-0.5">
-                              {normalizePlacement(record.placement)}
-                            </div>
-                          </div>
-                          {record.taskCompleted ? (
-                            <span
-                              className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30"
-                              title="Extra task completed"
-                            >
-                              <AchievementIcon icon="star" className="w-3.5 h-3.5" />
-                              <span>Task</span>
-                            </span>
-                          ) : (
-                            <span className="text-[11px] text-slate-500">—</span>
-                          )}
+                dailyHierarchy.map((yearGroup) => {
+                  const isYearOpen = !!expandedYears[yearGroup.year];
+
+                  return (
+                    <div
+                      key={yearGroup.label}
+                      className="bg-ti9-panel rounded-xl border border-white/10 overflow-hidden"
+                    >
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedYears((prev) => ({
+                            ...prev,
+                            [yearGroup.year]: !prev[yearGroup.year],
+                          }))
+                        }
+                        className="w-full px-4 py-3 flex items-center justify-between text-left bg-ti9-dark/70 hover:bg-ti9-dark transition"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <span className="font-mono font-black text-sm text-ti9-accent">
+                            {yearGroup.label}
+                          </span>
+                          <span className="text-[11px] font-mono text-slate-400">
+                            ({yearGroup.totalCount})
+                          </span>
                         </div>
-                      ))}
+                        <span className="text-xs font-bold text-slate-400">
+                          {isYearOpen ? '▲' : '▼'}
+                        </span>
+                      </button>
+
+                      {isYearOpen && (
+                        <div className="p-2.5 space-y-2 border-t border-white/5">
+                          {yearGroup.months.map((monthGroup) => {
+                            const isMonthOpen = !!expandedMonths[monthGroup.key];
+
+                            return (
+                              <div
+                                key={monthGroup.key}
+                                className="rounded-lg border border-white/5 bg-ti9-dark/40 overflow-hidden"
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setExpandedMonths((prev) => ({
+                                      ...prev,
+                                      [monthGroup.key]: !prev[monthGroup.key],
+                                    }))
+                                  }
+                                  className="w-full px-3.5 py-2 flex items-center justify-between text-left hover:bg-white/[0.03] transition"
+                                >
+                                  <div className="flex items-center gap-2">
+                                    <span className="font-extrabold text-xs uppercase tracking-wider text-slate-200">
+                                      {monthGroup.label}
+                                    </span>
+                                    <span className="text-[10px] font-mono text-slate-400">
+                                      {monthGroup.records.length}
+                                    </span>
+                                  </div>
+                                  <span className="text-[11px] font-bold text-slate-400">
+                                    {isMonthOpen ? '▲' : '▼'}
+                                  </span>
+                                </button>
+
+                                {isMonthOpen && (
+                                  <div className="divide-y divide-white/5 border-t border-white/5 bg-ti9-panel/60">
+                                    {monthGroup.records.map((record, i) => (
+                                      <div
+                                        key={`${monthGroup.key}-${record.date}-${i}`}
+                                        className="px-3.5 py-2.5 flex justify-between items-center text-sm"
+                                      >
+                                        <div>
+                                          <div className="font-mono font-bold text-xs text-slate-300">
+                                            {record.date}
+                                          </div>
+                                          <div className="text-xs font-semibold text-white mt-0.5">
+                                            {normalizePlacement(record.placement)}
+                                          </div>
+                                        </div>
+                                        {record.taskCompleted ? (
+                                          <span
+                                            className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30"
+                                            title="Extra task completed"
+                                          >
+                                            <AchievementIcon icon="star" className="w-3.5 h-3.5" />
+                                            <span>Task</span>
+                                          </span>
+                                        ) : (
+                                          <span className="text-[11px] text-slate-500">—</span>
+                                        )}
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
-                  </div>
-                ))
+                  );
+                })
               )}
             </div>
           )}
+
+          <div className="mt-8 pt-4 border-t border-white/10 flex justify-center">
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="w-full max-w-xs py-2.5 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider text-rose-400 hover:text-rose-300 bg-rose-950/30 border border-rose-500/25 hover:bg-rose-950/50 transition"
+            >
+              Logout
+            </button>
+          </div>
         </>
       )}
 
@@ -826,7 +1033,7 @@ export default function Profile({ onBack }: { onBack: () => void }) {
             </button>
 
             <div className="flex items-center gap-3 mb-4 pb-4 border-b border-white/10">
-              <div className="w-12 h-12 rounded-xl bg-ti9-panel border border-ti9-accent/50 flex items-center justify-center text-ti9-accent">
+              <div className="w-12 h-12 rounded-xl bg-ti9-panel border border-ti9-accent/50 flex items-center justify-center text-ti9-accent shrink-0">
                 <AchievementIcon icon="aegis" className="w-6 h-6" />
               </div>
               <div className="min-w-0">

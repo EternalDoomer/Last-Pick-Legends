@@ -6,6 +6,7 @@ import Profile from './components/Profile';
 import Database from './components/Database';
 import FreeMode from './components/FreeMode';
 import DailyChallenge from './components/DailyChallenge';
+import RatingDuel from './components/RatingDuel';
 import type { TournamentResult, GameMode, MatchSpeed, TeamOption, Roster } from './types';
 import { saveDailyResult, recordRosterDrafted, getSavedMatchSpeed, saveMatchSpeed } from './utils/storage';
 import { auth } from './utils/firebase';
@@ -18,6 +19,7 @@ type Screen =
   | 'draft_memory'
   | 'draft_daily'
   | 'draft_free'
+  | 'duel'
   | 'result'
   | 'profile'
   | 'database'
@@ -131,6 +133,8 @@ export default function App() {
           />
         </div>
       )}
+
+      {screen === 'duel' && <RatingDuel onBack={handleRestart} />}
 
       {screen === 'result' && result && (
         <div className="p-4">

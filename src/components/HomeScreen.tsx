@@ -46,7 +46,6 @@ export default function HomeScreen({
       return;
     }
 
-    // Если нажали на самый первый маркер (Radiant 1) — начинаем цепочку заново с шага 1
     stepRef.current = markerKey === SECRET_MAP_SEQUENCE[0] ? 1 : 0;
   };
 
@@ -71,8 +70,8 @@ export default function HomeScreen({
         </p>
       </div>
 
-      {/* 2x2 MODE GRID (CLEAN, NO SUBTITLES) */}
-      <div className="relative grid grid-cols-2 gap-3 px-4 mb-5">
+      {/* 2x2 MODE GRID */}
+      <div className="relative grid grid-cols-2 gap-3 px-4 mb-3">
         <button
           onClick={() => onNavigate('draft_normal')}
           className="group relative overflow-hidden bg-gradient-to-b from-ti9-panel to-ti9-dark/90 hover:from-ti9-accent hover:to-amber-400 hover:text-ti9-dark transition-all duration-200 p-4 rounded-2xl border border-ti9-accent/30 hover:border-amber-200 text-left shadow-[0_6px_20px_rgba(0,0,0,0.3)]"
@@ -114,6 +113,30 @@ export default function HomeScreen({
           <div className="absolute top-3 right-3 text-[9px] font-extrabold tracking-widest uppercase bg-ti9-teal/20 text-ti9-teal group-hover:bg-black/15 group-hover:text-ti9-dark border border-ti9-teal/40 group-hover:border-transparent px-1.5 py-0.5 rounded-full">
             LIVE
           </div>
+        </button>
+      </div>
+
+      {/* RATING DUEL TRAINER */}
+      <div className="px-4 mb-5">
+        <button
+          type="button"
+          onClick={() => onNavigate('duel')}
+          className="w-full bg-ti9-panel/95 hover:bg-ti9-accent hover:text-ti9-dark group transition-all duration-200 px-4 py-3 rounded-2xl border border-ti9-accent/35 hover:border-amber-200 flex items-center justify-between gap-3 shadow-[0_6px_20px_rgba(0,0,0,0.28)]"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-ti9-dark/80 group-hover:bg-black/15 border border-ti9-accent/30 group-hover:border-transparent flex items-center justify-center text-ti9-accent group-hover:text-ti9-dark shrink-0 transition">
+              <AchievementIcon icon="swords" className="w-4 h-4" />
+            </div>
+            <div className="text-left min-w-0">
+              <div className="font-black text-sm tracking-wide truncate">RATING DUEL</div>
+              <div className="text-[11px] text-slate-400 group-hover:text-ti9-dark/80 truncate">
+                7-streak memory trainer · Tag case reward
+              </div>
+            </div>
+          </div>
+          <span className="text-xs font-extrabold uppercase tracking-wider text-ti9-teal group-hover:text-ti9-dark shrink-0">
+            7x
+          </span>
         </button>
       </div>
 

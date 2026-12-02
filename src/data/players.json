@@ -4,9 +4,7 @@
     "nickname": "ArtStyle",
     "team": "NaVi",
     "year": 2011,
-    "positions": [
-      1
-    ],
+    "positions": [4, 3],
     "rating": 94,
     "price": 220
   },
@@ -15,9 +13,7 @@
     "nickname": "Dendi",
     "team": "NaVi",
     "year": 2011,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 97,
     "price": 235
   },
@@ -26,9 +22,7 @@
     "nickname": "XBOCT",
     "team": "NaVi",
     "year": 2011,
-    "positions": [
-      3
-    ],
+    "positions": [1],
     "rating": 91,
     "price": 205
   },
@@ -37,10 +31,7 @@
     "nickname": "Puppey",
     "team": "NaVi",
     "year": 2011,
-    "positions": [
-      4,
-      5
-    ],
+    "positions": [5, 4],
     "rating": 93,
     "price": 215
   },
@@ -49,10 +40,7 @@
     "nickname": "LighTofHeaveN",
     "team": "NaVi",
     "year": 2011,
-    "positions": [
-      4,
-      5
-    ],
+    "positions": [3, 4],
     "rating": 90,
     "price": 200
   },
@@ -61,9 +49,7 @@
     "nickname": "820",
     "team": "EHOME",
     "year": 2011,
-    "positions": [
-      1
-    ],
+    "positions": [1, 2],
     "rating": 92,
     "price": 210
   },
@@ -72,9 +58,7 @@
     "nickname": "Dai",
     "team": "EHOME",
     "year": 2011,
-    "positions": [
-      2
-    ],
+    "positions": [2, 1],
     "rating": 89,
     "price": 195
   },
@@ -83,9 +67,7 @@
     "nickname": "PLT",
     "team": "EHOME",
     "year": 2011,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 86,
     "price": 180
   },
@@ -94,10 +76,7 @@
     "nickname": "Crystal",
     "team": "EHOME",
     "year": 2011,
-    "positions": [
-      4,
-      5
-    ],
+    "positions": [5, 4],
     "rating": 84,
     "price": 170
   },
@@ -106,10 +85,7 @@
     "nickname": "357",
     "team": "EHOME",
     "year": 2011,
-    "positions": [
-      4,
-      5
-    ],
+    "positions": [4, 5],
     "rating": 83,
     "price": 165
   },
@@ -118,10 +94,7 @@
     "nickname": "hyhy",
     "team": "Scythe",
     "year": 2011,
-    "positions": [
-      1,
-      2
-    ],
+    "positions": [1, 2],
     "rating": 86,
     "price": 180
   },
@@ -130,10 +103,7 @@
     "nickname": "Chawy",
     "team": "Scythe",
     "year": 2011,
-    "positions": [
-      1,
-      2
-    ],
+    "positions": [2, 1],
     "rating": 83,
     "price": 165
   },
@@ -142,9 +112,7 @@
     "nickname": "ToFu",
     "team": "Scythe",
     "year": 2011,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 78,
     "price": 140
   },
@@ -153,9 +121,7 @@
     "nickname": "xy-",
     "team": "Scythe",
     "year": 2011,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 79,
     "price": 145
   },
@@ -164,9 +130,7 @@
     "nickname": "Roy",
     "team": "Scythe",
     "year": 2011,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 77,
     "price": 135
   },
@@ -175,9 +139,7 @@
     "nickname": "Zhou",
     "team": "iG",
     "year": 2011,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 84,
     "price": 170
   },
@@ -186,9 +148,7 @@
     "nickname": "Ferrari_430",
     "team": "iG",
     "year": 2011,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 82,
     "price": 160
   },
@@ -197,9 +157,7 @@
     "nickname": "xiao8",
     "team": "iG",
     "year": 2011,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 78,
     "price": 140
   },
@@ -208,9 +166,7 @@
     "nickname": "Sansheng",
     "team": "iG",
     "year": 2011,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 76,
     "price": 130
   },
@@ -219,9 +175,7 @@
     "nickname": "DDC",
     "team": "iG",
     "year": 2011,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 75,
     "price": 125
   },
@@ -230,11 +184,7 @@
     "nickname": "Maelk",
     "team": "MYM",
     "year": 2011,
-    "positions": [
-      3,
-      4,
-      5
-    ],
+    "positions": [5, 4],
     "rating": 78,
     "price": 140
   },
@@ -243,10 +193,7 @@
     "nickname": "MiSeRy",
     "team": "MYM",
     "year": 2011,
-    "positions": [
-      1,
-      2
-    ],
+    "positions": [2, 1],
     "rating": 79,
     "price": 145
   },
@@ -255,10 +202,7 @@
     "nickname": "MaNia",
     "team": "MYM",
     "year": 2011,
-    "positions": [
-      2,
-      3
-    ],
+    "positions": [3, 4],
     "rating": 75,
     "price": 125
   },
@@ -267,10 +211,7 @@
     "nickname": "PlaymatE",
     "team": "MYM",
     "year": 2011,
-    "positions": [
-      4,
-      5
-    ],
+    "positions": [4, 5],
     "rating": 74,
     "price": 120
   },
@@ -279,10 +220,7 @@
     "nickname": "DeMoN",
     "team": "MYM",
     "year": 2011,
-    "positions": [
-      1,
-      2
-    ],
+    "positions": [1, 2],
     "rating": 77,
     "price": 135
   },
@@ -291,9 +229,7 @@
     "nickname": "Pajkatt",
     "team": "Nirvana",
     "year": 2011,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 80,
     "price": 150
   },
@@ -302,9 +238,7 @@
     "nickname": "ComeWithMe",
     "team": "Nirvana",
     "year": 2011,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 77,
     "price": 135
   },
@@ -313,9 +247,7 @@
     "nickname": "Lacoste",
     "team": "Nirvana",
     "year": 2011,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 75,
     "price": 125
   },
@@ -324,9 +256,7 @@
     "nickname": "1437",
     "team": "Nirvana",
     "year": 2011,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 73,
     "price": 115
   },
@@ -335,9 +265,7 @@
     "nickname": "Fear",
     "team": "Nirvana",
     "year": 2011,
-    "positions": [
-      5
-    ],
+    "positions": [5, 1],
     "rating": 82,
     "price": 160
   },
@@ -346,9 +274,7 @@
     "nickname": "Net",
     "team": "Virus",
     "year": 2011,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 75,
     "price": 125
   },
@@ -357,9 +283,7 @@
     "nickname": "Meaw",
     "team": "Virus",
     "year": 2011,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 72,
     "price": 110
   },
@@ -368,9 +292,7 @@
     "nickname": "Lakelz",
     "team": "Virus",
     "year": 2011,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 70,
     "price": 100
   },
@@ -379,9 +301,7 @@
     "nickname": "Mania",
     "team": "Virus",
     "year": 2011,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 71,
     "price": 105
   },
@@ -390,9 +310,7 @@
     "nickname": "KwoM",
     "team": "Virus",
     "year": 2011,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 70,
     "price": 100
   },
@@ -401,9 +319,7 @@
     "nickname": "Yamateh",
     "team": "Zenith",
     "year": 2011,
-    "positions": [
-      1
-    ],
+    "positions": [1, 2],
     "rating": 82,
     "price": 160
   },
@@ -412,10 +328,7 @@
     "nickname": "iceiceice",
     "team": "Zenith",
     "year": 2011,
-    "positions": [
-      2,
-      3
-    ],
+    "positions": [2, 3],
     "rating": 84,
     "price": 170
   },
@@ -424,10 +337,7 @@
     "nickname": "xFreedom",
     "team": "Zenith",
     "year": 2011,
-    "positions": [
-      3,
-      4
-    ],
+    "positions": [3, 4],
     "rating": 75,
     "price": 125
   },
@@ -436,9 +346,7 @@
     "nickname": "xy-",
     "team": "Zenith",
     "year": 2011,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 73,
     "price": 115
   },
@@ -447,9 +355,7 @@
     "nickname": "Dread",
     "team": "Zenith",
     "year": 2011,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 72,
     "price": 110
   },
@@ -458,9 +364,7 @@
     "nickname": "Zhou",
     "team": "iG",
     "year": 2012,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 95,
     "price": 225
   },
@@ -469,9 +373,7 @@
     "nickname": "Ferrari_430",
     "team": "iG",
     "year": 2012,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 96,
     "price": 230
   },
@@ -480,9 +382,7 @@
     "nickname": "YYF",
     "team": "iG",
     "year": 2012,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 94,
     "price": 220
   },
@@ -491,9 +391,7 @@
     "nickname": "ChuaN",
     "team": "iG",
     "year": 2012,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 90,
     "price": 200
   },
@@ -502,9 +400,7 @@
     "nickname": "Faith",
     "team": "iG",
     "year": 2012,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 89,
     "price": 195
   },
@@ -513,9 +409,7 @@
     "nickname": "XBOCT",
     "team": "NaVi",
     "year": 2012,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 91,
     "price": 205
   },
@@ -524,9 +418,7 @@
     "nickname": "Dendi",
     "team": "NaVi",
     "year": 2012,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 94,
     "price": 220
   },
@@ -535,10 +427,7 @@
     "nickname": "ARS-ART",
     "team": "NaVi",
     "year": 2012,
-    "positions": [
-      3,
-      4
-    ],
+    "positions": [4, 3],
     "rating": 86,
     "price": 180
   },
@@ -547,10 +436,7 @@
     "nickname": "Puppey",
     "team": "NaVi",
     "year": 2012,
-    "positions": [
-      4,
-      5
-    ],
+    "positions": [5, 4],
     "rating": 93,
     "price": 215
   },
@@ -559,9 +445,7 @@
     "nickname": "LighTofHeaveN",
     "team": "NaVi",
     "year": 2012,
-    "positions": [
-      5
-    ],
+    "positions": [3],
     "rating": 90,
     "price": 200
   },
@@ -570,9 +454,7 @@
     "nickname": "Sylar",
     "team": "LGD",
     "year": 2012,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 88,
     "price": 190
   },
@@ -581,9 +463,7 @@
     "nickname": "Yao",
     "team": "LGD",
     "year": 2012,
-    "positions": [
-      2
-    ],
+    "positions": [2, 3],
     "rating": 85,
     "price": 175
   },
@@ -592,9 +472,7 @@
     "nickname": "xiao8",
     "team": "LGD",
     "year": 2012,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 87,
     "price": 185
   },
@@ -603,9 +481,7 @@
     "nickname": "DD",
     "team": "LGD",
     "year": 2012,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 84,
     "price": 170
   },
@@ -614,9 +490,7 @@
     "nickname": "ddc",
     "team": "LGD",
     "year": 2012,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 83,
     "price": 165
   },
@@ -625,9 +499,7 @@
     "nickname": "Burning",
     "team": "DK",
     "year": 2012,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 88,
     "price": 190
   },
@@ -636,9 +508,7 @@
     "nickname": "Super",
     "team": "DK",
     "year": 2012,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 85,
     "price": 175
   },
@@ -647,9 +517,7 @@
     "nickname": "ROTK",
     "team": "DK",
     "year": 2012,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 84,
     "price": 170
   },
@@ -658,9 +526,7 @@
     "nickname": "LongDD",
     "team": "DK",
     "year": 2012,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 82,
     "price": 160
   },
@@ -669,9 +535,7 @@
     "nickname": "Zippo",
     "team": "DK",
     "year": 2012,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 81,
     "price": 155
   },
@@ -680,10 +544,7 @@
     "nickname": "Mushi",
     "team": "Orange",
     "year": 2012,
-    "positions": [
-      1,
-      2
-    ],
+    "positions": [2, 1],
     "rating": 90,
     "price": 200
   },
@@ -692,10 +553,7 @@
     "nickname": "Yamateh",
     "team": "Orange",
     "year": 2012,
-    "positions": [
-      1,
-      2
-    ],
+    "positions": [1, 2],
     "rating": 85,
     "price": 175
   },
@@ -704,9 +562,7 @@
     "nickname": "Xtinct",
     "team": "Orange",
     "year": 2012,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 82,
     "price": 160
   },
@@ -715,9 +571,7 @@
     "nickname": "Net",
     "team": "Orange",
     "year": 2012,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 81,
     "price": 155
   },
@@ -726,9 +580,7 @@
     "nickname": "Winter",
     "team": "Orange",
     "year": 2012,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 80,
     "price": 150
   },
@@ -737,9 +589,7 @@
     "nickname": "Hao",
     "team": "TongFu",
     "year": 2012,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 89,
     "price": 195
   },
@@ -748,9 +598,7 @@
     "nickname": "Mu",
     "team": "TongFu",
     "year": 2012,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 86,
     "price": 180
   },
@@ -759,9 +607,7 @@
     "nickname": "KingJ",
     "team": "TongFu",
     "year": 2012,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 82,
     "price": 160
   },
@@ -770,9 +616,7 @@
     "nickname": "Awoke",
     "team": "TongFu",
     "year": 2012,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 80,
     "price": 150
   },
@@ -781,9 +625,7 @@
     "nickname": "Sansheng",
     "team": "TongFu",
     "year": 2012,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 82,
     "price": 160
   },
@@ -792,9 +634,7 @@
     "nickname": "LaNm",
     "team": "EHOME",
     "year": 2012,
-    "positions": [
-      1
-    ],
+    "positions": [4, 5],
     "rating": 83,
     "price": 165
   },
@@ -803,9 +643,7 @@
     "nickname": "QQQ",
     "team": "EHOME",
     "year": 2012,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 80,
     "price": 150
   },
@@ -814,9 +652,7 @@
     "nickname": "xiao8",
     "team": "EHOME",
     "year": 2012,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 82,
     "price": 160
   },
@@ -825,9 +661,7 @@
     "nickname": "DDC",
     "team": "EHOME",
     "year": 2012,
-    "positions": [
-      4
-    ],
+    "positions": [5, 4],
     "rating": 81,
     "price": 155
   },
@@ -836,9 +670,7 @@
     "nickname": "357",
     "team": "EHOME",
     "year": 2012,
-    "positions": [
-      5
-    ],
+    "positions": [4, 5],
     "rating": 80,
     "price": 150
   },
@@ -847,9 +679,7 @@
     "nickname": "Silent",
     "team": "Empire",
     "year": 2012,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 82,
     "price": 160
   },
@@ -858,9 +688,7 @@
     "nickname": "Scandal",
     "team": "Empire",
     "year": 2012,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 80,
     "price": 150
   },
@@ -869,9 +697,7 @@
     "nickname": "Goblak",
     "team": "Empire",
     "year": 2012,
-    "positions": [
-      3
-    ],
+    "positions": [5, 4],
     "rating": 78,
     "price": 140
   },
@@ -880,9 +706,7 @@
     "nickname": "Resolut1on",
     "team": "Empire",
     "year": 2012,
-    "positions": [
-      4
-    ],
+    "positions": [4, 3],
     "rating": 81,
     "price": 155
   },
@@ -891,9 +715,7 @@
     "nickname": "Funn1k",
     "team": "Empire",
     "year": 2012,
-    "positions": [
-      5
-    ],
+    "positions": [3, 4],
     "rating": 79,
     "price": 145
   },
@@ -902,9 +724,7 @@
     "nickname": "Loda",
     "team": "Alliance",
     "year": 2013,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 94,
     "price": 220
   },
@@ -913,9 +733,7 @@
     "nickname": "s4",
     "team": "Alliance",
     "year": 2013,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 96,
     "price": 230
   },
@@ -924,9 +742,7 @@
     "nickname": "AdmiralBulldog",
     "team": "Alliance",
     "year": 2013,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 93,
     "price": 215
   },
@@ -935,9 +751,7 @@
     "nickname": "EGM",
     "team": "Alliance",
     "year": 2013,
-    "positions": [
-      4
-    ],
+    "positions": [4, 5],
     "rating": 91,
     "price": 205
   },
@@ -946,9 +760,7 @@
     "nickname": "Akke",
     "team": "Alliance",
     "year": 2013,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 90,
     "price": 200
   },
@@ -957,9 +769,7 @@
     "nickname": "XBOCT",
     "team": "NaVi",
     "year": 2013,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 90,
     "price": 200
   },
@@ -968,9 +778,7 @@
     "nickname": "Dendi",
     "team": "NaVi",
     "year": 2013,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 92,
     "price": 210
   },
@@ -979,9 +787,7 @@
     "nickname": "Funn1k",
     "team": "NaVi",
     "year": 2013,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 86,
     "price": 180
   },
@@ -990,10 +796,7 @@
     "nickname": "Puppey",
     "team": "NaVi",
     "year": 2013,
-    "positions": [
-      4,
-      5
-    ],
+    "positions": [5, 4],
     "rating": 91,
     "price": 205
   },
@@ -1002,10 +805,7 @@
     "nickname": "KuroKy",
     "team": "NaVi",
     "year": 2013,
-    "positions": [
-      4,
-      5
-    ],
+    "positions": [4, 5],
     "rating": 89,
     "price": 195
   },
@@ -1014,10 +814,7 @@
     "nickname": "Mushi",
     "team": "Orange",
     "year": 2013,
-    "positions": [
-      1,
-      2
-    ],
+    "positions": [2, 1],
     "rating": 91,
     "price": 205
   },
@@ -1026,10 +823,7 @@
     "nickname": "Net",
     "team": "Orange",
     "year": 2013,
-    "positions": [
-      1,
-      2
-    ],
+    "positions": [4, 1],
     "rating": 84,
     "price": 170
   },
@@ -1038,9 +832,7 @@
     "nickname": "Ohaiyo",
     "team": "Orange",
     "year": 2013,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 83,
     "price": 165
   },
@@ -1049,9 +841,7 @@
     "nickname": "Xtinct",
     "team": "Orange",
     "year": 2013,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 82,
     "price": 160
   },
@@ -1060,9 +850,7 @@
     "nickname": "kyxy",
     "team": "Orange",
     "year": 2013,
-    "positions": [
-      5
-    ],
+    "positions": [1, 2],
     "rating": 85,
     "price": 175
   },
@@ -1071,9 +859,7 @@
     "nickname": "Hao",
     "team": "TongFu",
     "year": 2013,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 90,
     "price": 200
   },
@@ -1082,9 +868,7 @@
     "nickname": "Mu",
     "team": "TongFu",
     "year": 2013,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 89,
     "price": 195
   },
@@ -1093,9 +877,7 @@
     "nickname": "KingJ",
     "team": "TongFu",
     "year": 2013,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 83,
     "price": 165
   },
@@ -1104,9 +886,7 @@
     "nickname": "Banana",
     "team": "TongFu",
     "year": 2013,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 82,
     "price": 160
   },
@@ -1115,9 +895,7 @@
     "nickname": "Sansheng",
     "team": "TongFu",
     "year": 2013,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 83,
     "price": 165
   },
@@ -1126,9 +904,7 @@
     "nickname": "Zhou",
     "team": "iG",
     "year": 2013,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 85,
     "price": 175
   },
@@ -1137,9 +913,7 @@
     "nickname": "Ferrari_430",
     "team": "iG",
     "year": 2013,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 87,
     "price": 185
   },
@@ -1148,9 +922,7 @@
     "nickname": "YYF",
     "team": "iG",
     "year": 2013,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 86,
     "price": 180
   },
@@ -1159,9 +931,7 @@
     "nickname": "ChuaN",
     "team": "iG",
     "year": 2013,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 84,
     "price": 170
   },
@@ -1170,9 +940,7 @@
     "nickname": "Faith",
     "team": "iG",
     "year": 2013,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 83,
     "price": 165
   },
@@ -1181,9 +949,7 @@
     "nickname": "Burning",
     "team": "DK",
     "year": 2013,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 89,
     "price": 195
   },
@@ -1192,9 +958,7 @@
     "nickname": "Super",
     "team": "DK",
     "year": 2013,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 85,
     "price": 175
   },
@@ -1203,9 +967,7 @@
     "nickname": "ROTK",
     "team": "DK",
     "year": 2013,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 85,
     "price": 175
   },
@@ -1214,9 +976,7 @@
     "nickname": "QQQ",
     "team": "DK",
     "year": 2013,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 82,
     "price": 160
   },
@@ -1225,9 +985,7 @@
     "nickname": "MMY",
     "team": "DK",
     "year": 2013,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 84,
     "price": 170
   },
@@ -1236,9 +994,7 @@
     "nickname": "Era",
     "team": "Fnatic",
     "year": 2013,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 82,
     "price": 160
   },
@@ -1247,9 +1003,7 @@
     "nickname": "H4nn1",
     "team": "Fnatic",
     "year": 2013,
-    "positions": [
-      2
-    ],
+    "positions": [2, 3],
     "rating": 83,
     "price": 165
   },
@@ -1258,9 +1012,7 @@
     "nickname": "Trixi",
     "team": "Fnatic",
     "year": 2013,
-    "positions": [
-      3
-    ],
+    "positions": [3, 2],
     "rating": 80,
     "price": 150
   },
@@ -1269,9 +1021,7 @@
     "nickname": "N0tail",
     "team": "Fnatic",
     "year": 2013,
-    "positions": [
-      4
-    ],
+    "positions": [4, 5],
     "rating": 85,
     "price": 175
   },
@@ -1280,9 +1030,7 @@
     "nickname": "Fly",
     "team": "Fnatic",
     "year": 2013,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 84,
     "price": 170
   },
@@ -1291,9 +1039,7 @@
     "nickname": "TC",
     "team": "Liquid",
     "year": 2013,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 81,
     "price": 155
   },
@@ -1302,9 +1048,7 @@
     "nickname": "Korok",
     "team": "Liquid",
     "year": 2013,
-    "positions": [
-      2
-    ],
+    "positions": [2, 1],
     "rating": 78,
     "price": 140
   },
@@ -1313,9 +1057,7 @@
     "nickname": "ixmike88",
     "team": "Liquid",
     "year": 2013,
-    "positions": [
-      3
-    ],
+    "positions": [5, 3],
     "rating": 76,
     "price": 130
   },
@@ -1324,9 +1066,7 @@
     "nickname": "FLUFFNSTUFF",
     "team": "Liquid",
     "year": 2013,
-    "positions": [
-      4
-    ],
+    "positions": [4, 5],
     "rating": 77,
     "price": 135
   },
@@ -1335,9 +1075,7 @@
     "nickname": "Bulba",
     "team": "Liquid",
     "year": 2013,
-    "positions": [
-      5
-    ],
+    "positions": [3, 4],
     "rating": 79,
     "price": 145
   },
@@ -1346,9 +1084,7 @@
     "nickname": "Hao",
     "team": "Newbee",
     "year": 2014,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 93,
     "price": 215
   },
@@ -1357,9 +1093,7 @@
     "nickname": "Mu",
     "team": "Newbee",
     "year": 2014,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 92,
     "price": 210
   },
@@ -1368,9 +1102,7 @@
     "nickname": "xiao8",
     "team": "Newbee",
     "year": 2014,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 95,
     "price": 225
   },
@@ -1379,9 +1111,7 @@
     "nickname": "Banana",
     "team": "Newbee",
     "year": 2014,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 89,
     "price": 195
   },
@@ -1390,9 +1120,7 @@
     "nickname": "Sansheng",
     "team": "Newbee",
     "year": 2014,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 88,
     "price": 190
   },
@@ -1401,9 +1129,7 @@
     "nickname": "Sylar",
     "team": "VG",
     "year": 2014,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 91,
     "price": 205
   },
@@ -1412,9 +1138,7 @@
     "nickname": "Super",
     "team": "VG",
     "year": 2014,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 86,
     "price": 180
   },
@@ -1423,9 +1147,7 @@
     "nickname": "rOtk",
     "team": "VG",
     "year": 2014,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 88,
     "price": 190
   },
@@ -1434,9 +1156,7 @@
     "nickname": "fy",
     "team": "VG",
     "year": 2014,
-    "positions": [
-      4
-    ],
+    "positions": [4, 5],
     "rating": 92,
     "price": 210
   },
@@ -1445,9 +1165,7 @@
     "nickname": "Fenrir",
     "team": "VG",
     "year": 2014,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 87,
     "price": 185
   },
@@ -1456,9 +1174,7 @@
     "nickname": "Mason",
     "team": "EG",
     "year": 2014,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 85,
     "price": 175
   },
@@ -1467,9 +1183,7 @@
     "nickname": "Arteezy",
     "team": "EG",
     "year": 2014,
-    "positions": [
-      2
-    ],
+    "positions": [2, 1],
     "rating": 89,
     "price": 195
   },
@@ -1478,9 +1192,7 @@
     "nickname": "Universe",
     "team": "EG",
     "year": 2014,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 91,
     "price": 205
   },
@@ -1489,10 +1201,7 @@
     "nickname": "ppd",
     "team": "EG",
     "year": 2014,
-    "positions": [
-      4,
-      5
-    ],
+    "positions": [5],
     "rating": 88,
     "price": 190
   },
@@ -1501,10 +1210,7 @@
     "nickname": "zai",
     "team": "EG",
     "year": 2014,
-    "positions": [
-      4,
-      5
-    ],
+    "positions": [4, 3],
     "rating": 87,
     "price": 185
   },
@@ -1513,9 +1219,7 @@
     "nickname": "Luo",
     "team": "iG",
     "year": 2014,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 83,
     "price": 165
   },
@@ -1524,9 +1228,7 @@
     "nickname": "Ferrari_430",
     "team": "iG",
     "year": 2014,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 85,
     "price": 175
   },
@@ -1535,9 +1237,7 @@
     "nickname": "YYF",
     "team": "iG",
     "year": 2014,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 84,
     "price": 170
   },
@@ -1546,9 +1246,7 @@
     "nickname": "ChuaN",
     "team": "iG",
     "year": 2014,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 83,
     "price": 165
   },
@@ -1557,9 +1255,7 @@
     "nickname": "Faith",
     "team": "iG",
     "year": 2014,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 82,
     "price": 160
   },
@@ -1568,9 +1264,7 @@
     "nickname": "Rabbit",
     "team": "LGD",
     "year": 2014,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 82,
     "price": 160
   },
@@ -1579,9 +1273,7 @@
     "nickname": "lin",
     "team": "LGD",
     "year": 2014,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 83,
     "price": 165
   },
@@ -1590,9 +1282,7 @@
     "nickname": "Yao",
     "team": "LGD",
     "year": 2014,
-    "positions": [
-      3
-    ],
+    "positions": [3, 2],
     "rating": 81,
     "price": 155
   },
@@ -1601,9 +1291,7 @@
     "nickname": "DD",
     "team": "LGD",
     "year": 2014,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 84,
     "price": 170
   },
@@ -1612,9 +1300,7 @@
     "nickname": "ddc",
     "team": "LGD",
     "year": 2014,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 82,
     "price": 160
   },
@@ -1623,32 +1309,25 @@
     "nickname": "EternalEnvy",
     "team": "Cloud9",
     "year": 2014,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 86,
     "price": 180
   },
   {
     "id": "ti4_cloud9_2",
-    "nickname": "s4",
+    "nickname": "SingSing",
     "team": "Cloud9",
     "year": 2014,
-    "positions": [
-      2
-    ],
+    "positions": [2, 3],
     "rating": 85,
     "price": 175
   },
   {
     "id": "ti4_cloud9_3",
-    "nickname": "SingSing",
+    "nickname": "Bone7",
     "team": "Cloud9",
     "year": 2014,
-    "positions": [
-      2,
-      3
-    ],
+    "positions": [3],
     "rating": 84,
     "price": 170
   },
@@ -1657,9 +1336,7 @@
     "nickname": "Aui_2000",
     "team": "Cloud9",
     "year": 2014,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 85,
     "price": 175
   },
@@ -1668,9 +1345,7 @@
     "nickname": "pieliedie",
     "team": "Cloud9",
     "year": 2014,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 83,
     "price": 165
   },
@@ -1679,9 +1354,7 @@
     "nickname": "Burning",
     "team": "DK",
     "year": 2014,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 88,
     "price": 190
   },
@@ -1690,9 +1363,7 @@
     "nickname": "Mushi",
     "team": "DK",
     "year": 2014,
-    "positions": [
-      2
-    ],
+    "positions": [2, 1],
     "rating": 86,
     "price": 180
   },
@@ -1701,9 +1372,7 @@
     "nickname": "iceiceice",
     "team": "DK",
     "year": 2014,
-    "positions": [
-      3
-    ],
+    "positions": [3, 2],
     "rating": 87,
     "price": 185
   },
@@ -1712,9 +1381,7 @@
     "nickname": "LaNm",
     "team": "DK",
     "year": 2014,
-    "positions": [
-      4
-    ],
+    "positions": [4, 5],
     "rating": 85,
     "price": 175
   },
@@ -1723,9 +1390,7 @@
     "nickname": "MMY",
     "team": "DK",
     "year": 2014,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 83,
     "price": 165
   },
@@ -1734,9 +1399,7 @@
     "nickname": "XBOCT",
     "team": "NaVi",
     "year": 2014,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 82,
     "price": 160
   },
@@ -1745,9 +1408,7 @@
     "nickname": "Dendi",
     "team": "NaVi",
     "year": 2014,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 86,
     "price": 180
   },
@@ -1756,9 +1417,7 @@
     "nickname": "Funn1k",
     "team": "NaVi",
     "year": 2014,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 80,
     "price": 150
   },
@@ -1767,9 +1426,7 @@
     "nickname": "KuroKy",
     "team": "NaVi",
     "year": 2014,
-    "positions": [
-      4
-    ],
+    "positions": [4, 5],
     "rating": 84,
     "price": 170
   },
@@ -1778,9 +1435,7 @@
     "nickname": "Puppey",
     "team": "NaVi",
     "year": 2014,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 85,
     "price": 175
   },
@@ -1789,9 +1444,7 @@
     "nickname": "Fear",
     "team": "EG",
     "year": 2015,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 92,
     "price": 210
   },
@@ -1800,9 +1453,7 @@
     "nickname": "SumaiL",
     "team": "EG",
     "year": 2015,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 96,
     "price": 230
   },
@@ -1811,9 +1462,7 @@
     "nickname": "UNiVeRsE",
     "team": "EG",
     "year": 2015,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 94,
     "price": 220
   },
@@ -1822,9 +1471,7 @@
     "nickname": "Aui_2000",
     "team": "EG",
     "year": 2015,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 89,
     "price": 195
   },
@@ -1833,9 +1480,7 @@
     "nickname": "ppd",
     "team": "EG",
     "year": 2015,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 91,
     "price": 205
   },
@@ -1844,9 +1489,7 @@
     "nickname": "Agressif",
     "team": "CDEC",
     "year": 2015,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 89,
     "price": 195
   },
@@ -1855,9 +1498,7 @@
     "nickname": "Shiki",
     "team": "CDEC",
     "year": 2015,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 86,
     "price": 180
   },
@@ -1866,9 +1507,7 @@
     "nickname": "Xz",
     "team": "CDEC",
     "year": 2015,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 85,
     "price": 175
   },
@@ -1877,9 +1516,7 @@
     "nickname": "Garder",
     "team": "CDEC",
     "year": 2015,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 84,
     "price": 170
   },
@@ -1888,9 +1525,7 @@
     "nickname": "Q",
     "team": "CDEC",
     "year": 2015,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 86,
     "price": 180
   },
@@ -1899,9 +1534,7 @@
     "nickname": "Sylar",
     "team": "LGD",
     "year": 2015,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 89,
     "price": 195
   },
@@ -1910,9 +1543,7 @@
     "nickname": "Maybe",
     "team": "LGD",
     "year": 2015,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 90,
     "price": 200
   },
@@ -1921,9 +1552,7 @@
     "nickname": "Yao",
     "team": "LGD",
     "year": 2015,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 84,
     "price": 170
   },
@@ -1932,9 +1561,7 @@
     "nickname": "ddc",
     "team": "LGD",
     "year": 2015,
-    "positions": [
-      4
-    ],
+    "positions": [4, 5],
     "rating": 85,
     "price": 175
   },
@@ -1943,9 +1570,7 @@
     "nickname": "MMY",
     "team": "LGD",
     "year": 2015,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 86,
     "price": 180
   },
@@ -1954,9 +1579,7 @@
     "nickname": "Hao",
     "team": "VG",
     "year": 2015,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 88,
     "price": 190
   },
@@ -1965,9 +1588,7 @@
     "nickname": "Super",
     "team": "VG",
     "year": 2015,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 85,
     "price": 175
   },
@@ -1976,9 +1597,7 @@
     "nickname": "iceiceice",
     "team": "VG",
     "year": 2015,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 86,
     "price": 180
   },
@@ -1987,9 +1606,7 @@
     "nickname": "fy",
     "team": "VG",
     "year": 2015,
-    "positions": [
-      4
-    ],
+    "positions": [4, 5],
     "rating": 90,
     "price": 200
   },
@@ -1998,9 +1615,7 @@
     "nickname": "Fenrir",
     "team": "VG",
     "year": 2015,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 87,
     "price": 185
   },
@@ -2009,9 +1624,7 @@
     "nickname": "Illidan",
     "team": "VP",
     "year": 2015,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 82,
     "price": 160
   },
@@ -2020,9 +1633,7 @@
     "nickname": "God",
     "team": "VP",
     "year": 2015,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 84,
     "price": 170
   },
@@ -2031,9 +1642,7 @@
     "nickname": "DKPhobos",
     "team": "VP",
     "year": 2015,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 81,
     "price": 155
   },
@@ -2042,9 +1651,7 @@
     "nickname": "Lil",
     "team": "VP",
     "year": 2015,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 85,
     "price": 175
   },
@@ -2053,22 +1660,16 @@
     "nickname": "fng",
     "team": "VP",
     "year": 2015,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 83,
     "price": 165
   },
   {
     "id": "ti5_ehome_1",
-    "nickname": "LaNm",
+    "nickname": "ZSMJ",
     "team": "EHOME",
     "year": 2015,
-    "positions": [
-      1,
-      4,
-      5
-    ],
+    "positions": [1],
     "rating": 84,
     "price": 170
   },
@@ -2077,43 +1678,34 @@
     "nickname": "Cty",
     "team": "EHOME",
     "year": 2015,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 85,
     "price": 175
   },
   {
     "id": "ti5_ehome_3",
-    "nickname": "old chicken",
+    "nickname": "rOtk",
     "team": "EHOME",
     "year": 2015,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 80,
     "price": 150
   },
   {
     "id": "ti5_ehome_4",
-    "nickname": "ROTK",
+    "nickname": "ddc",
     "team": "EHOME",
     "year": 2015,
-    "positions": [
-      4,
-      5
-    ],
+    "positions": [4],
     "rating": 82,
     "price": 160
   },
   {
     "id": "ti5_ehome_5",
-    "nickname": "ddc",
+    "nickname": "LaNm",
     "team": "EHOME",
     "year": 2015,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 81,
     "price": 155
   },
@@ -2122,9 +1714,7 @@
     "nickname": "Arteezy",
     "team": "Secret",
     "year": 2015,
-    "positions": [
-      1
-    ],
+    "positions": [1, 2],
     "rating": 86,
     "price": 180
   },
@@ -2133,9 +1723,7 @@
     "nickname": "s4",
     "team": "Secret",
     "year": 2015,
-    "positions": [
-      2
-    ],
+    "positions": [2, 3],
     "rating": 87,
     "price": 185
   },
@@ -2144,9 +1732,7 @@
     "nickname": "Zai",
     "team": "Secret",
     "year": 2015,
-    "positions": [
-      3
-    ],
+    "positions": [3, 4],
     "rating": 84,
     "price": 170
   },
@@ -2155,9 +1741,7 @@
     "nickname": "KuroKy",
     "team": "Secret",
     "year": 2015,
-    "positions": [
-      4
-    ],
+    "positions": [4, 5],
     "rating": 88,
     "price": 190
   },
@@ -2166,9 +1750,7 @@
     "nickname": "Puppey",
     "team": "Secret",
     "year": 2015,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 89,
     "price": 195
   },
@@ -2177,9 +1759,7 @@
     "nickname": "Burning",
     "team": "iG",
     "year": 2015,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 85,
     "price": 175
   },
@@ -2188,9 +1768,7 @@
     "nickname": "Ferrari_430",
     "team": "iG",
     "year": 2015,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 84,
     "price": 170
   },
@@ -2199,9 +1777,7 @@
     "nickname": "Xiao8",
     "team": "iG",
     "year": 2015,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 85,
     "price": 175
   },
@@ -2210,9 +1786,7 @@
     "nickname": "ChuaN",
     "team": "iG",
     "year": 2015,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 81,
     "price": 155
   },
@@ -2221,9 +1795,7 @@
     "nickname": "Faith",
     "team": "iG",
     "year": 2015,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 82,
     "price": 160
   },
@@ -2232,9 +1804,7 @@
     "nickname": "Shadow",
     "team": "Wings",
     "year": 2016,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 92,
     "price": 210
   },
@@ -2243,9 +1813,7 @@
     "nickname": "bLink",
     "team": "Wings",
     "year": 2016,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 93,
     "price": 215
   },
@@ -2254,44 +1822,34 @@
     "nickname": "Faith_bian",
     "team": "Wings",
     "year": 2016,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 91,
     "price": 205
   },
   {
     "id": "ti6_wings_4",
-    "nickname": "y`",
-    "team": "Wings",
-    "year": 2016,
-    "positions": [
-      4,
-      5
-    ],
-    "rating": 94,
-    "price": 220
-  },
-  {
-    "id": "ti6_wings_5",
     "nickname": "iceice",
     "team": "Wings",
     "year": 2016,
-    "positions": [
-      4,
-      5
-    ],
+    "positions": [4, 5],
     "rating": 92,
     "price": 210
+  },
+  {
+    "id": "ti6_wings_5",
+    "nickname": "y`",
+    "team": "Wings",
+    "year": 2016,
+    "positions": [5, 4],
+    "rating": 94,
+    "price": 220
   },
   {
     "id": "ti6_dc_1",
     "nickname": "Resolut1on",
     "team": "DC",
     "year": 2016,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 88,
     "price": 190
   },
@@ -2300,9 +1858,7 @@
     "nickname": "w33",
     "team": "DC",
     "year": 2016,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 87,
     "price": 185
   },
@@ -2311,9 +1867,7 @@
     "nickname": "Moo",
     "team": "DC",
     "year": 2016,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 85,
     "price": 175
   },
@@ -2322,9 +1876,7 @@
     "nickname": "Saksa",
     "team": "DC",
     "year": 2016,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 86,
     "price": 180
   },
@@ -2333,9 +1885,7 @@
     "nickname": "MiSeRy",
     "team": "DC",
     "year": 2016,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 85,
     "price": 175
   },
@@ -2344,9 +1894,7 @@
     "nickname": "Fear",
     "team": "EG",
     "year": 2016,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 88,
     "price": 190
   },
@@ -2355,9 +1903,7 @@
     "nickname": "SumaiL",
     "team": "EG",
     "year": 2016,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 90,
     "price": 200
   },
@@ -2366,9 +1912,7 @@
     "nickname": "UNiVeRsE",
     "team": "EG",
     "year": 2016,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 89,
     "price": 195
   },
@@ -2377,9 +1921,7 @@
     "nickname": "zai",
     "team": "EG",
     "year": 2016,
-    "positions": [
-      4
-    ],
+    "positions": [4, 3],
     "rating": 87,
     "price": 185
   },
@@ -2388,9 +1930,7 @@
     "nickname": "ppd",
     "team": "EG",
     "year": 2016,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 86,
     "price": 180
   },
@@ -2399,9 +1939,7 @@
     "nickname": "MATUMBAMAN",
     "team": "Liquid",
     "year": 2016,
-    "positions": [
-      1
-    ],
+    "positions": [1, 2],
     "rating": 86,
     "price": 180
   },
@@ -2410,9 +1948,7 @@
     "nickname": "FATA-",
     "team": "Liquid",
     "year": 2016,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 85,
     "price": 175
   },
@@ -2421,9 +1957,7 @@
     "nickname": "MinD_ContRoL",
     "team": "Liquid",
     "year": 2016,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 84,
     "price": 170
   },
@@ -2432,9 +1966,7 @@
     "nickname": "JerAx",
     "team": "Liquid",
     "year": 2016,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 87,
     "price": 185
   },
@@ -2443,9 +1975,7 @@
     "nickname": "KuroKy",
     "team": "Liquid",
     "year": 2016,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 88,
     "price": 190
   },
@@ -2454,9 +1984,7 @@
     "nickname": "MidOne",
     "team": "Fnatic",
     "year": 2016,
-    "positions": [
-      1
-    ],
+    "positions": [2, 1],
     "rating": 85,
     "price": 175
   },
@@ -2465,9 +1993,7 @@
     "nickname": "DJ",
     "team": "Fnatic",
     "year": 2016,
-    "positions": [
-      2
-    ],
+    "positions": [4],
     "rating": 83,
     "price": 165
   },
@@ -2476,9 +2002,7 @@
     "nickname": "Ohaiyo",
     "team": "Fnatic",
     "year": 2016,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 81,
     "price": 155
   },
@@ -2487,9 +2011,7 @@
     "nickname": "Febby",
     "team": "Fnatic",
     "year": 2016,
-    "positions": [
-      4
-    ],
+    "positions": [5, 4],
     "rating": 80,
     "price": 150
   },
@@ -2498,9 +2020,7 @@
     "nickname": "Mushi",
     "team": "Fnatic",
     "year": 2016,
-    "positions": [
-      5
-    ],
+    "positions": [1, 2],
     "rating": 84,
     "price": 170
   },
@@ -2509,10 +2029,7 @@
     "nickname": "QO",
     "team": "MVP",
     "year": 2016,
-    "positions": [
-      1,
-      2
-    ],
+    "positions": [2, 1],
     "rating": 86,
     "price": 180
   },
@@ -2521,10 +2038,7 @@
     "nickname": "Febby",
     "team": "MVP",
     "year": 2016,
-    "positions": [
-      1,
-      2
-    ],
+    "positions": [4, 5],
     "rating": 80,
     "price": 150
   },
@@ -2533,9 +2047,7 @@
     "nickname": "Forev",
     "team": "MVP",
     "year": 2016,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 81,
     "price": 155
   },
@@ -2544,9 +2056,7 @@
     "nickname": "DuBu",
     "team": "MVP",
     "year": 2016,
-    "positions": [
-      4
-    ],
+    "positions": [5, 4],
     "rating": 80,
     "price": 150
   },
@@ -2555,9 +2065,7 @@
     "nickname": "MP",
     "team": "MVP",
     "year": 2016,
-    "positions": [
-      5
-    ],
+    "positions": [1],
     "rating": 83,
     "price": 165
   },
@@ -2566,9 +2074,7 @@
     "nickname": "old chicken",
     "team": "EHOME",
     "year": 2016,
-    "positions": [
-      1
-    ],
+    "positions": [1, 2],
     "rating": 82,
     "price": 160
   },
@@ -2577,9 +2083,7 @@
     "nickname": "old eLeVeN",
     "team": "EHOME",
     "year": 2016,
-    "positions": [
-      2
-    ],
+    "positions": [2, 3],
     "rating": 81,
     "price": 155
   },
@@ -2588,9 +2092,7 @@
     "nickname": "iceiceice",
     "team": "EHOME",
     "year": 2016,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 83,
     "price": 165
   },
@@ -2599,9 +2101,7 @@
     "nickname": "LaNm",
     "team": "EHOME",
     "year": 2016,
-    "positions": [
-      4
-    ],
+    "positions": [4, 5],
     "rating": 82,
     "price": 160
   },
@@ -2610,9 +2110,7 @@
     "nickname": "Fenrir",
     "team": "EHOME",
     "year": 2016,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 84,
     "price": 170
   },
@@ -2621,9 +2119,7 @@
     "nickname": "Raven",
     "team": "TNC",
     "year": 2016,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 81,
     "price": 155
   },
@@ -2632,9 +2128,7 @@
     "nickname": "Kuku",
     "team": "TNC",
     "year": 2016,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 80,
     "price": 150
   },
@@ -2643,9 +2137,7 @@
     "nickname": "Sam_H",
     "team": "TNC",
     "year": 2016,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 78,
     "price": 140
   },
@@ -2654,9 +2146,7 @@
     "nickname": "Demon",
     "team": "TNC",
     "year": 2016,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 79,
     "price": 145
   },
@@ -2665,9 +2155,7 @@
     "nickname": "Eyyou",
     "team": "TNC",
     "year": 2016,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 77,
     "price": 135
   },
@@ -2676,9 +2164,7 @@
     "nickname": "MATUMBAMAN",
     "team": "Liquid",
     "year": 2017,
-    "positions": [
-      1
-    ],
+    "positions": [1, 2],
     "rating": 93,
     "price": 215
   },
@@ -2687,9 +2173,7 @@
     "nickname": "Miracle-",
     "team": "Liquid",
     "year": 2017,
-    "positions": [
-      2
-    ],
+    "positions": [2, 1],
     "rating": 97,
     "price": 235
   },
@@ -2698,9 +2182,7 @@
     "nickname": "MinD_ContRoL",
     "team": "Liquid",
     "year": 2017,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 91,
     "price": 205
   },
@@ -2709,9 +2191,7 @@
     "nickname": "GH",
     "team": "Liquid",
     "year": 2017,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 94,
     "price": 220
   },
@@ -2720,9 +2200,7 @@
     "nickname": "KuroKy",
     "team": "Liquid",
     "year": 2017,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 92,
     "price": 210
   },
@@ -2731,9 +2209,7 @@
     "nickname": "uuu9",
     "team": "Newbee",
     "year": 2017,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 86,
     "price": 180
   },
@@ -2742,9 +2218,7 @@
     "nickname": "Sccc",
     "team": "Newbee",
     "year": 2017,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 88,
     "price": 190
   },
@@ -2753,9 +2227,7 @@
     "nickname": "Kpii",
     "team": "Newbee",
     "year": 2017,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 84,
     "price": 170
   },
@@ -2764,9 +2236,7 @@
     "nickname": "Kaka",
     "team": "Newbee",
     "year": 2017,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 86,
     "price": 180
   },
@@ -2775,9 +2245,7 @@
     "nickname": "Faith",
     "team": "Newbee",
     "year": 2017,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 87,
     "price": 185
   },
@@ -2786,9 +2254,7 @@
     "nickname": "Monet",
     "team": "LFY",
     "year": 2017,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 88,
     "price": 190
   },
@@ -2797,9 +2263,7 @@
     "nickname": "Super",
     "team": "LFY",
     "year": 2017,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 85,
     "price": 175
   },
@@ -2808,9 +2272,7 @@
     "nickname": "Inflame",
     "team": "LFY",
     "year": 2017,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 86,
     "price": 180
   },
@@ -2819,9 +2281,7 @@
     "nickname": "Ah fu",
     "team": "LFY",
     "year": 2017,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 87,
     "price": 185
   },
@@ -2830,9 +2290,7 @@
     "nickname": "ddc",
     "team": "LFY",
     "year": 2017,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 84,
     "price": 170
   },
@@ -2841,9 +2299,7 @@
     "nickname": "RAMZES666",
     "team": "VP",
     "year": 2017,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 89,
     "price": 195
   },
@@ -2852,9 +2308,7 @@
     "nickname": "No[o]ne-",
     "team": "VP",
     "year": 2017,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 88,
     "price": 190
   },
@@ -2863,9 +2317,7 @@
     "nickname": "9pasha",
     "team": "VP",
     "year": 2017,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 85,
     "price": 175
   },
@@ -2874,9 +2326,7 @@
     "nickname": "Lil",
     "team": "VP",
     "year": 2017,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 86,
     "price": 180
   },
@@ -2885,9 +2335,7 @@
     "nickname": "Solo",
     "team": "VP",
     "year": 2017,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 87,
     "price": 185
   },
@@ -2896,9 +2344,7 @@
     "nickname": "Ame",
     "team": "LGD",
     "year": 2017,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 87,
     "price": 185
   },
@@ -2907,9 +2353,7 @@
     "nickname": "Maybe",
     "team": "LGD",
     "year": 2017,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 89,
     "price": 195
   },
@@ -2918,9 +2362,7 @@
     "nickname": "Old eLeVeN",
     "team": "LGD",
     "year": 2017,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 84,
     "price": 170
   },
@@ -2929,9 +2371,7 @@
     "nickname": "Yao",
     "team": "LGD",
     "year": 2017,
-    "positions": [
-      4
-    ],
+    "positions": [4, 3],
     "rating": 81,
     "price": 155
   },
@@ -2940,9 +2380,7 @@
     "nickname": "Victoria",
     "team": "LGD",
     "year": 2017,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 82,
     "price": 160
   },
@@ -2951,9 +2389,7 @@
     "nickname": "Burning",
     "team": "iG",
     "year": 2017,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 85,
     "price": 175
   },
@@ -2962,9 +2398,7 @@
     "nickname": "Op",
     "team": "iG",
     "year": 2017,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 83,
     "price": 165
   },
@@ -2973,9 +2407,7 @@
     "nickname": "Xxs",
     "team": "iG",
     "year": 2017,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 84,
     "price": 170
   },
@@ -2984,9 +2416,7 @@
     "nickname": "Boboka",
     "team": "iG",
     "year": 2017,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 85,
     "price": 175
   },
@@ -2995,9 +2425,7 @@
     "nickname": "Q",
     "team": "iG",
     "year": 2017,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 82,
     "price": 160
   },
@@ -3006,9 +2434,7 @@
     "nickname": "MP",
     "team": "Secret",
     "year": 2017,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 83,
     "price": 165
   },
@@ -3017,9 +2443,7 @@
     "nickname": "MidOne",
     "team": "Secret",
     "year": 2017,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 86,
     "price": 180
   },
@@ -3028,9 +2452,7 @@
     "nickname": "KheZu",
     "team": "Secret",
     "year": 2017,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 80,
     "price": 150
   },
@@ -3039,9 +2461,7 @@
     "nickname": "YapzOr",
     "team": "Secret",
     "year": 2017,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 84,
     "price": 170
   },
@@ -3050,9 +2470,7 @@
     "nickname": "Puppey",
     "team": "Secret",
     "year": 2017,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 88,
     "price": 190
   },
@@ -3061,9 +2479,7 @@
     "nickname": "Silent",
     "team": "Empire",
     "year": 2017,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 81,
     "price": 155
   },
@@ -3072,9 +2488,7 @@
     "nickname": "fn",
     "team": "Empire",
     "year": 2017,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 82,
     "price": 160
   },
@@ -3083,9 +2497,7 @@
     "nickname": "RodjER",
     "team": "Empire",
     "year": 2017,
-    "positions": [
-      3
-    ],
+    "positions": [4, 3],
     "rating": 84,
     "price": 170
   },
@@ -3094,9 +2506,7 @@
     "nickname": "G",
     "team": "Empire",
     "year": 2017,
-    "positions": [
-      4
-    ],
+    "positions": [3, 2],
     "rating": 78,
     "price": 140
   },
@@ -3105,9 +2515,7 @@
     "nickname": "Miposhka",
     "team": "Empire",
     "year": 2017,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 80,
     "price": 150
   },
@@ -3116,9 +2524,7 @@
     "nickname": "ana",
     "team": "OG",
     "year": 2018,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 95,
     "price": 225
   },
@@ -3127,9 +2533,7 @@
     "nickname": "Topson",
     "team": "OG",
     "year": 2018,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 94,
     "price": 220
   },
@@ -3138,9 +2542,7 @@
     "nickname": "Ceb",
     "team": "OG",
     "year": 2018,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 92,
     "price": 210
   },
@@ -3149,9 +2551,7 @@
     "nickname": "JerAx",
     "team": "OG",
     "year": 2018,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 93,
     "price": 215
   },
@@ -3160,9 +2560,7 @@
     "nickname": "N0tail",
     "team": "OG",
     "year": 2018,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 95,
     "price": 225
   },
@@ -3171,9 +2569,7 @@
     "nickname": "Ame",
     "team": "LGD",
     "year": 2018,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 92,
     "price": 210
   },
@@ -3182,9 +2578,7 @@
     "nickname": "Somnus",
     "team": "LGD",
     "year": 2018,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 91,
     "price": 205
   },
@@ -3193,9 +2587,7 @@
     "nickname": "Chalice",
     "team": "LGD",
     "year": 2018,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 88,
     "price": 190
   },
@@ -3204,9 +2596,7 @@
     "nickname": "fy",
     "team": "LGD",
     "year": 2018,
-    "positions": [
-      4
-    ],
+    "positions": [4, 5],
     "rating": 94,
     "price": 220
   },
@@ -3215,9 +2605,7 @@
     "nickname": "xNova",
     "team": "LGD",
     "year": 2018,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 86,
     "price": 180
   },
@@ -3226,9 +2614,7 @@
     "nickname": "Arteezy",
     "team": "EG",
     "year": 2018,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 89,
     "price": 195
   },
@@ -3237,9 +2623,7 @@
     "nickname": "SumaiL",
     "team": "EG",
     "year": 2018,
-    "positions": [
-      2
-    ],
+    "positions": [2, 3],
     "rating": 91,
     "price": 205
   },
@@ -3248,9 +2632,7 @@
     "nickname": "s4",
     "team": "EG",
     "year": 2018,
-    "positions": [
-      3
-    ],
+    "positions": [3, 2],
     "rating": 88,
     "price": 190
   },
@@ -3259,9 +2641,7 @@
     "nickname": "Cr1t-",
     "team": "EG",
     "year": 2018,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 87,
     "price": 185
   },
@@ -3270,9 +2650,7 @@
     "nickname": "Fly",
     "team": "EG",
     "year": 2018,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 86,
     "price": 180
   },
@@ -3281,9 +2659,7 @@
     "nickname": "Miracle-",
     "team": "Liquid",
     "year": 2018,
-    "positions": [
-      1
-    ],
+    "positions": [2, 1],
     "rating": 92,
     "price": 210
   },
@@ -3292,9 +2668,7 @@
     "nickname": "MATUMBAMAN",
     "team": "Liquid",
     "year": 2018,
-    "positions": [
-      2
-    ],
+    "positions": [1, 2],
     "rating": 89,
     "price": 195
   },
@@ -3303,9 +2677,7 @@
     "nickname": "MinD_ContRoL",
     "team": "Liquid",
     "year": 2018,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 88,
     "price": 190
   },
@@ -3314,9 +2686,7 @@
     "nickname": "GH",
     "team": "Liquid",
     "year": 2018,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 91,
     "price": 205
   },
@@ -3325,9 +2695,7 @@
     "nickname": "KuroKy",
     "team": "Liquid",
     "year": 2018,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 90,
     "price": 200
   },
@@ -3336,9 +2704,7 @@
     "nickname": "Ace",
     "team": "Secret",
     "year": 2018,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 86,
     "price": 180
   },
@@ -3347,9 +2713,7 @@
     "nickname": "MidOne",
     "team": "Secret",
     "year": 2018,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 88,
     "price": 190
   },
@@ -3358,9 +2722,7 @@
     "nickname": "Fata",
     "team": "Secret",
     "year": 2018,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 84,
     "price": 170
   },
@@ -3369,9 +2731,7 @@
     "nickname": "YapzOr",
     "team": "Secret",
     "year": 2018,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 86,
     "price": 180
   },
@@ -3380,9 +2740,7 @@
     "nickname": "Puppey",
     "team": "Secret",
     "year": 2018,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 90,
     "price": 200
   },
@@ -3391,9 +2749,7 @@
     "nickname": "YawaR",
     "team": "VGJ.Storm",
     "year": 2018,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 82,
     "price": 160
   },
@@ -3402,9 +2758,7 @@
     "nickname": "CCnC",
     "team": "VGJ.Storm",
     "year": 2018,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 83,
     "price": 165
   },
@@ -3413,9 +2767,7 @@
     "nickname": "Sneyking",
     "team": "VGJ.Storm",
     "year": 2018,
-    "positions": [
-      3
-    ],
+    "positions": [3, 4],
     "rating": 81,
     "price": 155
   },
@@ -3424,9 +2776,7 @@
     "nickname": "MSS",
     "team": "VGJ.Storm",
     "year": 2018,
-    "positions": [
-      4
-    ],
+    "positions": [4, 3],
     "rating": 84,
     "price": 170
   },
@@ -3435,9 +2785,7 @@
     "nickname": "SVG",
     "team": "VGJ.Storm",
     "year": 2018,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 82,
     "price": 160
   },
@@ -3446,9 +2794,7 @@
     "nickname": "RAMZES666",
     "team": "VP",
     "year": 2018,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 87,
     "price": 185
   },
@@ -3457,9 +2803,7 @@
     "nickname": "No[o]ne-",
     "team": "VP",
     "year": 2018,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 89,
     "price": 195
   },
@@ -3468,9 +2812,7 @@
     "nickname": "9pasha",
     "team": "VP",
     "year": 2018,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 85,
     "price": 175
   },
@@ -3479,9 +2821,7 @@
     "nickname": "RodjER",
     "team": "VP",
     "year": 2018,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 84,
     "price": 170
   },
@@ -3490,9 +2830,7 @@
     "nickname": "Solo",
     "team": "VP",
     "year": 2018,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 86,
     "price": 180
   },
@@ -3501,9 +2839,7 @@
     "nickname": "Pajkatt",
     "team": "Optic",
     "year": 2018,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 82,
     "price": 160
   },
@@ -3512,9 +2848,7 @@
     "nickname": "CCnC",
     "team": "Optic",
     "year": 2018,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 83,
     "price": 165
   },
@@ -3523,9 +2857,7 @@
     "nickname": "33",
     "team": "Optic",
     "year": 2018,
-    "positions": [
-      3
-    ],
+    "positions": [3, 4],
     "rating": 84,
     "price": 170
   },
@@ -3534,9 +2866,7 @@
     "nickname": "zai",
     "team": "Optic",
     "year": 2018,
-    "positions": [
-      4
-    ],
+    "positions": [4, 3],
     "rating": 85,
     "price": 175
   },
@@ -3545,9 +2875,7 @@
     "nickname": "ppd",
     "team": "Optic",
     "year": 2018,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 84,
     "price": 170
   },
@@ -3556,9 +2884,7 @@
     "nickname": "ana",
     "team": "OG",
     "year": 2019,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 94,
     "price": 220
   },
@@ -3567,9 +2893,7 @@
     "nickname": "Topson",
     "team": "OG",
     "year": 2019,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 93,
     "price": 215
   },
@@ -3578,9 +2902,7 @@
     "nickname": "Ceb",
     "team": "OG",
     "year": 2019,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 91,
     "price": 205
   },
@@ -3589,9 +2911,7 @@
     "nickname": "JerAx",
     "team": "OG",
     "year": 2019,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 94,
     "price": 220
   },
@@ -3600,9 +2920,7 @@
     "nickname": "N0tail",
     "team": "OG",
     "year": 2019,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 92,
     "price": 210
   },
@@ -3611,9 +2929,7 @@
     "nickname": "Miracle-",
     "team": "Liquid",
     "year": 2019,
-    "positions": [
-      1
-    ],
+    "positions": [2, 1],
     "rating": 93,
     "price": 215
   },
@@ -3622,9 +2938,7 @@
     "nickname": "w33",
     "team": "Liquid",
     "year": 2019,
-    "positions": [
-      2
-    ],
+    "positions": [2, 1],
     "rating": 89,
     "price": 195
   },
@@ -3633,9 +2947,7 @@
     "nickname": "MinD_ContRoL",
     "team": "Liquid",
     "year": 2019,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 90,
     "price": 200
   },
@@ -3644,9 +2956,7 @@
     "nickname": "GH",
     "team": "Liquid",
     "year": 2019,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 92,
     "price": 210
   },
@@ -3655,9 +2965,7 @@
     "nickname": "KuroKy",
     "team": "Liquid",
     "year": 2019,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 91,
     "price": 205
   },
@@ -3666,9 +2974,7 @@
     "nickname": "Ame",
     "team": "LGD",
     "year": 2019,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 92,
     "price": 210
   },
@@ -3677,9 +2983,7 @@
     "nickname": "Maybe",
     "team": "LGD",
     "year": 2019,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 90,
     "price": 200
   },
@@ -3688,9 +2992,7 @@
     "nickname": "Chalice",
     "team": "LGD",
     "year": 2019,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 89,
     "price": 195
   },
@@ -3699,9 +3001,7 @@
     "nickname": "fy",
     "team": "LGD",
     "year": 2019,
-    "positions": [
-      4
-    ],
+    "positions": [4, 5],
     "rating": 91,
     "price": 205
   },
@@ -3710,9 +3010,7 @@
     "nickname": "xNova",
     "team": "LGD",
     "year": 2019,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 87,
     "price": 185
   },
@@ -3721,9 +3019,7 @@
     "nickname": "Nisha",
     "team": "Secret",
     "year": 2019,
-    "positions": [
-      1
-    ],
+    "positions": [1, 2],
     "rating": 91,
     "price": 205
   },
@@ -3732,9 +3028,7 @@
     "nickname": "MidOne",
     "team": "Secret",
     "year": 2019,
-    "positions": [
-      2
-    ],
+    "positions": [2, 1],
     "rating": 89,
     "price": 195
   },
@@ -3743,9 +3037,7 @@
     "nickname": "Zai",
     "team": "Secret",
     "year": 2019,
-    "positions": [
-      3
-    ],
+    "positions": [3, 4],
     "rating": 88,
     "price": 190
   },
@@ -3754,9 +3046,7 @@
     "nickname": "YapzOr",
     "team": "Secret",
     "year": 2019,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 89,
     "price": 195
   },
@@ -3765,9 +3055,7 @@
     "nickname": "Puppey",
     "team": "Secret",
     "year": 2019,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 91,
     "price": 205
   },
@@ -3776,9 +3064,7 @@
     "nickname": "Paparazi",
     "team": "VG",
     "year": 2019,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 88,
     "price": 190
   },
@@ -3787,9 +3073,7 @@
     "nickname": "Ori",
     "team": "VG",
     "year": 2019,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 87,
     "price": 185
   },
@@ -3798,9 +3082,7 @@
     "nickname": "Yang",
     "team": "VG",
     "year": 2019,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 86,
     "price": 180
   },
@@ -3809,9 +3091,7 @@
     "nickname": "Fade",
     "team": "VG",
     "year": 2019,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 85,
     "price": 175
   },
@@ -3820,9 +3100,7 @@
     "nickname": "Dy",
     "team": "VG",
     "year": 2019,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 86,
     "price": 180
   },
@@ -3831,9 +3109,7 @@
     "nickname": "Arteezy",
     "team": "EG",
     "year": 2019,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 88,
     "price": 190
   },
@@ -3842,9 +3118,7 @@
     "nickname": "SumaiL",
     "team": "EG",
     "year": 2019,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 89,
     "price": 195
   },
@@ -3853,9 +3127,7 @@
     "nickname": "s4",
     "team": "EG",
     "year": 2019,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 86,
     "price": 180
   },
@@ -3864,9 +3136,7 @@
     "nickname": "Cr1t-",
     "team": "EG",
     "year": 2019,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 88,
     "price": 190
   },
@@ -3875,9 +3145,7 @@
     "nickname": "Fly",
     "team": "EG",
     "year": 2019,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 85,
     "price": 175
   },
@@ -3886,9 +3154,7 @@
     "nickname": "RAMZES666",
     "team": "VP",
     "year": 2019,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 86,
     "price": 180
   },
@@ -3897,9 +3163,7 @@
     "nickname": "No[o]ne-",
     "team": "VP",
     "year": 2019,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 87,
     "price": 185
   },
@@ -3908,9 +3172,7 @@
     "nickname": "9pasha",
     "team": "VP",
     "year": 2019,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 84,
     "price": 170
   },
@@ -3919,9 +3181,7 @@
     "nickname": "RodjER",
     "team": "VP",
     "year": 2019,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 83,
     "price": 165
   },
@@ -3930,9 +3190,7 @@
     "nickname": "Solo",
     "team": "VP",
     "year": 2019,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 85,
     "price": 175
   },
@@ -3941,9 +3199,7 @@
     "nickname": "Ahjit",
     "team": "Mineski",
     "year": 2019,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 80,
     "price": 150
   },
@@ -3952,9 +3208,7 @@
     "nickname": "Moon",
     "team": "Mineski",
     "year": 2019,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 81,
     "price": 155
   },
@@ -3963,9 +3217,7 @@
     "nickname": "Kpii",
     "team": "Mineski",
     "year": 2019,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 82,
     "price": 160
   },
@@ -3974,9 +3226,7 @@
     "nickname": "Bimbo",
     "team": "Mineski",
     "year": 2019,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 80,
     "price": 150
   },
@@ -3985,9 +3235,7 @@
     "nickname": "ninjaboogie",
     "team": "Mineski",
     "year": 2019,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 79,
     "price": 145
   },
@@ -3996,9 +3244,7 @@
     "nickname": "Yatoro",
     "team": "Spirit",
     "year": 2021,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 97,
     "price": 235
   },
@@ -4007,9 +3253,7 @@
     "nickname": "TORONTOTOKYO",
     "team": "Spirit",
     "year": 2021,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 92,
     "price": 210
   },
@@ -4018,9 +3262,7 @@
     "nickname": "Collapse",
     "team": "Spirit",
     "year": 2021,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 96,
     "price": 230
   },
@@ -4029,9 +3271,7 @@
     "nickname": "Mira",
     "team": "Spirit",
     "year": 2021,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 90,
     "price": 200
   },
@@ -4040,9 +3280,7 @@
     "nickname": "Miposhka",
     "team": "Spirit",
     "year": 2021,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 93,
     "price": 215
   },
@@ -4051,9 +3289,7 @@
     "nickname": "Ame",
     "team": "LGD",
     "year": 2021,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 95,
     "price": 225
   },
@@ -4062,9 +3298,7 @@
     "nickname": "NothingToSay",
     "team": "LGD",
     "year": 2021,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 91,
     "price": 205
   },
@@ -4073,9 +3307,7 @@
     "nickname": "Faith_bian",
     "team": "LGD",
     "year": 2021,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 92,
     "price": 210
   },
@@ -4084,9 +3316,7 @@
     "nickname": "XinQ",
     "team": "LGD",
     "year": 2021,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 90,
     "price": 200
   },
@@ -4095,9 +3325,7 @@
     "nickname": "y`",
     "team": "LGD",
     "year": 2021,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 91,
     "price": 205
   },
@@ -4106,9 +3334,7 @@
     "nickname": "MATUMBAMAN",
     "team": "Secret",
     "year": 2021,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 89,
     "price": 195
   },
@@ -4117,9 +3343,7 @@
     "nickname": "Nisha",
     "team": "Secret",
     "year": 2021,
-    "positions": [
-      2
-    ],
+    "positions": [2, 1],
     "rating": 92,
     "price": 210
   },
@@ -4128,9 +3352,7 @@
     "nickname": "zai",
     "team": "Secret",
     "year": 2021,
-    "positions": [
-      3
-    ],
+    "positions": [3, 4],
     "rating": 90,
     "price": 200
   },
@@ -4139,9 +3361,7 @@
     "nickname": "YapzOr",
     "team": "Secret",
     "year": 2021,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 88,
     "price": 190
   },
@@ -4150,9 +3370,7 @@
     "nickname": "Puppey",
     "team": "Secret",
     "year": 2021,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 91,
     "price": 205
   },
@@ -4161,9 +3379,7 @@
     "nickname": "flyfly",
     "team": "iG",
     "year": 2021,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 88,
     "price": 190
   },
@@ -4172,9 +3388,7 @@
     "nickname": "Emo",
     "team": "iG",
     "year": 2021,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 89,
     "price": 195
   },
@@ -4183,9 +3397,7 @@
     "nickname": "JT-",
     "team": "iG",
     "year": 2021,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 87,
     "price": 185
   },
@@ -4194,9 +3406,7 @@
     "nickname": "Kaka",
     "team": "iG",
     "year": 2021,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 88,
     "price": 190
   },
@@ -4205,9 +3415,7 @@
     "nickname": "Oli",
     "team": "iG",
     "year": 2021,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 86,
     "price": 180
   },
@@ -4216,9 +3424,7 @@
     "nickname": "Poyoyo",
     "team": "VG",
     "year": 2021,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 85,
     "price": 175
   },
@@ -4227,9 +3433,7 @@
     "nickname": "Ori",
     "team": "VG",
     "year": 2021,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 86,
     "price": 180
   },
@@ -4238,9 +3442,7 @@
     "nickname": "Old eLeVeN",
     "team": "VG",
     "year": 2021,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 84,
     "price": 170
   },
@@ -4249,9 +3451,7 @@
     "nickname": "Pyw",
     "team": "VG",
     "year": 2021,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 85,
     "price": 175
   },
@@ -4260,9 +3460,7 @@
     "nickname": "Dy",
     "team": "VG",
     "year": 2021,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 86,
     "price": 180
   },
@@ -4271,9 +3469,7 @@
     "nickname": "Nightfall",
     "team": "VP",
     "year": 2021,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 86,
     "price": 180
   },
@@ -4282,9 +3478,7 @@
     "nickname": "gpk~",
     "team": "VP",
     "year": 2021,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 87,
     "price": 185
   },
@@ -4293,9 +3487,7 @@
     "nickname": "DM",
     "team": "VP",
     "year": 2021,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 85,
     "price": 175
   },
@@ -4304,9 +3496,7 @@
     "nickname": "Save-",
     "team": "VP",
     "year": 2021,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 84,
     "price": 170
   },
@@ -4315,9 +3505,7 @@
     "nickname": "Kingslayer",
     "team": "VP",
     "year": 2021,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 82,
     "price": 160
   },
@@ -4326,9 +3514,7 @@
     "nickname": "SumaiL",
     "team": "OG",
     "year": 2021,
-    "positions": [
-      1
-    ],
+    "positions": [1, 2],
     "rating": 88,
     "price": 190
   },
@@ -4337,9 +3523,7 @@
     "nickname": "Topson",
     "team": "OG",
     "year": 2021,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 89,
     "price": 195
   },
@@ -4348,9 +3532,7 @@
     "nickname": "Ceb",
     "team": "OG",
     "year": 2021,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 86,
     "price": 180
   },
@@ -4359,9 +3541,7 @@
     "nickname": "Saksa",
     "team": "OG",
     "year": 2021,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 85,
     "price": 175
   },
@@ -4370,9 +3550,7 @@
     "nickname": "N0tail",
     "team": "OG",
     "year": 2021,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 87,
     "price": 185
   },
@@ -4381,9 +3559,7 @@
     "nickname": "23savage",
     "team": "T1",
     "year": 2021,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 87,
     "price": 185
   },
@@ -4392,9 +3568,7 @@
     "nickname": "Karl",
     "team": "T1",
     "year": 2021,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 84,
     "price": 170
   },
@@ -4403,9 +3577,7 @@
     "nickname": "Kuku",
     "team": "T1",
     "year": 2021,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 83,
     "price": 165
   },
@@ -4414,9 +3586,7 @@
     "nickname": "Xepher",
     "team": "T1",
     "year": 2021,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 82,
     "price": 160
   },
@@ -4425,9 +3595,7 @@
     "nickname": "Whitemon",
     "team": "T1",
     "year": 2021,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 81,
     "price": 155
   },
@@ -4436,9 +3604,7 @@
     "nickname": "skiter",
     "team": "Tundra",
     "year": 2022,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 94,
     "price": 220
   },
@@ -4447,9 +3613,7 @@
     "nickname": "Nine",
     "team": "Tundra",
     "year": 2022,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 92,
     "price": 210
   },
@@ -4458,9 +3622,7 @@
     "nickname": "33",
     "team": "Tundra",
     "year": 2022,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 95,
     "price": 225
   },
@@ -4469,9 +3631,7 @@
     "nickname": "Saksa",
     "team": "Tundra",
     "year": 2022,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 91,
     "price": 205
   },
@@ -4480,9 +3640,7 @@
     "nickname": "Sneyking",
     "team": "Tundra",
     "year": 2022,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 93,
     "price": 215
   },
@@ -4491,9 +3649,7 @@
     "nickname": "Crystallis",
     "team": "Secret",
     "year": 2022,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 87,
     "price": 185
   },
@@ -4502,9 +3658,7 @@
     "nickname": "Nisha",
     "team": "Secret",
     "year": 2022,
-    "positions": [
-      2
-    ],
+    "positions": [2, 1],
     "rating": 93,
     "price": 215
   },
@@ -4513,9 +3667,7 @@
     "nickname": "Resolut1on",
     "team": "Secret",
     "year": 2022,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 86,
     "price": 180
   },
@@ -4524,9 +3676,7 @@
     "nickname": "Zayac",
     "team": "Secret",
     "year": 2022,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 85,
     "price": 175
   },
@@ -4535,9 +3685,7 @@
     "nickname": "Puppey",
     "team": "Secret",
     "year": 2022,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 92,
     "price": 210
   },
@@ -4546,9 +3694,7 @@
     "nickname": "MATUMBAMAN",
     "team": "Liquid",
     "year": 2022,
-    "positions": [
-      1
-    ],
+    "positions": [1, 2],
     "rating": 88,
     "price": 190
   },
@@ -4557,9 +3703,7 @@
     "nickname": "m1CKe",
     "team": "Liquid",
     "year": 2022,
-    "positions": [
-      2
-    ],
+    "positions": [2, 1],
     "rating": 89,
     "price": 195
   },
@@ -4568,9 +3712,7 @@
     "nickname": "33",
     "team": "Liquid",
     "year": 2022,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 90,
     "price": 200
   },
@@ -4579,9 +3721,7 @@
     "nickname": "Boxi",
     "team": "Liquid",
     "year": 2022,
-    "positions": [
-      4
-    ],
+    "positions": [4, 3],
     "rating": 88,
     "price": 190
   },
@@ -4590,9 +3730,7 @@
     "nickname": "iNSaNiA",
     "team": "Liquid",
     "year": 2022,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 87,
     "price": 185
   },
@@ -4601,9 +3739,7 @@
     "nickname": "Monet",
     "team": "Aster",
     "year": 2022,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 87,
     "price": 185
   },
@@ -4612,9 +3748,7 @@
     "nickname": "Ori",
     "team": "Aster",
     "year": 2022,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 88,
     "price": 190
   },
@@ -4623,9 +3757,7 @@
     "nickname": "Xxs",
     "team": "Aster",
     "year": 2022,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 86,
     "price": 180
   },
@@ -4634,9 +3766,7 @@
     "nickname": "BoBoKa",
     "team": "Aster",
     "year": 2022,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 85,
     "price": 175
   },
@@ -4645,9 +3775,7 @@
     "nickname": "Siamese.C",
     "team": "Aster",
     "year": 2022,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 84,
     "price": 170
   },
@@ -4656,9 +3784,7 @@
     "nickname": "Ame",
     "team": "LGD",
     "year": 2022,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 91,
     "price": 205
   },
@@ -4667,9 +3793,7 @@
     "nickname": "NothingToSay",
     "team": "LGD",
     "year": 2022,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 89,
     "price": 195
   },
@@ -4678,9 +3802,7 @@
     "nickname": "Faith_bian",
     "team": "LGD",
     "year": 2022,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 88,
     "price": 190
   },
@@ -4689,9 +3811,7 @@
     "nickname": "XinQ",
     "team": "LGD",
     "year": 2022,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 87,
     "price": 185
   },
@@ -4700,9 +3820,7 @@
     "nickname": "y`",
     "team": "LGD",
     "year": 2022,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 88,
     "price": 190
   },
@@ -4711,9 +3829,7 @@
     "nickname": "Yuragi",
     "team": "OG",
     "year": 2022,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 85,
     "price": 175
   },
@@ -4722,9 +3838,7 @@
     "nickname": "bzm",
     "team": "OG",
     "year": 2022,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 86,
     "price": 180
   },
@@ -4733,9 +3847,7 @@
     "nickname": "ATF",
     "team": "OG",
     "year": 2022,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 87,
     "price": 185
   },
@@ -4744,9 +3856,7 @@
     "nickname": "Taiga",
     "team": "OG",
     "year": 2022,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 84,
     "price": 170
   },
@@ -4755,42 +3865,34 @@
     "nickname": "Misha",
     "team": "OG",
     "year": 2022,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 83,
     "price": 165
   },
   {
     "id": "ti11_entity_1",
-    "nickname": "Stormstormer",
-    "team": "Entity",
-    "year": 2022,
-    "positions": [
-      1
-    ],
-    "rating": 82,
-    "price": 160
-  },
-  {
-    "id": "ti11_entity_2",
     "nickname": "Pure",
     "team": "Entity",
     "year": 2022,
-    "positions": [
-      2
-    ],
+    "positions": [1, 3],
     "rating": 84,
     "price": 170
+  },
+  {
+    "id": "ti11_entity_2",
+    "nickname": "Stormstormer",
+    "team": "Entity",
+    "year": 2022,
+    "positions": [2],
+    "rating": 82,
+    "price": 160
   },
   {
     "id": "ti11_entity_3",
     "nickname": "Kataomi`",
     "team": "Entity",
     "year": 2022,
-    "positions": [
-      3
-    ],
+    "positions": [4, 5],
     "rating": 81,
     "price": 155
   },
@@ -4799,9 +3901,7 @@
     "nickname": "Fishman",
     "team": "Entity",
     "year": 2022,
-    "positions": [
-      4
-    ],
+    "positions": [5],
     "rating": 83,
     "price": 165
   },
@@ -4810,9 +3910,7 @@
     "nickname": "JerAx",
     "team": "Entity",
     "year": 2022,
-    "positions": [
-      5
-    ],
+    "positions": [4, 5],
     "rating": 85,
     "price": 175
   },
@@ -4821,9 +3919,7 @@
     "nickname": "Pakazs",
     "team": "Thunder",
     "year": 2022,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 83,
     "price": 165
   },
@@ -4832,9 +3928,7 @@
     "nickname": "DarkMago",
     "team": "Thunder",
     "year": 2022,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 82,
     "price": 160
   },
@@ -4843,9 +3937,7 @@
     "nickname": "Sacred",
     "team": "Thunder",
     "year": 2022,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 80,
     "price": 150
   },
@@ -4854,9 +3946,7 @@
     "nickname": "Matthew",
     "team": "Thunder",
     "year": 2022,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 81,
     "price": 155
   },
@@ -4865,9 +3955,7 @@
     "nickname": "Pandaboo",
     "team": "Thunder",
     "year": 2022,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 79,
     "price": 145
   },
@@ -4876,9 +3964,7 @@
     "nickname": "Yatoro",
     "team": "Spirit",
     "year": 2023,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 96,
     "price": 230
   },
@@ -4887,9 +3973,7 @@
     "nickname": "Larl",
     "team": "Spirit",
     "year": 2023,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 93,
     "price": 215
   },
@@ -4898,9 +3982,7 @@
     "nickname": "Collapse",
     "team": "Spirit",
     "year": 2023,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 95,
     "price": 225
   },
@@ -4909,9 +3991,7 @@
     "nickname": "Mira",
     "team": "Spirit",
     "year": 2023,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 91,
     "price": 205
   },
@@ -4920,9 +4000,7 @@
     "nickname": "Miposhka",
     "team": "Spirit",
     "year": 2023,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 94,
     "price": 220
   },
@@ -4931,9 +4009,7 @@
     "nickname": "dyrachyo",
     "team": "GG",
     "year": 2023,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 89,
     "price": 195
   },
@@ -4942,9 +4018,7 @@
     "nickname": "Quinn",
     "team": "GG",
     "year": 2023,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 91,
     "price": 205
   },
@@ -4953,9 +4027,7 @@
     "nickname": "Ace",
     "team": "GG",
     "year": 2023,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 88,
     "price": 190
   },
@@ -4964,9 +4036,7 @@
     "nickname": "tOfu",
     "team": "GG",
     "year": 2023,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 86,
     "price": 180
   },
@@ -4975,9 +4045,7 @@
     "nickname": "Seleri",
     "team": "GG",
     "year": 2023,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 87,
     "price": 185
   },
@@ -4986,9 +4054,7 @@
     "nickname": "Shiro",
     "team": "LGD",
     "year": 2023,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 89,
     "price": 195
   },
@@ -4997,9 +4063,7 @@
     "nickname": "NothingToSay",
     "team": "LGD",
     "year": 2023,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 90,
     "price": 200
   },
@@ -5008,9 +4072,7 @@
     "nickname": "niu",
     "team": "LGD",
     "year": 2023,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 87,
     "price": 185
   },
@@ -5019,9 +4081,7 @@
     "nickname": "Planet",
     "team": "LGD",
     "year": 2023,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 86,
     "price": 180
   },
@@ -5030,9 +4090,7 @@
     "nickname": "y`",
     "team": "LGD",
     "year": 2023,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 89,
     "price": 195
   },
@@ -5041,10 +4099,7 @@
     "nickname": "Somnus",
     "team": "AzureRay",
     "year": 2023,
-    "positions": [
-      1,
-      2
-    ],
+    "positions": [2, 1],
     "rating": 89,
     "price": 195
   },
@@ -5053,9 +4108,7 @@
     "nickname": "fy",
     "team": "AzureRay",
     "year": 2023,
-    "positions": [
-      4
-    ],
+    "positions": [4, 5],
     "rating": 88,
     "price": 190
   },
@@ -5064,9 +4117,7 @@
     "nickname": "Chalice",
     "team": "AzureRay",
     "year": 2023,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 85,
     "price": 175
   },
@@ -5075,9 +4126,7 @@
     "nickname": "XinQ",
     "team": "AzureRay",
     "year": 2023,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 86,
     "price": 180
   },
@@ -5086,9 +4135,7 @@
     "nickname": "Ori",
     "team": "AzureRay",
     "year": 2023,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 85,
     "price": 175
   },
@@ -5097,9 +4144,7 @@
     "nickname": "Kiritych~",
     "team": "VP",
     "year": 2023,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 85,
     "price": 175
   },
@@ -5108,9 +4153,7 @@
     "nickname": "squad1x",
     "team": "VP",
     "year": 2023,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 84,
     "price": 170
   },
@@ -5119,9 +4162,7 @@
     "nickname": "Noticed",
     "team": "VP",
     "year": 2023,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 83,
     "price": 165
   },
@@ -5130,9 +4171,7 @@
     "nickname": "Antimage",
     "team": "VP",
     "year": 2023,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 82,
     "price": 160
   },
@@ -5141,9 +4180,7 @@
     "nickname": "Fng",
     "team": "VP",
     "year": 2023,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 84,
     "price": 170
   },
@@ -5152,9 +4189,7 @@
     "nickname": "m1CKe",
     "team": "Liquid",
     "year": 2023,
-    "positions": [
-      1
-    ],
+    "positions": [1, 2],
     "rating": 87,
     "price": 185
   },
@@ -5163,9 +4198,7 @@
     "nickname": "Nisha",
     "team": "Liquid",
     "year": 2023,
-    "positions": [
-      2
-    ],
+    "positions": [2, 1],
     "rating": 90,
     "price": 200
   },
@@ -5174,9 +4207,7 @@
     "nickname": "33",
     "team": "Liquid",
     "year": 2023,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 89,
     "price": 195
   },
@@ -5185,9 +4216,7 @@
     "nickname": "Boxi",
     "team": "Liquid",
     "year": 2023,
-    "positions": [
-      4
-    ],
+    "positions": [4, 3],
     "rating": 86,
     "price": 180
   },
@@ -5196,9 +4225,7 @@
     "nickname": "iNSaNiA",
     "team": "Liquid",
     "year": 2023,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 85,
     "price": 175
   },
@@ -5207,9 +4234,7 @@
     "nickname": "K1",
     "team": "Nouns",
     "year": 2023,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 84,
     "price": 170
   },
@@ -5218,9 +4243,7 @@
     "nickname": "Gunnar",
     "team": "Nouns",
     "year": 2023,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 82,
     "price": 160
   },
@@ -5229,9 +4252,7 @@
     "nickname": "Moo",
     "team": "Nouns",
     "year": 2023,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 80,
     "price": 150
   },
@@ -5240,9 +4261,7 @@
     "nickname": "ZFreek",
     "team": "Nouns",
     "year": 2023,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 81,
     "price": 155
   },
@@ -5251,9 +4270,7 @@
     "nickname": "Yamsun",
     "team": "Nouns",
     "year": 2023,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 79,
     "price": 145
   },
@@ -5262,9 +4279,7 @@
     "nickname": "Watson",
     "team": "Entity",
     "year": 2023,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 83,
     "price": 165
   },
@@ -5273,9 +4288,7 @@
     "nickname": "Stormstormer",
     "team": "Entity",
     "year": 2023,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 81,
     "price": 155
   },
@@ -5284,9 +4297,7 @@
     "nickname": "Gabbi",
     "team": "Entity",
     "year": 2023,
-    "positions": [
-      3
-    ],
+    "positions": [3, 1],
     "rating": 80,
     "price": 150
   },
@@ -5295,9 +4306,7 @@
     "nickname": "Kataomi`",
     "team": "Entity",
     "year": 2023,
-    "positions": [
-      4
-    ],
+    "positions": [4, 5],
     "rating": 82,
     "price": 160
   },
@@ -5306,9 +4315,7 @@
     "nickname": "Fishman",
     "team": "Entity",
     "year": 2023,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 84,
     "price": 170
   },
@@ -5317,9 +4324,7 @@
     "nickname": "miCKe",
     "team": "Liquid",
     "year": 2024,
-    "positions": [
-      1
-    ],
+    "positions": [1, 2],
     "rating": 92,
     "price": 210
   },
@@ -5328,9 +4333,7 @@
     "nickname": "Nisha",
     "team": "Liquid",
     "year": 2024,
-    "positions": [
-      2
-    ],
+    "positions": [2, 1],
     "rating": 95,
     "price": 225
   },
@@ -5339,9 +4342,7 @@
     "nickname": "33",
     "team": "Liquid",
     "year": 2024,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 94,
     "price": 220
   },
@@ -5350,9 +4351,7 @@
     "nickname": "Boxi",
     "team": "Liquid",
     "year": 2024,
-    "positions": [
-      4
-    ],
+    "positions": [4, 3],
     "rating": 91,
     "price": 205
   },
@@ -5361,9 +4360,7 @@
     "nickname": "Insania",
     "team": "Liquid",
     "year": 2024,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 90,
     "price": 200
   },
@@ -5372,9 +4369,7 @@
     "nickname": "dyrachyo",
     "team": "GG",
     "year": 2024,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 90,
     "price": 200
   },
@@ -5383,9 +4378,7 @@
     "nickname": "Quinn",
     "team": "GG",
     "year": 2024,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 89,
     "price": 195
   },
@@ -5394,9 +4387,7 @@
     "nickname": "Ace",
     "team": "GG",
     "year": 2024,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 87,
     "price": 185
   },
@@ -5405,9 +4396,7 @@
     "nickname": "tOfu",
     "team": "GG",
     "year": 2024,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 85,
     "price": 175
   },
@@ -5416,9 +4405,7 @@
     "nickname": "Seleri",
     "team": "GG",
     "year": 2024,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 86,
     "price": 180
   },
@@ -5427,9 +4414,7 @@
     "nickname": "Pure",
     "team": "Tundra",
     "year": 2024,
-    "positions": [
-      1
-    ],
+    "positions": [1, 3],
     "rating": 91,
     "price": 205
   },
@@ -5438,9 +4423,7 @@
     "nickname": "bzm",
     "team": "Tundra",
     "year": 2024,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 88,
     "price": 190
   },
@@ -5449,9 +4432,7 @@
     "nickname": "33",
     "team": "Tundra",
     "year": 2024,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 89,
     "price": 195
   },
@@ -5460,9 +4441,7 @@
     "nickname": "Saksa",
     "team": "Tundra",
     "year": 2024,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 87,
     "price": 185
   },
@@ -5471,9 +4450,7 @@
     "nickname": "Sneyking",
     "team": "Tundra",
     "year": 2024,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 90,
     "price": 200
   },
@@ -5482,9 +4459,7 @@
     "nickname": "Ame",
     "team": "XG",
     "year": 2024,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 93,
     "price": 215
   },
@@ -5493,9 +4468,7 @@
     "nickname": "Xm",
     "team": "XG",
     "year": 2024,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 88,
     "price": 190
   },
@@ -5504,9 +4477,7 @@
     "nickname": "Xxs",
     "team": "XG",
     "year": 2024,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 87,
     "price": 185
   },
@@ -5515,9 +4486,7 @@
     "nickname": "XinQ",
     "team": "XG",
     "year": 2024,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 89,
     "price": 195
   },
@@ -5526,9 +4495,7 @@
     "nickname": "Dy",
     "team": "XG",
     "year": 2024,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 86,
     "price": 180
   },
@@ -5537,9 +4504,7 @@
     "nickname": "Yatoro",
     "team": "Spirit",
     "year": 2024,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 94,
     "price": 220
   },
@@ -5548,9 +4513,7 @@
     "nickname": "Larl",
     "team": "Spirit",
     "year": 2024,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 90,
     "price": 200
   },
@@ -5559,9 +4522,7 @@
     "nickname": "Collapse",
     "team": "Spirit",
     "year": 2024,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 92,
     "price": 210
   },
@@ -5570,9 +4531,7 @@
     "nickname": "Mira",
     "team": "Spirit",
     "year": 2024,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 89,
     "price": 195
   },
@@ -5581,9 +4540,7 @@
     "nickname": "Miposhka",
     "team": "Spirit",
     "year": 2024,
-    "positions": [
-      5
-    ],
+    "positions": [5],
     "rating": 91,
     "price": 205
   },
@@ -5592,9 +4549,7 @@
     "nickname": "skiter",
     "team": "Falcons",
     "year": 2024,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 89,
     "price": 195
   },
@@ -5603,9 +4558,7 @@
     "nickname": "Malr1ne",
     "team": "Falcons",
     "year": 2024,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 88,
     "price": 190
   },
@@ -5614,9 +4567,7 @@
     "nickname": "ATF",
     "team": "Falcons",
     "year": 2024,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 87,
     "price": 185
   },
@@ -5625,9 +4576,7 @@
     "nickname": "Cr1t-",
     "team": "Falcons",
     "year": 2024,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 89,
     "price": 195
   },
@@ -5636,9 +4585,7 @@
     "nickname": "Sneyking",
     "team": "Falcons",
     "year": 2024,
-    "positions": [
-      5
-    ],
+    "positions": [5, 4],
     "rating": 90,
     "price": 200
   },
@@ -5647,9 +4594,7 @@
     "nickname": "Nightfall",
     "team": "BB",
     "year": 2024,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 86,
     "price": 180
   },
@@ -5658,9 +4603,7 @@
     "nickname": "gpk~",
     "team": "BB",
     "year": 2024,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 87,
     "price": 185
   },
@@ -5669,9 +4612,7 @@
     "nickname": "MieRo`",
     "team": "BB",
     "year": 2024,
-    "positions": [
-      3
-    ],
+    "positions": [3],
     "rating": 84,
     "price": 170
   },
@@ -5680,9 +4621,7 @@
     "nickname": "Save-",
     "team": "BB",
     "year": 2024,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 85,
     "price": 175
   },
@@ -5691,9 +4630,7 @@
     "nickname": "TORONTOTOKYO",
     "team": "BB",
     "year": 2024,
-    "positions": [
-      5
-    ],
+    "positions": [5, 2],
     "rating": 86,
     "price": 180
   },
@@ -5702,9 +4639,7 @@
     "nickname": "23savage",
     "team": "Aurora",
     "year": 2024,
-    "positions": [
-      1
-    ],
+    "positions": [1],
     "rating": 85,
     "price": 175
   },
@@ -5713,9 +4648,7 @@
     "nickname": "lorenof",
     "team": "Aurora",
     "year": 2024,
-    "positions": [
-      2
-    ],
+    "positions": [2],
     "rating": 84,
     "price": 170
   },
@@ -5724,9 +4657,7 @@
     "nickname": "Jabz",
     "team": "Aurora",
     "year": 2024,
-    "positions": [
-      3
-    ],
+    "positions": [3, 4],
     "rating": 82,
     "price": 160
   },
@@ -5735,9 +4666,7 @@
     "nickname": "Q",
     "team": "Aurora",
     "year": 2024,
-    "positions": [
-      4
-    ],
+    "positions": [4],
     "rating": 83,
     "price": 165
   },
@@ -5746,9 +4675,7 @@
     "nickname": "Mikoto",
     "team": "Aurora",
     "year": 2024,
-    "positions": [
-      5
-    ],
+    "positions": [5, 2],
     "rating": 85,
     "price": 175
   }

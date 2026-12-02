@@ -176,7 +176,13 @@ function mergeProfiles(cloud: UserProfile, local: UserProfile, fallbackEmail: st
     ...(cloud.unlockedTeamTags || []),
     ...(local.unlockedTeamTags || []),
   ]);
-  const equippedTag = cloud.equippedTeamTag || local.equippedTeamTag || null;
+
+  const preferredEquipped = local.equippedTeamTag ?? cloud.equippedTeamTag ?? null;
+  const equippedTag =
+    preferredEquipped &&
+    mergedTags.some((t) => t.toLowerCase() === preferredEquipped.toLowerCase())
+      ? mergedTags.find((t) => t.toLowerCase() === preferredEquipped.toLowerCase()) ?? null
+      : null;
 
   const wonTactics = Array.from(
     new Set<Tactic>([...(cloud.wonTactics || []), ...(local.wonTactics || [])])
@@ -560,41 +566,47 @@ export const grantTeamTagReward = async (
   if (!cleanTag) return profile;
 
   const currentTags = sanitizeTeamTags(profile.unlockedTeamTags || []);
-  if (!currentTags.some((t) => t.toLowerCase() === cleanTag.toLowerCase())) {
+  const existingMatch = currentTags.find((t) => t.toLowerCase() === cleanTag.toLowerCase());
+  if (!existingMatch) {
     currentTags.push(cleanTag);
   }
+  const canonicalTag = existingMatch ?? cleanTag;
 
-  const updated: UserProfile = {
+  const updated = hydrateProfile({
     ...profile,
     unlockedTeamTags: currentTags,
     equippedTeamTag: equipImmediately
-      ? cleanTag
-      : profile.equippedTeamTag ?? cleanTag,
-  };
+      ? canonicalTag
+      : profile.equippedTeamTag ?? canonicalTag,
+  });
 
+  localStorage.setItem('lpl_profile', JSON.stringify(updated));
   await saveProfile(updated);
   return getProfile();
 };
 
 export const equipTeamTag = async (teamTag: string | null): Promise<UserProfile> => {
   const profile = getProfile();
-  if (teamTag !== null) {
-    const matched = (profile.unlockedTeamTags || []).find(
-      (t) => t.toLowerCase() === teamTag.trim().toLowerCase()
-    );
-    if (!matched) return profile;
-    const updated: UserProfile = {
+
+  if (teamTag === null) {
+    const updated = hydrateProfile({
       ...profile,
-      equippedTeamTag: matched,
-    };
+      equippedTeamTag: null,
+    });
+    localStorage.setItem('lpl_profile', JSON.stringify(updated));
     await saveProfile(updated);
     return getProfile();
   }
 
-  const updated: UserProfile = {
+  const target = teamTag.trim().toLowerCase();
+  const matched = (profile.unlockedTeamTags || []).find((t) => t.toLowerCase() === target);
+  if (!matched) return profile;
+
+  const updated = hydrateProfile({
     ...profile,
-    equippedTeamTag: null,
-  };
+    equippedTeamTag: matched,
+  });
+  localStorage.setItem('lpl_profile', JSON.stringify(updated));
   await saveProfile(updated);
   return getProfile();
 };

@@ -22,6 +22,9 @@ import {
   formatTiEdition,
   getTodayDateStr,
   ALL_TEAMS,
+  getOrderedPositions,
+  getRatingForPosition,
+  isPrimaryPosition,
 } from '../utils/draft';
 import { simulateTournament } from '../utils/simulate';
 import { trackDraft } from '../utils/storage';
@@ -250,18 +253,18 @@ export default function DraftScreen({
   const canMoveOrSwapRosterPlayer = (fromPos: Position, toPos: Position): boolean => {
     if (fromPos === toPos) return false;
     const movingPlayer = roster[fromPos];
-    if (!movingPlayer || !movingPlayer.positions.includes(toPos)) return false;
+    if (!movingPlayer || !getOrderedPositions(movingPlayer).includes(toPos)) return false;
 
     const targetPlayer = roster[toPos];
     if (!targetPlayer) return true;
 
-    return targetPlayer.positions.includes(fromPos);
+    return getOrderedPositions(targetPlayer).includes(fromPos);
   };
 
   const handleSlotClick = (pos: Position) => {
     // 1. Placing a newly drafted player from the rolled team into an empty valid slot
     if (selectedPlayer) {
-      if (roster[pos] !== null || !selectedPlayer.positions.includes(pos)) {
+      if (roster[pos] !== null || !getOrderedPositions(selectedPlayer).includes(pos)) {
         return;
       }
 
@@ -295,7 +298,6 @@ export default function DraftScreen({
         return;
       }
 
-      // If clicked another drafted player that cannot swap, switch selection to them
       if (roster[pos] !== null) {
         setSelectedRosterPos(pos);
       } else {
@@ -468,6 +470,7 @@ export default function DraftScreen({
                   remainingBudget === undefined || getPlayerCost(p) <= remainingBudget;
                 const isSelected = selectedPlayer?.id === p.id;
                 const isTarget = matchesTargetPlayer(p);
+                const orderedPositions = getOrderedPositions(p);
 
                 return (
                   <button
@@ -485,8 +488,21 @@ export default function DraftScreen({
                         : 'bg-ti9-dark border-transparent hover:border-ti9-accent/50'
                     }`}
                   >
-                    <div className="text-xs opacity-60 mb-1 flex items-center justify-between">
-                      <span>{p.positions.map((pos) => `POS ${pos}`).join(' · ')}</span>
+                    <div className="text-[11px] mb-1 flex items-center justify-between gap-1">
+                      <span className="flex items-center gap-1 flex-wrap">
+                        {orderedPositions.map((pos, idx) => (
+                          <span
+                            key={pos}
+                            className={
+                              idx === 0
+                                ? 'text-ti9-accent font-extrabold'
+                                : 'text-slate-400 font-medium opacity-75'
+                            }
+                          >
+                            {idx > 0 ? `/ ${pos}` : `P${pos}`}
+                          </span>
+                        ))}
+                      </span>
                       {isTarget && <span className="text-[10px] text-amber-300 font-bold">★</span>}
                     </div>
                     <div className="font-bold truncate text-ti9-light">{p.nickname}</div>
@@ -570,10 +586,12 @@ export default function DraftScreen({
           {([1, 2, 3, 4, 5] as Position[]).map((pos) => {
             const p = roster[pos];
             const canPlaceDraftedHere =
-              Boolean(selectedPlayer) && !p && selectedPlayer!.positions.includes(pos);
+              Boolean(selectedPlayer) && !p && getOrderedPositions(selectedPlayer!).includes(pos);
             const isSelectedRosterSlot = selectedRosterPos === pos;
             const canMoveOrSwapHere =
               selectedRosterPos !== null && canMoveOrSwapRosterPlayer(selectedRosterPos, pos);
+            const effectiveRating = p ? getRatingForPosition(p, pos) : 0;
+            const isOffRole = p ? !isPrimaryPosition(p, pos) : false;
 
             return (
               <div
@@ -600,10 +618,19 @@ export default function DraftScreen({
                     ) : (
                       <div
                         className={`font-bold text-sm ${
-                          mode === 'memory' ? 'text-purple-400' : 'text-ti9-teal'
+                          mode === 'memory'
+                            ? 'text-purple-400'
+                            : isOffRole
+                            ? 'text-amber-300'
+                            : 'text-ti9-teal'
                         }`}
                       >
-                        {hideRatings ? '?' : p.rating}
+                        {hideRatings ? '?' : effectiveRating}
+                      </div>
+                    )}
+                    {!hideRatings && isOffRole && (
+                      <div className="text-[9px] font-mono text-amber-300/80">
+                        {effectiveRating - p.rating} off-role
                       </div>
                     )}
                     {canMoveOrSwapHere && (

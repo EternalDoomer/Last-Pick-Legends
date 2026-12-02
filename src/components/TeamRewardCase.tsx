@@ -21,12 +21,12 @@ const TAG_TIER_STYLES: Record<
   diamond: {
     badge: 'border-cyan-300/60 bg-cyan-950/45 text-cyan-200',
     label: 'DIAMOND · TI CHAMPION',
-    tagText: 'text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-sky-300 to-indigo-200',
+    tagText: 'text-cyan-200 drop-shadow-[0_0_10px_rgba(103,232,249,0.35)]',
   },
   gold: {
     badge: 'border-ti9-accent/60 bg-ti9-accent/15 text-ti9-accent',
     label: 'GOLD · LEGENDARY',
-    tagText: 'text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-ti9-accent to-amber-400',
+    tagText: 'text-ti9-accent',
   },
   silver: {
     badge: 'border-slate-300/40 bg-slate-800/60 text-slate-200',
@@ -57,23 +57,40 @@ export default function TeamRewardCase({
     if (phase !== 'spinning' || !reward) return;
 
     const pool = reelPool.length > 0 ? reelPool : [reward];
-    let idx = 0;
-    let tick = 0;
-    const totalTicks = 24;
+    let idx = pool.findIndex((t) => t === displayTeam);
+    if (idx < 0) idx = 0;
 
-    const interval = setInterval(() => {
-      tick++;
-      if (tick >= totalTicks) {
-        clearInterval(interval);
+    let step = 0;
+    const totalSteps = 22;
+    let cancelled = false;
+    let timeoutId: number | undefined;
+
+    const runStep = () => {
+      if (cancelled) return;
+
+      if (step >= totalSteps) {
         setDisplayTeam(reward);
         setPhase('finished');
-      } else {
-        idx = (idx + 1) % pool.length;
-        setDisplayTeam(pool[idx]);
+        return;
       }
-    }, 75);
 
-    return () => clearInterval(interval);
+      idx = (idx + 1) % pool.length;
+      setDisplayTeam(pool[idx]);
+      step += 1;
+
+      const progress = step / totalSteps;
+      const delay = Math.round(55 + Math.pow(progress, 2.2) * 165);
+      timeoutId = window.setTimeout(runStep, delay);
+    };
+
+    timeoutId = window.setTimeout(runStep, 55);
+
+    return () => {
+      cancelled = true;
+      if (timeoutId !== undefined) {
+        window.clearTimeout(timeoutId);
+      }
+    };
   }, [phase, reward, reelPool]);
 
   const handleStartSpin = () => {
@@ -111,7 +128,7 @@ export default function TeamRewardCase({
       : 'Unlocked Team Tag';
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-b from-ti9-panel via-ti9-panel to-ti9-dark/95 border border-ti9-accent/60 rounded-2xl p-4 shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
+    <div className="bg-gradient-to-b from-ti9-panel via-ti9-panel to-ti9-dark/95 border border-ti9-accent/60 rounded-2xl p-4 shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
       <div className="flex items-center justify-between gap-2 mb-3">
         <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-ti9-accent/15 text-ti9-accent border border-ti9-accent/30">
           {sourceLabel}
@@ -123,14 +140,14 @@ export default function TeamRewardCase({
         </span>
       </div>
 
-      <div className="bg-ti9-dark/90 border border-white/10 rounded-xl py-4 px-3 text-center mb-3">
+      <div className="bg-ti9-dark/90 border border-white/10 rounded-xl py-4 px-3 text-center mb-3 min-h-[86px] flex flex-col items-center justify-center">
         <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">
           {centerLabel}
         </div>
         <div
-          className={`text-2xl font-black tracking-tight transition-all ${
+          className={`text-xl sm:text-2xl font-black tracking-tight leading-tight max-w-full break-words ${
             phase === 'spinning'
-              ? 'text-ti9-teal animate-pulse'
+              ? 'text-ti9-teal'
               : phase === 'idle'
               ? 'text-white/80'
               : tierStyle.tagText
@@ -138,11 +155,13 @@ export default function TeamRewardCase({
         >
           {phase === 'idle' ? '[?]' : `[${displayTeam}]`}
         </div>
-        {phase === 'finished' && isChampionDrop && (
-          <div className="text-[10px] font-bold text-cyan-300/90 mt-1">
-            Aegis winner tag unlocked
-          </div>
-        )}
+        <div className="min-h-[16px] mt-1 flex items-center justify-center">
+          {phase === 'finished' && isChampionDrop && (
+            <span className="text-[10px] font-bold text-cyan-300/90">
+              Aegis winner tag unlocked
+            </span>
+          )}
+        </div>
       </div>
 
       {phase === 'idle' && (

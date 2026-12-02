@@ -1,8 +1,14 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
-import type { TournamentResult, GameMode, MatchSpeed, Roster } from '../types';
+import type { TournamentResult, GameMode, MatchSpeed, Roster, Player, Position } from '../types';
 import { trackMatch, getProfile, grantTeamTagReward } from '../utils/storage';
 import { ALL_ACHIEVEMENTS } from '../utils/achievements';
-import { normalizePlacement, formatTeamLabel } from '../utils/draft';
+import {
+  normalizePlacement,
+  formatTeamLabel,
+  getOrderedPositions,
+  getRatingForPosition,
+  isPrimaryPosition,
+} from '../utils/draft';
 import { pickTeamReward, type RewardCaseSource, type TeamTagTier } from '../utils/teamRewards';
 import TacticLabel from './TacticBadge';
 import AchievementToast, { type UnlockedAchievementToastItem } from './AchievementToast';
@@ -18,37 +24,79 @@ const LEGACY_ROUND_MAP: Record<string, string> = {
   'Гранд-финал': 'Grand Final',
 };
 
-function DraftedRosterCard({ roster, avgRating }: { roster?: Roster; avgRating: number }) {
+function DraftedRosterCard({
+  roster,
+  avgRating,
+  hideRatings,
+}: {
+  roster?: Roster;
+  avgRating: number;
+  hideRatings: boolean;
+}) {
   if (!roster) return null;
 
-  const slots = [1, 2, 3, 4, 5].map((pos) => {
+  const slots = ([1, 2, 3, 4, 5] as Position[]).map((pos) => {
     const rawSlot = Array.isArray(roster)
       ? roster[pos - 1]
       : (roster as Record<number, unknown>)[pos];
 
     if (!rawSlot) {
-      return { pos, nickname: '—', subLabel: '' };
+      return {
+        pos,
+        nickname: '—',
+        subLabel: '',
+        ratingLabel: '',
+        isOffRole: false,
+      };
     }
 
-    const player =
+    const candidate =
       typeof rawSlot === 'object' && rawSlot !== null && 'player' in rawSlot
         ? (rawSlot as { player?: Record<string, unknown> }).player
         : (rawSlot as Record<string, unknown>);
 
     const nickname =
-      (typeof player?.nickname === 'string' && player.nickname) ||
-      (typeof player?.name === 'string' && player.name) ||
+      (typeof candidate?.nickname === 'string' && candidate.nickname) ||
+      (typeof candidate?.name === 'string' && candidate.name) ||
       (typeof rawSlot === 'string' && rawSlot) ||
       '—';
 
-    const team = typeof player?.team === 'string' ? player.team : '';
-    const year = typeof player?.year === 'number' ? player.year : undefined;
+    const team = typeof candidate?.team === 'string' ? candidate.team : '';
+    const year = typeof candidate?.year === 'number' ? candidate.year : undefined;
     const subLabel =
       team && year !== undefined
         ? formatTeamLabel(team, year)
         : team || (year !== undefined ? String(year) : '');
 
-    return { pos, nickname, subLabel };
+    const hasPositions = Array.isArray(candidate?.positions) && candidate.positions.length > 0;
+    const hasRating = typeof candidate?.rating === 'number';
+
+    let ratingLabel = '';
+    let isOffRole = false;
+
+    if (hasRating) {
+      if (hideRatings) {
+        ratingLabel = '?';
+      } else if (hasPositions) {
+        const asPlayer = candidate as unknown as Player;
+        const posRating = getRatingForPosition(asPlayer, pos);
+        isOffRole = !isPrimaryPosition(asPlayer, pos);
+        const primaryPos = getOrderedPositions(asPlayer)[0];
+        ratingLabel = isOffRole
+          ? `${posRating} (P${primaryPos})`
+          : `${posRating}`;
+      } else {
+        ratingLabel = `${candidate.rating as number}`;
+      }
+    }
+
+    return {
+      pos,
+      nickname,
+      subLabel,
+      ratingLabel,
+      isOffRole,
+    };
   });
 
   return (
@@ -59,7 +107,7 @@ function DraftedRosterCard({ roster, avgRating }: { roster?: Roster; avgRating: 
         </span>
         {avgRating > 0 && (
           <span className="text-[11px] font-mono font-bold text-ti9-teal">
-            Avg OVR: {Math.round(avgRating)}
+            Avg OVR: {hideRatings ? '?' : Math.round(avgRating)}
           </span>
         )}
       </div>
@@ -68,13 +116,34 @@ function DraftedRosterCard({ roster, avgRating }: { roster?: Roster; avgRating: 
         {slots.map((slot) => (
           <div
             key={slot.pos}
-            title={slot.subLabel ? `${slot.nickname} (${slot.subLabel})` : slot.nickname}
-            className="bg-ti9-dark/80 p-2 rounded-xl border border-white/5 text-center min-w-0"
+            title={
+              [slot.nickname, slot.subLabel, slot.ratingLabel]
+                .filter(Boolean)
+                .join(' · ')
+            }
+            className={`p-2 rounded-xl border text-center min-w-0 ${
+              slot.isOffRole
+                ? 'bg-ti9-dark/80 border-amber-400/25'
+                : 'bg-ti9-dark/80 border-white/5'
+            }`}
           >
             <div className="text-[9px] font-mono font-bold text-ti9-teal mb-1">
               POS {slot.pos}
             </div>
             <div className="font-bold text-xs text-white truncate">{slot.nickname}</div>
+            {slot.ratingLabel && (
+              <div
+                className={`text-[10px] font-mono font-bold mt-0.5 truncate ${
+                  hideRatings
+                    ? 'text-purple-400'
+                    : slot.isOffRole
+                    ? 'text-amber-300'
+                    : 'text-ti9-teal'
+                }`}
+              >
+                {slot.ratingLabel}
+              </div>
+            )}
             {slot.subLabel && (
               <div className="text-[9px] text-slate-400 truncate mt-0.5">{slot.subLabel}</div>
             )}
@@ -211,6 +280,7 @@ export default function ResultScreen({
   };
 
   const placementLabel = normalizePlacement(result.placement);
+  const hideRatings = mode === 'memory' || mode === 'daily';
 
   return (
     <div className="space-y-4 pb-6">
@@ -312,7 +382,13 @@ export default function ResultScreen({
         </div>
       </div>
 
-      {isFinished && <DraftedRosterCard roster={roster} avgRating={avgRating} />}
+      {isFinished && (
+        <DraftedRosterCard
+          roster={roster}
+          avgRating={avgRating}
+          hideRatings={hideRatings}
+        />
+      )}
 
       {isFinished && rewardCase && (
         <TeamRewardCase

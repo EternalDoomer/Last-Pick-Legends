@@ -312,11 +312,11 @@ export default function DailyChallenge({
       {pastModalOpen && (
         <div
           onClick={() => setPastModalOpen(false)}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 sm:p-4"
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] sm:p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-ti9-dark border border-ti9-accent/50 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]"
+            className="w-full max-w-md bg-ti9-dark border border-ti9-accent/50 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[78dvh]"
           >
             <div className="px-4 py-3.5 bg-ti9-panel border-b border-white/10 flex items-center justify-between">
               <div>

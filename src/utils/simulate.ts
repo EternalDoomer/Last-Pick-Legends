@@ -1,5 +1,11 @@
 import type { Position, Roster, TournamentResult, MatchResult, MapResult, Player, Tactic } from '../types';
-import { ALL_PLAYERS, formatTeamLabel, getAverageRating } from './draft';
+import {
+  ALL_PLAYERS,
+  formatTeamLabel,
+  getAverageRating,
+  getOrderedPositions,
+  getRatingForPosition,
+} from './draft';
 
 // Normalized weights (each tactic sums to 5.0 so no tactic gets a free stat inflation)
 const TACTIC_WEIGHTS: Record<Tactic, Record<Position, number>> = {
@@ -15,8 +21,8 @@ export function teamPower(roster: Roster, tactic: Tactic = 'mid'): number {
   ([1, 2, 3, 4, 5] as Position[]).forEach((pos) => {
     const p = roster[pos];
     if (!p) return;
-    const comfort = p.positions[0] === pos ? 1.05 : 1.0;
-    total += p.rating * weights[pos] * comfort;
+    const effectiveRating = getRatingForPosition(p, pos);
+    total += effectiveRating * weights[pos];
   });
   return total;
 }
@@ -130,13 +136,27 @@ function getAllBots() {
     const roster: Roster = { 1: null, 2: null, 3: null, 4: null, 5: null };
     const remaining = [...players].sort((a, b) => b.rating - a.rating);
 
+    // 1st pass: assign players to their primary position when available
     for (let pos = 1; pos <= 5; pos++) {
-      const idx = remaining.findIndex((p) => p.positions.includes(pos as Position));
+      const idx = remaining.findIndex((p) => getOrderedPositions(p)[0] === (pos as Position));
       if (idx !== -1) {
         roster[pos as Position] = remaining[idx];
         remaining.splice(idx, 1);
       }
     }
+
+    // 2nd pass: fill remaining open slots with players who have that position in their pool
+    for (let pos = 1; pos <= 5; pos++) {
+      if (!roster[pos as Position]) {
+        const idx = remaining.findIndex((p) => getOrderedPositions(p).includes(pos as Position));
+        if (idx !== -1) {
+          roster[pos as Position] = remaining[idx];
+          remaining.splice(idx, 1);
+        }
+      }
+    }
+
+    // 3rd pass: fallback for any leftover open slot
     for (let pos = 1; pos <= 5; pos++) {
       if (!roster[pos as Position] && remaining.length > 0) {
         roster[pos as Position] = remaining.pop()!;
