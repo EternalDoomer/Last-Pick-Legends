@@ -2,10 +2,11 @@ import { auth, db } from './firebase';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import { doc, getDoc, setDoc, collection, query, where, getDocs } from 'firebase/firestore';
 import { ALL_ACHIEVEMENTS, checkAchievements } from './achievements';
-import { getTodayDateStr, normalizePlacement } from './draft';
+import { getTodayDateStr, getYesterdayDateStr, normalizePlacement } from './draft';
 import type { GameMode, MatchSpeed, Tactic, TournamentResult } from '../types';
 
 const VALID_ACHIEVEMENT_IDS = new Set(ALL_ACHIEVEMENTS.map((a) => a.id));
+const CLOUD_SYNC_DEBOUNCE_MS = 2500;
 
 export interface DailyRecord {
   date: string;
@@ -46,6 +47,9 @@ export interface UserProfile {
   wonUpperRun: boolean;
   wonLowerRun: boolean;
 }
+
+let syncTimer: ReturnType<typeof setTimeout> | null = null;
+let flushListenersAttached = false;
 
 function createEmptyProfile(email = '', nickname = ''): UserProfile {
   return {
@@ -228,31 +232,99 @@ function mergeProfiles(cloud: UserProfile, local: UserProfile, fallbackEmail: st
   });
 }
 
-export const getProfile = (): UserProfile => {
-  const data = localStorage.getItem('lpl_profile');
-  if (!data) return createEmptyProfile();
-  return hydrateProfile(JSON.parse(data));
-};
-
-export const saveProfile = async (profile: UserProfile) => {
+function writeLocalOnly(profile: UserProfile): UserProfile {
   const cleanProfile = hydrateProfile(profile);
   const newUnlocked = checkAchievements(cleanProfile);
   if (newUnlocked.length > cleanProfile.unlockedAchievements.length) {
     cleanProfile.unlockedAchievements = newUnlocked;
   }
   localStorage.setItem('lpl_profile', JSON.stringify(cleanProfile));
+  return cleanProfile;
+}
 
+async function pushProfileToCloud(profile: UserProfile): Promise<void> {
   const uid = auth.currentUser?.uid;
-  if (uid) {
-    try {
-      await setDoc(doc(db, 'users', uid), cleanProfile, { merge: true });
-    } catch (e) {
-      console.error('Failed to sync profile with cloud:', e);
-    }
+  if (!uid) return;
+  try {
+    await setDoc(doc(db, 'users', uid), profile, { merge: true });
+  } catch (e) {
+    console.error('Failed to sync profile with cloud:', e);
   }
+}
+
+function clearPendingSyncTimer(): void {
+  if (syncTimer !== null) {
+    clearTimeout(syncTimer);
+    syncTimer = null;
+  }
+}
+
+export const flushProfileSync = async (): Promise<void> => {
+  clearPendingSyncTimer();
+  const profile = getProfile();
+  if (!hasMeaningfulProgress(profile)) return;
+  await pushProfileToCloud(profile);
+};
+
+function scheduleCloudSync(delayMs = CLOUD_SYNC_DEBOUNCE_MS): void {
+  if (!auth.currentUser) return;
+  clearPendingSyncTimer();
+  syncTimer = setTimeout(() => {
+    syncTimer = null;
+    void flushProfileSync();
+  }, delayMs);
+}
+
+function ensureFlushListeners(): void {
+  if (flushListenersAttached || typeof window === 'undefined') return;
+  flushListenersAttached = true;
+
+  const handlePageHide = () => {
+    if (syncTimer !== null) {
+      void flushProfileSync();
+    }
+  };
+
+  const handleVisibilityChange = () => {
+    if (document.visibilityState === 'hidden' && syncTimer !== null) {
+      void flushProfileSync();
+    }
+  };
+
+  window.addEventListener('pagehide', handlePageHide);
+  document.addEventListener('visibilitychange', handleVisibilityChange);
+}
+
+ensureFlushListeners();
+
+export const getProfile = (): UserProfile => {
+  const data = localStorage.getItem('lpl_profile');
+  if (!data) return createEmptyProfile();
+  return hydrateProfile(JSON.parse(data));
+};
+
+export const saveProfile = async (
+  profile: UserProfile,
+  options?: { syncCloud?: boolean; immediate?: boolean }
+): Promise<UserProfile> => {
+  const savedLocal = writeLocalOnly(profile);
+  const shouldSync = options?.syncCloud ?? true;
+
+  if (!shouldSync || !auth.currentUser) {
+    return savedLocal;
+  }
+
+  if (options?.immediate) {
+    await flushProfileSync();
+  } else {
+    scheduleCloudSync();
+  }
+
+  return getProfile();
 };
 
 export const syncCloudProfileNow = async (): Promise<UserProfile> => {
+  clearPendingSyncTimer();
   const localProfile = getProfile();
   const currentUser = auth.currentUser;
   if (!currentUser) return localProfile;
@@ -276,24 +348,12 @@ export const syncCloudProfileNow = async (): Promise<UserProfile> => {
   const cloudHydrated = hydrateProfile(
     rawCloud ?? createEmptyProfile(currentUser.email || localProfile.email, '')
   );
-  const resolved = mergeProfiles(
-    cloudHydrated,
-    localProfile,
-    currentUser.email || localProfile.email || ''
+  const resolved = writeLocalOnly(
+    mergeProfiles(cloudHydrated, localProfile, currentUser.email || localProfile.email || '')
   );
 
-  const newUnlocked = checkAchievements(resolved);
-  if (newUnlocked.length > resolved.unlockedAchievements.length) {
-    resolved.unlockedAchievements = newUnlocked;
-  }
-
-  localStorage.setItem('lpl_profile', JSON.stringify(resolved));
   if (hasMeaningfulProgress(resolved)) {
-    try {
-      await setDoc(doc(db, 'users', currentUser.uid), resolved, { merge: true });
-    } catch (e) {
-      console.error('Failed to push merged profile to cloud:', e);
-    }
+    await pushProfileToCloud(resolved);
   }
 
   return resolved;
@@ -310,13 +370,14 @@ const isNicknameTaken = async (nickname: string) => {
 };
 
 export const registerUser = async (email: string, password: string, nickname: string) => {
+  clearPendingSyncTimer();
   if (await isNicknameTaken(nickname)) {
     throw new Error('This nickname is already taken!');
   }
 
   const userCred = await createUserWithEmailAndPassword(auth, email, password);
   const localData = getProfile();
-  const newProfile = hydrateProfile({
+  const newProfile = writeLocalOnly({
     ...createEmptyProfile(email, nickname),
     matchesPlayed: localData.matchesPlayed,
     wins: localData.wins,
@@ -342,11 +403,11 @@ export const registerUser = async (email: string, password: string, nickname: st
   });
 
   await setDoc(doc(db, 'users', userCred.user.uid), newProfile);
-  localStorage.setItem('lpl_profile', JSON.stringify(newProfile));
   return newProfile;
 };
 
 export const loginUser = async (email: string, password: string) => {
+  clearPendingSyncTimer();
   const localProfile = getProfile();
   const userCred = await signInWithEmailAndPassword(auth, email, password);
 
@@ -367,26 +428,17 @@ export const loginUser = async (email: string, password: string) => {
   }
 
   const cloudHydrated = hydrateProfile(rawCloud ?? createEmptyProfile(email, ''));
-  const resolvedProfile = mergeProfiles(cloudHydrated, localProfile, email);
+  const resolvedProfile = writeLocalOnly(mergeProfiles(cloudHydrated, localProfile, email));
 
-  const newUnlocked = checkAchievements(resolvedProfile);
-  if (newUnlocked.length > resolvedProfile.unlockedAchievements.length) {
-    resolvedProfile.unlockedAchievements = newUnlocked;
-  }
-
-  localStorage.setItem('lpl_profile', JSON.stringify(resolvedProfile));
   if (hasMeaningfulProgress(resolvedProfile)) {
-    try {
-      await setDoc(doc(db, 'users', userCred.user.uid), resolvedProfile, { merge: true });
-    } catch (e) {
-      console.error('Failed to sync profile after login:', e);
-    }
+    await pushProfileToCloud(resolvedProfile);
   }
 
   return resolvedProfile;
 };
 
 export const logoutUser = async () => {
+  await flushProfileSync();
   await signOut(auth);
   localStorage.removeItem('lpl_profile');
 };
@@ -394,14 +446,16 @@ export const logoutUser = async () => {
 export const trackDraft = (playerId: string) => {
   const profile = getProfile();
   profile.favoritePlayers[playerId] = (profile.favoritePlayers[playerId] || 0) + 1;
-  saveProfile(profile);
+  writeLocalOnly(profile);
+  scheduleCloudSync();
 };
 
 export const recordRosterDrafted = (avgRating: number) => {
   const profile = getProfile();
   if (avgRating > (profile.bestAvgRating || 0)) {
     profile.bestAvgRating = avgRating;
-    saveProfile(profile);
+    writeLocalOnly(profile);
+    scheduleCloudSync();
   }
 };
 
@@ -422,10 +476,14 @@ export const recordDuelProgress = async (
     wonDuelGoldTag: Boolean(prevProfile.wonDuelGoldTag || (wonSeries && pulledGoldTag)),
   });
 
-  await saveProfile(updated);
-  const finalProfile = getProfile();
-  const newlyUnlockedIds = finalProfile.unlockedAchievements.filter((id) => !prevUnlocked.has(id));
+  const finalProfile = writeLocalOnly(updated);
+  if (wonSeries || pulledGoldTag || finalProfile.unlockedAchievements.length > prevUnlocked.size) {
+    await saveProfile(finalProfile, { syncCloud: true, immediate: true });
+  } else {
+    scheduleCloudSync();
+  }
 
+  const newlyUnlockedIds = finalProfile.unlockedAchievements.filter((id) => !prevUnlocked.has(id));
   return { profile: finalProfile, newlyUnlockedIds };
 };
 
@@ -472,9 +530,9 @@ export const trackMatch = (
     }
   }
 
-  saveProfile(profile);
-  const updatedUnlocked = getProfile().unlockedAchievements;
-  return updatedUnlocked.filter((id) => !prevUnlocked.has(id));
+  const updatedProfile = writeLocalOnly(profile);
+  void saveProfile(updatedProfile, { syncCloud: true, immediate: true });
+  return updatedProfile.unlockedAchievements.filter((id) => !prevUnlocked.has(id));
 };
 
 export const hasPlayedDailyToday = (): boolean => {
@@ -492,6 +550,7 @@ export const saveDailyResult = async (
 ) => {
   const profile = getProfile();
   const today = getTodayDateStr();
+  const yesterday = getYesterdayDateStr();
   const cleanPlacement = normalizePlacement(placement);
   const existingIdx = profile.dailyHistory.findIndex((r) => r.date === today);
 
@@ -510,7 +569,12 @@ export const saveDailyResult = async (
     profile.dailyHistory.push(record);
     profile.dailyCompleted += 1;
   }
-  await saveProfile(profile);
+
+  profile.dailyHistory = profile.dailyHistory.filter(
+    (r) => r.date === today || r.date === yesterday
+  );
+
+  await saveProfile(profile, { syncCloud: true, immediate: true });
 
   if (auth.currentUser) {
     try {
@@ -578,14 +642,14 @@ export const addFriendToProfile = async (friend: Friend) => {
   const profile = getProfile();
   if (!profile.friends.some((f) => f.uid === friend.uid)) {
     profile.friends.push(friend);
-    await saveProfile(profile);
+    await saveProfile(profile, { syncCloud: true, immediate: true });
   }
 };
 
 export const removeFriendFromProfile = async (friendUid: string) => {
   const profile = getProfile();
   profile.friends = profile.friends.filter((f) => f.uid !== friendUid);
-  await saveProfile(profile);
+  await saveProfile(profile, { syncCloud: true, immediate: true });
 };
 
 export const getFriendProfileById = async (uid: string): Promise<UserProfile | null> => {
@@ -619,9 +683,7 @@ export const grantTeamTagReward = async (
       : profile.equippedTeamTag ?? canonicalTag,
   });
 
-  localStorage.setItem('lpl_profile', JSON.stringify(updated));
-  await saveProfile(updated);
-  return getProfile();
+  return saveProfile(updated, { syncCloud: true, immediate: true });
 };
 
 export const equipTeamTag = async (teamTag: string | null): Promise<UserProfile> => {
@@ -632,9 +694,7 @@ export const equipTeamTag = async (teamTag: string | null): Promise<UserProfile>
       ...profile,
       equippedTeamTag: null,
     });
-    localStorage.setItem('lpl_profile', JSON.stringify(updated));
-    await saveProfile(updated);
-    return getProfile();
+    return saveProfile(updated, { syncCloud: true, immediate: true });
   }
 
   const target = teamTag.trim().toLowerCase();
@@ -645,9 +705,7 @@ export const equipTeamTag = async (teamTag: string | null): Promise<UserProfile>
     ...profile,
     equippedTeamTag: matched,
   });
-  localStorage.setItem('lpl_profile', JSON.stringify(updated));
-  await saveProfile(updated);
-  return getProfile();
+  return saveProfile(updated, { syncCloud: true, immediate: true });
 };
 
 const MATCH_SPEED_STORAGE_KEY = 'lpl_match_speed';
@@ -698,8 +756,14 @@ export const unlockSecretAchievement = async (achievementId: string): Promise<bo
     profile.unlockedAchievements.push(achievementId);
   }
 
-  await saveProfile(profile);
+  const updatedProfile = writeLocalOnly(profile);
+  const unlockedNow = updatedProfile.unlockedAchievements.includes(achievementId) && !prevSet.has(achievementId);
 
-  const updated = getProfile().unlockedAchievements;
-  return updated.includes(achievementId) && !prevSet.has(achievementId);
+  if (unlockedNow) {
+    await saveProfile(updatedProfile, { syncCloud: true, immediate: true });
+  } else {
+    scheduleCloudSync();
+  }
+
+  return unlockedNow;
 };

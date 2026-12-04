@@ -129,9 +129,6 @@ export default function HomeScreen({
             </div>
             <div className="text-left min-w-0">
               <div className="font-black text-sm tracking-wide truncate">RATING DUEL</div>
-              <div className="text-[11px] text-slate-400 group-hover:text-ti9-dark/80 truncate">
-                7-streak memory trainer · Tag case reward
-              </div>
             </div>
           </div>
           <span className="text-xs font-extrabold uppercase tracking-wider text-ti9-teal group-hover:text-ti9-dark shrink-0">

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { hasPlayedDailyToday, getLeaderboard } from '../utils/storage';
+import { hasPlayedDailyToday, getLeaderboard, getProfile } from '../utils/storage';
 import {
   getTodayTheme,
   getTodayTask,
@@ -13,6 +13,8 @@ import {
   getPlacementRank,
   normalizePlacement,
 } from '../utils/draft';
+
+const TOP_N = 10;
 
 export default function DailyChallenge({
   onStart,
@@ -69,6 +71,14 @@ export default function DailyChallenge({
     return 0;
   });
 
+  const currentUsername = (getProfile().nickname || '').trim().toLowerCase();
+  const currentPlayerIndex = currentUsername
+    ? sortedLeaderboard.findIndex((e) => e.name.trim().toLowerCase() === currentUsername)
+    : -1;
+  const visibleEntries = sortedLeaderboard.slice(0, TOP_N);
+  const currentPlayerEntry =
+    currentPlayerIndex >= TOP_N ? sortedLeaderboard[currentPlayerIndex] : null;
+
   const formattedDate = (practiceDate ?? today).split('-').reverse().join('.');
   const isStartDisabled = !isPractice && playedToday;
 
@@ -76,6 +86,50 @@ export default function DailyChallenge({
     const [, m, d] = dateStr.split('-');
     return `${d}.${m}`;
   };
+
+  const renderLeaderboardRow = (
+    entry: { name: string; score: string; task: boolean; power: number; saved: number },
+    rankIndex: number,
+    isHighlighted = false
+  ) => (
+    <div
+      key={`${entry.name}-${rankIndex}`}
+      className={`flex justify-between items-center p-2 rounded text-sm ${
+        isHighlighted
+          ? 'bg-ti9-accent/15 border border-ti9-accent/40'
+          : 'bg-ti9-dark/40'
+      }`}
+    >
+      <div className="flex items-center gap-2 min-w-0">
+        <span className="text-xs text-slate-500 w-6 shrink-0">{rankIndex + 1}.</span>
+        <span className="font-bold truncate">{entry.name}</span>
+        {entry.task && (
+          <span className="inline-flex items-center shrink-0">
+            <svg
+              className="w-3.5 h-3.5 text-amber-300 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <polygon points="12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6 12 2.5" />
+            </svg>
+          </span>
+        )}
+      </div>
+      <span
+        className={`font-bold shrink-0 ml-2 ${
+          activeTab === 'score' && rankIndex === 0 ? 'text-ti9-accent' : 'text-slate-300'
+        }`}
+      >
+        {activeTab === 'score' && normalizePlacement(entry.score)}
+        {activeTab === 'power' && `Avg OVR: ${entry.power}`}
+        {activeTab === 'economy' && `Saved: $${entry.saved}`}
+      </span>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-ti9-dark text-ti9-light p-4 flex flex-col">
@@ -225,38 +279,19 @@ export default function DailyChallenge({
               No one has completed the challenge yet.
             </div>
           ) : (
-            sortedLeaderboard.map((entry, i) => (
-              <div key={i} className="flex justify-between items-center p-2 rounded bg-ti9-dark/40 text-sm">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-slate-500 w-4">{i + 1}.</span>
-                  <span className="font-bold">{entry.name}</span>
-                  {entry.task && (
-                    <span className="inline-flex items-center">
-                      <svg
-                        className="w-3.5 h-3.5 text-amber-300 shrink-0"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <polygon points="12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6 12 2.5" />
-                      </svg>
-                    </span>
-                  )}
-                </div>
-                <span
-                  className={`font-bold ${
-                    activeTab === 'score' && i === 0 ? 'text-ti9-accent' : 'text-slate-300'
-                  }`}
-                >
-                  {activeTab === 'score' && normalizePlacement(entry.score)}
-                  {activeTab === 'power' && `Avg OVR: ${entry.power}`}
-                  {activeTab === 'economy' && `Saved: $${entry.saved}`}
-                </span>
-              </div>
-            ))
+            <>
+              {visibleEntries.map((entry, i) =>
+                renderLeaderboardRow(entry, i, i === currentPlayerIndex)
+              )}
+              {currentPlayerEntry && (
+                <>
+                  <div className="text-center text-xs font-mono tracking-widest text-slate-500 py-1 select-none">
+                    •••
+                  </div>
+                  {renderLeaderboardRow(currentPlayerEntry, currentPlayerIndex, true)}
+                </>
+              )}
+            </>
           )}
         </div>
       </div>

@@ -100,9 +100,9 @@ export default function TeamRewardCase({
 
   const sourceLabel =
     source === 'daily_task'
-      ? 'TI Champions Case · Daily + Task'
+      ? 'Reward Case · Daily + Task'
       : source === 'daily_no_task'
-      ? 'Mixed Victory Case · Daily Challenge'
+      ? 'Reward Case · Daily Challenge'
       : 'Team Tag Drop · Victory Reward';
 
   if (!reward) {
@@ -129,15 +129,17 @@ export default function TeamRewardCase({
 
   return (
     <div className="bg-gradient-to-b from-ti9-panel via-ti9-panel to-ti9-dark/95 border border-ti9-accent/60 rounded-2xl p-4 shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
-      <div className="flex items-center justify-between gap-2 mb-3">
+      <div className="flex items-center justify-between gap-2 mb-3 min-h-[22px]">
         <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-ti9-accent/15 text-ti9-accent border border-ti9-accent/30">
           {sourceLabel}
         </span>
-        <span
-          className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border ${tierStyle.badge}`}
-        >
-          {tierStyle.label}
-        </span>
+        {phase === 'finished' && (
+          <span
+            className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border shrink-0 ${tierStyle.badge}`}
+          >
+            {tierStyle.label}
+          </span>
+        )}
       </div>
 
       <div className="bg-ti9-dark/90 border border-white/10 rounded-xl py-4 px-3 text-center mb-3 min-h-[86px] flex flex-col items-center justify-center">

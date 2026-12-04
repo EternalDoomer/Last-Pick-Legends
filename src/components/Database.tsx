@@ -6,6 +6,8 @@ import { TacticIcon } from './TacticBadge';
 
 type DbTab = 'years' | 'teams' | 'modes';
 
+const CONTACT_EMAIL = 'contact@lastpicklegends.example';
+
 const GAME_MODES_INFO = [
   {
     icon: 'swords' as const,
@@ -31,6 +33,12 @@ const GAME_MODES_INFO = [
     title: 'Daily Challenge',
     desc: 'Daily themed pool, fixed player prices, hidden OVR, and an optional Extra Task for leaderboard stars.',
   },
+  {
+    icon: 'eye' as const,
+    tag: '7 STREAK · TAG CASE',
+    title: 'Rating Duel',
+    desc: 'Pick which player has a higher rating. Chain 7 right picks in a row to win a Silver/Gold team tag case.',
+  },
 ];
 
 const TACTICS_INFO: { tactic: Tactic; title: string; tag: string; desc: string }[] = [
@@ -51,6 +59,29 @@ const TACTICS_INFO: { tactic: Tactic; title: string; tag: string; desc: string }
     title: 'LATE',
     tag: 'POS 1 & 2 FOCUS',
     desc: 'Heavily scales carry (1.35x) and mid (1.25x) for late-game teamfights; supports scale less (0.7x).',
+  },
+];
+
+const FAQ_ITEMS = [
+  {
+    q: 'Creator & project info',
+    a: 'Created by FinalDoomer. Last Pick Legends is a free, non-commercial fan project with no paid advantages or pay-to-win mechanics.',
+  },
+  {
+    q: 'How are match outcomes calculated?',
+    a: 'Match simulations factor in roster ratings, role alignment (POS 1–5), and the active Early / Mid / Late tactic modifiers.',
+  },
+  {
+    q: 'How do team tags and cases work?',
+    a: 'You earn cases from Daily Challenges, milestones, and streaks like Rating Duel. Tags come in Silver, Gold, and Diamond tiers and can be equipped on your profile.',
+  },
+  {
+    q: 'Where is my progress saved?',
+    a: 'Progress is stored locally in your browser and synced to cloud storage when available. Clearing browser data without cloud sync may reset local progress.',
+  },
+  {
+    q: 'Trademark notice & contact',
+    a: `Unofficial fan project. Dota 2, The International, and related marks belong to Valve Corporation; this project is not affiliated with or endorsed by Valve. For feedback, bug reports, or rights inquiries, contact ${CONTACT_EMAIL}.`,
   },
 ];
 
@@ -302,6 +333,21 @@ export default function Database({ onBack }: { onBack: () => void }) {
                   </div>
                   <p className="text-xs text-slate-400 mt-1 leading-relaxed">{tac.desc}</p>
                 </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-ti9-accent px-1">
+              FAQ & Legal
+            </h3>
+            {FAQ_ITEMS.map((item) => (
+              <div
+                key={item.q}
+                className="bg-ti9-panel rounded-xl p-3.5 border border-white/10 space-y-1"
+              >
+                <div className="font-bold text-xs text-white">{item.q}</div>
+                <p className="text-xs text-slate-400 leading-relaxed">{item.a}</p>
               </div>
             ))}
           </div>

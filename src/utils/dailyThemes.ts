@@ -141,7 +141,7 @@ export const DAILY_THEMES: DailyTheme[] = [
   { id: 'modern_era', title: 'New Gen Champions', desc: 'Rosters from TI10 to TI13 (2021–2024).', budget: 1000, filter: (_, y) => y >= 2021 },
   { id: 'odd_ti', title: 'Odd Editions', desc: 'Only odd-numbered TI tournaments.', budget: 1000, filter: (_, y) => [2011, 2013, 2015, 2017, 2019, 2022, 2024].includes(y) },
   { id: 'even_ti', title: 'Even Editions', desc: 'Only even-numbered TI tournaments.', budget: 1000, filter: (_, y) => [2012, 2014, 2016, 2018, 2021, 2023].includes(y) },
-  { id: 'aegis_holders', title: 'Hall of Aegis', desc: 'Only championship-winning rosters from TI history.', budget: 1000, filter: (t, y) => hasKeyword(t, TI_WINNERS[y] || []) },
+  { id: 'aegis_holders', title: 'Hall of Aegis', desc: 'Only championship-winning rosters from TI history.', budget: 1200, filter: (t, y) => hasKeyword(t, TI_WINNERS[y] || []) },
   { id: 'pre_covid', title: 'Arena Classics', desc: 'Pre-2020 The International rosters only.', budget: 1000, filter: (_, y) => y <= 2019 },
   { id: 'recent_3', title: 'Modern Meta', desc: 'Only teams from the last 3 TI editions.', budget: 1000, filter: (_, y) => y >= 2022 },
 
