@@ -68,6 +68,15 @@ function DiceIcon({
   );
 }
 
+function sortRolledPlayersByPrimaryPos(players: Player[]): Player[] {
+  return [...players].sort((a, b) => {
+    const posA = getOrderedPositions(a)[0] ?? a.positions[0] ?? 99;
+    const posB = getOrderedPositions(b)[0] ?? b.positions[0] ?? 99;
+    if (posA !== posB) return posA - posB;
+    return b.rating - a.rating;
+  });
+}
+
 export default function DraftScreen({
   mode,
   speed,
@@ -186,7 +195,10 @@ export default function DraftScreen({
           const seedKey = `${effectiveDate}_target_${attemptIndex}`;
           const rVal = getSeededRandom(seedKey)();
           const pick = guaranteedTeams[Math.floor(rVal * guaranteedTeams.length)];
-          return { ...pick, players: playersOfTeam(pick.team, pick.year) };
+          return {
+            ...pick,
+            players: sortRolledPlayersByPrimaryPos(playersOfTeam(pick.team, pick.year)),
+          };
         }
       }
     }
@@ -198,7 +210,7 @@ export default function DraftScreen({
     }
 
     const pick = validTeams[Math.floor(randomVal * validTeams.length)];
-    const teamPlayers = playersOfTeam(pick.team, pick.year);
+    const teamPlayers = sortRolledPlayersByPrimaryPos(playersOfTeam(pick.team, pick.year));
     if (teamPlayers.length === 0) return null;
 
     return { ...pick, players: teamPlayers };
@@ -262,7 +274,6 @@ export default function DraftScreen({
   };
 
   const handleSlotClick = (pos: Position) => {
-    // 1. Placing a newly drafted player from the rolled team into an empty valid slot
     if (selectedPlayer) {
       if (roster[pos] !== null || !getOrderedPositions(selectedPlayer).includes(pos)) {
         return;
@@ -279,7 +290,6 @@ export default function DraftScreen({
       return;
     }
 
-    // 2. Moving or swapping an already drafted player between roster slots
     if (selectedRosterPos !== null) {
       if (selectedRosterPos === pos) {
         setSelectedRosterPos(null);
@@ -306,13 +316,15 @@ export default function DraftScreen({
       return;
     }
 
-    // 3. Selecting an already drafted player from the roster to move/swap
     if (roster[pos] !== null) {
       setSelectedRosterPos(pos);
     }
   };
 
   const activeRosterPlayer = selectedRosterPos !== null ? roster[selectedRosterPos] : null;
+  const displayedRolledPlayers = currentTeam
+    ? sortRolledPlayersByPrimaryPos(currentTeam.players)
+    : [];
 
   return (
     <div className="space-y-4 pb-10">
@@ -464,7 +476,7 @@ export default function DraftScreen({
 
             {!isRolling &&
               currentTeam &&
-              currentTeam.players.map((p) => {
+              displayedRolledPlayers.map((p) => {
                 const disabled = !canPickPlayer(p, roster, remainingBudget);
                 const affordable =
                   remainingBudget === undefined || getPlayerCost(p) <= remainingBudget;
