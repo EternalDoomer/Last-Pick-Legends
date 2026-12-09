@@ -249,8 +249,8 @@ const DAILY_TASKS: DailyTask[] = [
   },
   {
     id: 'win_save_150',
-    desc: 'Win the tournament with $150+ unspent budget',
-    check: (r, _, saved) => r.champion && saved >= 150,
+    desc: 'Win the tournament with $50+ unspent budget',
+    check: (r, _, saved) => r.champion && saved >= 50,
   },
 ];
 
